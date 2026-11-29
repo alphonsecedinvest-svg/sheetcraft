@@ -16,6 +16,153 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-crane-rental-cost-calculator-excel',
+    title: 'Construction Crane Rental Cost Calculator in Excel: Price the Calls, Not the Hourly Rate',
+    metaTitle: 'Construction Crane Rental Cost Calculator | SheetCraft',
+    metaDescription: 'Construction crane rental cost calculator in Excel: price billed hours, minimums, overtime, mats and wind holds per call, then compare quotes on call totals.',
+    targetKeyword: 'construction crane rental cost calculator Excel',
+    secondaryKeywords: ['crane rental rates', 'portal to portal crane billing', 'crane minimum hours', 'crane lift plan', 'truss crane cost'],
+    excerpt: 'An estimate of 7 lifting hours at $240 became $6,648.60 once travel, the 4-hour minimum, overtime, mats and a 90-minute truck wait were billed. This construction crane rental cost calculator in Excel prices each crane call, compares quotes on call totals and tells you the night before whether a windy lift is worth the risk.',
+    publishedAt: '2026-11-29',
+    readTime: 12,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-crane-rental-cost-calculator-excel.png',
+    imageAlt: 'Steel roof trusses and overhead crane runway beams inside a long industrial hall, in black and white',
+    content: `<p>The estimator on a 9,600 square foot retail shell carried the crane as one line: 7 hours of lifting at $240 an hour, $1,680. The two crane invoices, the mats and the signal person came to $6,648.60. A construction crane rental cost calculator in Excel that multiplies the hourly rate by the time the hook is loaded prices about a quarter of what the crane actually costs, 25.3 percent in this case. The rest comes from travel billed portal to portal, a four-hour minimum, overtime triggered by the drive home, a 90-minute wait on the truss truck, and the items the general contractor furnishes whether or not the quote mentions them.</p>
+<p>This article builds the calculator around crane calls instead of crane hours, compares two quotes where the cheaper hourly rate loses, and gives you a break-even you can compute the night before a windy lift. Every rate below is a labeled example quote, not a market average. Replace each one with the numbers on your own crane company's rate sheet.</p>
+
+<h2>What the estimator's line misses</h2>
+<p>The job: 46 wood roof trusses and 3 rooftop HVAC units (RTUs) on a single-story building. The GC furnishes the crane for all trades under its subcontracts. The lift plan estimated 5.5 hook hours for the trusses (about 7 minutes per truss, held until braced) and 1.5 hook hours for the RTUs, which have to wait three weeks for the roof deck and curbs. That is two separate crane calls, no matter how the estimate is written.</p>
+<p>The estimator's formula was <code>=7&#42;240</code>. Here is what the two calls really cost under Company X's example quote: $240 an hour straight time, $300 overtime after 8 billed hours, a 4-hour minimum, billing portal to portal with a 1.25 hour drive each way, an 8 percent fuel surcharge on crane time, and $175 per call for the spreader bar.</p>
+<table>
+<thead><tr><th>Line</th><th>Truss call</th><th>RTU call</th></tr></thead>
+<tbody>
+<tr><td>Hours on site (setup, waiting, lifting)</td><td>8.0</td><td>2.5</td></tr>
+<tr><td>Billed hours (portal to portal, 4-hour minimum)</td><td>10.5</td><td>5.0</td></tr>
+<tr><td>Straight time at $240</td><td>8.0 h, $1,920.00</td><td>5.0 h, $1,200.00</td></tr>
+<tr><td>Overtime at $300</td><td>2.5 h, $750.00</td><td>0 h, $0.00</td></tr>
+<tr><td>Fuel surcharge, 8 percent</td><td>$213.60</td><td>$96.00</td></tr>
+<tr><td>Spreader bar</td><td>$175.00</td><td>$175.00</td></tr>
+<tr><td><strong>Crane invoice</strong></td><td><strong>$3,058.60</strong></td><td><strong>$1,471.00</strong></td></tr>
+<tr><td>Crane mats, delivery and pickup (GC)</td><td>$650.00</td><td>$650.00</td></tr>
+<tr><td>Qualified signal person at $78 per hour on site (GC)</td><td>$624.00</td><td>$195.00</td></tr>
+<tr><td><strong>Cost of the call to the GC</strong></td><td><strong>$4,332.60</strong></td><td><strong>$2,316.00</strong></td></tr>
+</tbody>
+</table>
+<p>Total: $6,648.60, or 3.96 times the estimate, which works out to $949.80 per hour of actual lifting. The $4,968.60 gap went straight out of the job's margin, because nobody can send a change order to the owner for a crane the GC forgot to price.</p>
+
+<h2>The six things that set a crane bill</h2>
+<p>Each of these belongs in its own input cell, because each one changes from quote to quote and from call to call.</p>
+<ul>
+<li><strong>Billing basis.</strong> Portal to portal means the clock runs from the moment the crane leaves the yard until it gets back. A yard 75 minutes away adds 2.5 billed hours to every call before the outriggers touch the ground.</li>
+<li><strong>Minimum hours.</strong> A 4-hour minimum turns a 90-minute RTU set into a 4-hour charge, or a 5-hour one once travel is counted.</li>
+<li><strong>Overtime trigger.</strong> Ask whether overtime starts after 8 billed hours or 8 hours on site. On a portal-to-portal quote, the drive home is often what pushes the day into overtime.</li>
+<li><strong>Add-ons.</strong> Fuel surcharge, rigging gear, a second person on larger cranes, a counterweight truck. Get each one in writing as a dollar amount or a percentage.</li>
+<li><strong>Ground and mats.</strong> Under 29 CFR 1926.1402(c)(1), the controlling entity, which OSHA defines as the prime contractor, general contractor or construction manager with overall responsibility for the project, must ensure the ground preparations the crane needs. Under 1926.1402(c)(2) it must also tell the operator about voids, tanks and utilities beneath the setup area that appear in documents it holds. Unless the crane contract says the crane company brings mats, budget them and the time to place them.</li>
+<li><strong>People on your side.</strong> A signal person is required whenever the load or the landing point is out of the operator's full view (1926.1419(a)), and that person must be qualified and documented (1926.1428). When your framers are in the fall zone guiding trusses, the load must be rigged by a qualified rigger (1926.1425(c)(3)). The same paragraph's hook rule has a carve-out that matters on this job: J hooks are permitted for setting wooden trusses (1926.1425(c)(2)).</li>
+</ul>
+<p>One more item can add a person or a week. If any part of the crane, load line or load could come within 20 feet of a power line up to 350 kV at the crane's maximum working radius, 1926.1408(a)(2) requires one of three options: confirmation from the utility that the line is deenergized and visibly grounded, or a planned clearance with a planning meeting, a flagged warning line, and at least one measure such as a proximity alarm or a dedicated spotter in continuous contact with the operator. Ask the utility for its lead time before you book the crane date, since that lead time sets your schedule.</p>
+<p>If you rent the crane operated and maintained, the crane company employs the operator and carries the certification and evaluation duty in 1926.1427(a). On a bare rental, that duty and the operator's wage move to you.</p>
+
+<h2>What 90 minutes of waiting cost</h2>
+<p>On the truss day, the crane was set up and rigged by 8:00 and the truss truck arrived at 9:30. That wait added $975.00 to the job:</p>
+<table>
+<thead><tr><th>Who was waiting</th><th>Calculation</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Crane</td><td>1.5 h moved from straight time into overtime at $300, plus 8 percent fuel</td><td>$486.00</td></tr>
+<tr><td>Signal person</td><td>1.5 h at $78</td><td>$117.00</td></tr>
+<tr><td>Four-person framing crew</td><td>1.5 h at $62 burdened, times 4</td><td>$372.00</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>$975.00</strong></td></tr>
+</tbody>
+</table>
+<p>The crane line is the subtle part. Without the wait, the call would have billed 9.0 hours: 8 straight and 1 overtime. With it, the call billed 10.5 hours, so every waiting minute was charged at the overtime rate. Idle time at the end of a long day costs more than idle time at the start, and a calculator that applies one blended rate to every hour hides that.</p>
+<p>The fix is a delivery window, not a cheaper crane. Book the truss delivery two hours before the crane, or stage the load the evening before, and write the delivery time into your <a href="/blog/construction-look-ahead-schedule-template-excel">look-ahead schedule</a> next to the crane booking so the two dates move together.</p>
+
+<h2>Two quotes: the lower hourly rate loses</h2>
+<p>Company Y quoted $265 an hour, $25 more than Company X. Its terms: $330 overtime, a 4-hour minimum, billing for hours on site only, a flat $425 travel charge per call, rigging and fuel included. Most estimators would pick X on the rate alone. Here are both quotes priced against the same lift plan with the trucks on time (6.5 hours on site for the trusses, 2.5 for the RTUs):</p>
+<table>
+<thead><tr><th>Call</th><th>Company X ($240, portal to portal)</th><th>Company Y ($265, on site + $425)</th></tr></thead>
+<tbody>
+<tr><td>Truss call</td><td>9.0 billed h (8 ST + 1 OT): $2,572.60</td><td>6.5 billed h: $2,147.50</td></tr>
+<tr><td>RTU call</td><td>5.0 billed h: $1,471.00</td><td>4.0 billed h (minimum): $1,485.00</td></tr>
+<tr><td><strong>Crane invoices</strong></td><td><strong>$4,043.60</strong></td><td><strong>$3,632.50</strong></td></tr>
+<tr><td>With the 90-minute truck wait</td><td>$4,529.60</td><td>$4,030.00</td></tr>
+</tbody>
+</table>
+<p>Company Y is $411.10 cheaper on schedule and $499.60 cheaper on the day that actually happened. The RTU call is the only line where X wins, by $14, because Y's minimum bites on a short call. The deciding input is the drive: in this model, Company X becomes the cheaper quote only if its yard is less than about 54 minutes from the site each way (53.9 minutes, solved by iteration against the same two calls). That is a number you can check with a map before you call either company back.</p>
+<p>Put both quotes side by side in the same calculator and compare the call totals. A bid comparison that lists hourly rates in a column and highlights the lowest one picks the wrong crane here.</p>
+
+<h2>The wind call: a break-even you can compute the night before</h2>
+<p>Under 1926.1417(n), the competent person must adjust the equipment or the operation for the effect of wind, ice and snow on stability and rated capacity. The manufacturer's wind limit for the configuration is the number that sends a crane home, and your crane company can give it to you for the machine and boom length on your lift plan. Trusses are large, light surfaces, so a gusty forecast puts the call at risk.</p>
+<p>Under Company X's example terms, cancelling before 2 p.m. the day before costs nothing on the crane. Going and getting sent home after an hour on site costs a full call:</p>
+<table>
+<thead><tr><th>Wasted call (Company X)</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Crane: 1 h on site + 2.5 h travel, billed at the 4-hour minimum, plus fuel and spreader bar</td><td>$1,211.80</td></tr>
+<tr><td>Framing crew idle 2 h, 4 people at $62</td><td>$496.00</td></tr>
+<tr><td>Signal person idle 2 h at $78</td><td>$156.00</td></tr>
+<tr><td><strong>W, cost of a wasted call</strong></td><td><strong>$1,863.80</strong></td></tr>
+<tr><td>D, one day of schedule slip (daily general conditions)</td><td>$1,150.00</td></tr>
+</tbody>
+</table>
+<p>If you cancel, you lose one day: D. If you go, with probability p the crane is sent home and you lose the wasted call and the same day: p times (W + D). Going is cheaper when p is below D divided by (W + D). Here that is $1,150 divided by $3,013.80, or 38.2 percent. Under Company Y's terms the wasted call costs $2,137.00, so the threshold drops to 35.0 percent.</p>
+<p>At a 25 percent chance of a hold, the expected cost of going is $753.45 against $1,150 to cancel: go. At 50 percent it is $1,506.90: cancel before the deadline. The probability is your judgment from the gust forecast against the manufacturer's limit, and the value of the formula is that it tells you which side of the line your judgment falls on.</p>
+<p>After the cancellation deadline the math changes. If a late cancellation is billed like a wasted call, the crane charge is owed either way, and the threshold rises to 78.4 percent: (1,211.80 + 1,150) divided by 3,013.80. So run the formula before the deadline, at the moment the decision still saves money. The daily slip cost comes from your own <a href="/blog/construction-general-conditions-cost-estimate-excel">general conditions estimate</a>, and every hold or cancellation goes into a <a href="/blog/construction-weather-delay-log-excel">weather delay log</a> with the measured gust, so the day can support a time extension later.</p>
+
+<h2>Building the crane calculator in Excel</h2>
+<p>Three tabs carry the whole model. A Quotes tab holds one column per crane company, a Calls tab holds one row per call, and a Weather tab holds the break-even.</p>
+<h3>Quotes tab</h3>
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Company X (column B)</th><th>Company Y (column C)</th></tr></thead>
+<tbody>
+<tr><td>Row 4</td><td>Straight-time rate</td><td>$240</td><td>$265</td></tr>
+<tr><td>Row 5</td><td>Overtime rate</td><td>$300</td><td>$330</td></tr>
+<tr><td>Row 6</td><td>Minimum billed hours</td><td>4</td><td>4</td></tr>
+<tr><td>Row 7</td><td>Travel each way (hours)</td><td>1.25</td><td>1.25</td></tr>
+<tr><td>Row 8</td><td>Portal to portal (1 = yes, 0 = on site only)</td><td>1</td><td>0</td></tr>
+<tr><td>Row 9</td><td>Fuel surcharge</td><td>8%</td><td>0%</td></tr>
+<tr><td>Row 10</td><td>Rigging per call</td><td>$175</td><td>$0</td></tr>
+<tr><td>Row 11</td><td>Flat travel or mobilization per call</td><td>$0</td><td>$425</td></tr>
+<tr><td>Row 12</td><td>Overtime after (billed hours)</td><td>8</td><td>8</td></tr>
+<tr><td>Row 13</td><td>Mats per call (GC)</td><td>$650</td><td>$650</td></tr>
+<tr><td>Row 14</td><td>Signal person per hour (GC)</td><td>$78</td><td>$78</td></tr>
+</tbody>
+</table>
+<h3>Calls tab</h3>
+<p>Column A names the call, column C holds hours on site, column J holds planned hook hours from the lift plan. Each formula below points at column B; copy the tab and change the references to column C to price Company Y.</p>
+<ul>
+<li>Billed hours, D5: <code>=MAX(Quotes!$B$6,C5+Quotes!$B$8&#42;2&#42;Quotes!$B$7)</code>. This is the line that turns a 2.5-hour RTU set into 5 billed hours.</li>
+<li>Straight-time hours, E5: <code>=MIN(D5,Quotes!$B$12)</code></li>
+<li>Overtime hours, F5: <code>=D5-E5</code></li>
+<li>Crane time, G5: <code>=E5&#42;Quotes!$B$4+F5&#42;Quotes!$B$5</code></li>
+<li>Crane invoice, H5: <code>=G5&#42;(1+Quotes!$B$9)+Quotes!$B$10+Quotes!$B$11</code></li>
+<li>GC-furnished cost, I5: <code>=Quotes!$B$13+C5&#42;Quotes!$B$14</code></li>
+<li>Cost per hook hour, K5: <code>=IF(J5=0,"NO LIFT",(H5+I5)/J5)</code>. On the truss call as it happened: $4,332.60 divided by 5.5, or $787.75.</li>
+<li>Idle flag, L5: <code>=IF(J5=0,"WASTED",IF(J5/D5&lt;0.5,"IDLE","OK"))</code>. The truss call runs at 52.4 percent hook hours to billed hours and passes. The RTU call runs at 30.0 percent and gets flagged.</li>
+</ul>
+<p>The project total is <code>=SUM(H5:H20)+SUM(I5:I20)</code>, and that number is what goes in the bid. A flagged call is a question to answer before you book it: can the RTUs share a call with another lift, or can the mechanical supplier set them with a smaller machine? The flag only tells you where the money is; the answer comes from the crane company and the subs.</p>
+<h3>Weather tab</h3>
+<p>Put W in B4 and D in B5. The break-even is <code>=B5/(B4+B5)</code>, which returns 38.2 percent. Add your estimate of the hold probability in B6 and the decision cell <code>=IF(B6&lt;B5/(B4+B5),"GO","CANCEL BY DEADLINE")</code>. W itself should come from the Calls tab with hours on site set to 1, so that a change in the quote flows through to the weather decision without retyping anything.</p>
+<p>A crane does not usually fit the logic in the <a href="/blog/construction-equipment-rental-vs-buy-calculator-excel">equipment rental vs buy calculator</a>, because a small contractor setting trusses a few times a year will not reach the months of use that ownership needs. On this job the savings come from how each call is booked: the delivery window, the quote and the wind decision.</p>
+
+<h2>Booking checklist before the crane date</h2>
+<ul>
+<li>Get every quote with its billing basis, travel time, minimum, overtime trigger, add-ons, standby terms and cancellation deadline in writing.</li>
+<li>Price each call in the calculator and compare call totals, never hourly rates.</li>
+<li>Measure the drive from each yard to the site, and check it against the break-even travel time.</li>
+<li>Book deliveries at least two hours ahead of the crane and put both on the look-ahead schedule.</li>
+<li>Confirm ground conditions, mats and anything buried under the setup area, per 1926.1402(c).</li>
+<li>Check the 20-foot power line test at maximum working radius, and get the utility's lead time if it fails.</li>
+<li>Name the qualified signal person and the qualified rigger, with their documentation on site.</li>
+<li>Run the wind break-even the afternoon before the cancellation deadline.</li>
+<li>Review every call the idle flag marks before you book it.</li>
+</ul>
+
+<h2>Recommendation: bid the crane as calls</h2>
+<p>Price the crane as a list of calls, each with billed hours, overtime and GC-furnished items, and compare quotes on the call totals. On this job that moves the crane line from $1,680 to $6,648.60 as it happened, and it shows that Company Y saves $411.10 on the crane invoices before anyone negotiates. The 90-minute truck wait alone cost $975.00, so the delivery window deserves the same attention as the rate.</p>
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> gives the crane its own budget lines next to the rest of the job: log each crane invoice and the mats against them as they arrive, and the variance column shows the overrun on the truss call while there is still time to fix the RTU booking. It does not price crane quotes or run the wind break-even for you; build those two tabs from the formulas above and post their totals as the budget.</p>`,
+  },
+  {
     slug: 'house-flip-asbestos-abatement-cost-calculator-excel',
     title: 'House Flip Asbestos Abatement Cost Calculator in Excel: Price It Before You Sign',
     metaTitle: 'House Flip Asbestos Abatement Cost Calculator | SheetCraft',
