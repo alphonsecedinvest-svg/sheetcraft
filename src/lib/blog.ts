@@ -16,6 +16,142 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-winter-conditions-cost-calculator-excel',
+    title: 'Construction Winter Conditions Cost Calculator in Excel: Price the Pause Before the Heat',
+    metaTitle: 'Construction Winter Conditions Cost Calculator | SheetCraft',
+    metaDescription: 'Construction winter conditions cost calculator in Excel: price heat, thaw, blankets and slow crews against a pause, then weigh each week of delay to the owner.',
+    targetKeyword: 'construction winter conditions cost calculator Excel',
+    secondaryKeywords: ['cold weather concrete', 'winter productivity loss', 'temporary heat cost', 'winter shutdown', 'frost protection'],
+    excerpt: 'Pricing winter heat, blankets and slow crews per week makes a pause look $4,850 a week cheaper. With a tenant waiting, the pause costs the owner $65,134.62 more. This construction winter conditions cost calculator in Excel prices both paths, frost protection included, and finds the break-even weekly cost of delay.',
+    publishedAt: '2026-11-30',
+    readTime: 12,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-winter-conditions-cost-calculator-excel.png',
+    imageAlt: 'Fresh concrete flowing from a pump hose into a mat of steel reinforcing bars during a slab pour',
+    content: `<p>A general contractor bidding a two-story, 18,000 square foot medical office building in late November has footings in the ground and 14 weeks of foundation walls, steel, roofing and slab left before the building is dried in. The window from December 1 to March 15 is 15 weeks of freezing weather. A construction winter conditions cost calculator in Excel usually answers the wrong question here: it prices heat, blankets and slow crews per week, compares that to a week of standby, and picks the cheaper week. On this job that comparison says pause, by $4,850 a week. For an owner with a tenant waiting, the pause costs $65,134.62 more than building through.</p>
+<p>The difference comes from two things a weekly comparison cannot see. A pause still pays for winter, because footings that are already poured have to be kept off frozen soil. And a pause moves the completion date by 15 weeks instead of 3, which is a cost the contractor never sees on its own books. This article builds both paths line by line, adds the owner's carrying cost, and gives you the break-even weekly cost that decides it. Every rate below is a labeled example quote or assumption, not a market average. Replace each one with your own suppliers' prices and your own crews' history.</p>
+
+<h2>Why the per-week comparison picks the wrong path</h2>
+<p>Here is the comparison most estimators make, using the totals built later in this article. Divide each path's winter cost by the 15 weeks of the window:</p>
+<table>
+<thead><tr><th>Path</th><th>Winter cost to the GC</th><th>Formula</th><th>Per window week</th></tr></thead>
+<tbody>
+<tr><td>A. Build through winter</td><td>$142,950</td><td><code>=F12/B6</code></td><td>$9,530</td></tr>
+<tr><td>B. Pause until March 15</td><td>$70,200</td><td><code>=F18/B6</code></td><td>$4,680</td></tr>
+</tbody>
+</table>
+<p>The pause wins by $4,850 a week, and $72,750 over the window. Three problems hide inside those two numbers.</p>
+<ul>
+<li>The two paths do not finish on the same date. Building through stretches the 14 weeks of work to 17, so completion moves 3 weeks. Pausing moves it 15 weeks. Somebody pays for the 12 weeks between those dates, and on this job it is the owner.</li>
+<li>Half the costs are one-time, not weekly. Ground thaw equipment, blankets and the slab tent are paid once. Demobilization, remobilization and frost protection are paid once. Dividing them by 15 makes them look like a rate you could stop paying next week.</li>
+<li>The pause has its own winter costs. The weekly comparison usually treats the pause as general conditions on standby and nothing else.</li>
+</ul>
+
+<h2>Path A: building through, line by line</h2>
+<p>The job sits in a northern climate where the whole window is below freezing on most days. The concrete lines are triggered by ACI's cold weather rules. ACI's own topic page on cold weather concrete carries two definitions side by side. The terminology definition is "a period when the average daily ambient temperature is below 40°F (5°C) for more than 3 successive days." The second, tied to the protection period, says "cold weather exists when the air temperature has fallen to, or is expected to fall, below 40°F (5°C) during the protection period." A single forecast cold night during the cure is enough to trigger protection under the second definition. ACI also states that concrete "should be protected from a single freezing cycle until a compressive strength of 3.5 MPa (500 psi) is developed." That is what the blankets, heated water and accelerator are paying for.</p>
+<p>Inputs sit in column B and each cost line in column F. The table shows which cells feed each line:</p>
+<table>
+<thead><tr><th>Line (row)</th><th>Example inputs</th><th>Formula</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Extra weeks of active general conditions (F5)</td><td>B4 $9,800 a week, B7 3 weeks</td><td><code>=B7&#42;B4</code></td><td>$29,400</td></tr>
+<tr><td>Crew productivity loss on exterior work (F6)</td><td>B8 $186,000 field labor, B9 25%</td><td><code>=B8&#42;B9</code></td><td>$46,500</td></tr>
+<tr><td>Ground thaw for walls and slab subgrade (F7)</td><td>B10 $4,200 a week rental, B11 $1,500 mobilization, B12 $1,100 a week fuel, B13 4 weeks</td><td><code>=B10&#42;B13+B11+B12&#42;B13</code></td><td>$22,700</td></tr>
+<tr><td>Heated water and accelerator (F8)</td><td>B14 350 cubic yards, B15 $14 a yard</td><td><code>=B14&#42;B15</code></td><td>$4,900</td></tr>
+<tr><td>Insulated curing blankets (F9)</td><td>B16 60 blankets, B17 $95 each</td><td><code>=B16&#42;B17</code></td><td>$5,700</td></tr>
+<tr><td>Slab-on-grade tent and heat (F10)</td><td>B18 9,000 sq ft, B19 $2.10 a sq ft, B20 $1,600 a week heater, B21 $2,900 a week fuel, B22 2 weeks</td><td><code>=B18&#42;B19+(B20+B21)&#42;B22</code></td><td>$27,900</td></tr>
+<tr><td>Snow removal (F11)</td><td>B23 9 events, B24 $650 each</td><td><code>=B23&#42;B24</code></td><td>$5,850</td></tr>
+<tr><td>Total, Path A (F12)</td><td></td><td><code>=SUM(F5:F11)</code></td><td>$142,950</td></tr>
+</tbody>
+</table>
+<p>Two of those lines deserve more attention than they get.</p>
+<h3>Winter productivity loss is the biggest line, and you can measure it</h3>
+<p>The $46,500 assumes exterior work takes 25 percent longer in the window: foundation walls go from 3 weeks to 4, steel and deck from 5 to 6, roofing and sheathing from 4 to 5. That is where the 3 extra weeks of general conditions in F5 come from, so F5 and F6 move together. Do not take 25 percent from an article, including this one. Pull last winter's daily reports and last fall's for the same activity, and compare labor hours per unit: per cubic yard of wall, per ton of steel, per square of roofing.</p>
+<p><code>=SUMIFS(Hours,Activity,"Walls",Month,"Jan")/SUMIFS(Qty,Activity,"Walls",Month,"Jan")</code></p>
+<p>Run it again with <code>"Sep"</code> and divide one result by the other. That ratio, minus 1, goes in B9. If your crews lost 12 percent, Path A drops by $24,180 in F6 alone, and the extra weeks in B7 shrink with it. Ask the steel erector and the roofer to show their winter premium as a separate line in their quotes too, so you are not paying for it twice inside their lump sum and again in B8.</p>
+<h3>Price temporary heat against the weather of the actual pour weeks</h3>
+<p>The fuel lines here are flat weekly figures to keep the example readable. On a real bid, price heater fuel against heating degree days for the actual weeks the slab and walls will be poured, the method in our <a href="/blog/construction-temporary-utilities-cost-tracker-excel">temporary utilities cost tracker</a>. That article calibrates the fuel rate against three months of your own propane invoices, which is the temporary heat cost that belongs in F7 and F10.</p>
+
+<h2>Path B: the pause still pays for winter</h2>
+<p>The footings were poured in November. If the job stops on December 1 for a winter shutdown, the soil under them is exposed to 15 weeks of frost. IBC section 1809.5 is short on this point: "Shallow foundations shall not bear on frozen soil unless such frozen condition is of a permanent character." Frost that gets under a footing in January is not permanent, so the paused footings need protection: insulated ground blankets, straw, or a temporary backfill that gets dug out again in March. Some states amend the section, so check the edition your jurisdiction adopted. Minnesota's version, for example, drops the "permanent character" clause and simply says shallow foundations "shall not bear on frozen soil."</p>
+<table>
+<thead><tr><th>Line (row)</th><th>Example inputs</th><th>Formula</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Standby general conditions (F15)</td><td>B5 $3,400 a week, B6 15 weeks</td><td><code>=B5&#42;B6</code></td><td>$51,000</td></tr>
+<tr><td>Demobilize and remobilize (F16)</td><td>B25 $4,500 out, B26 $7,500 back</td><td><code>=B25+B26</code></td><td>$12,000</td></tr>
+<tr><td>Frost protection of poured footings (F17)</td><td>B27 $7,200 quote, blankets and checks</td><td><code>=B27</code></td><td>$7,200</td></tr>
+<tr><td>Total, Path B (F18)</td><td></td><td><code>=SUM(F15:F17)</code></td><td>$70,200</td></tr>
+</tbody>
+</table>
+<p>Standby general conditions are the trailer, fence, toilets, temporary power on a minimum bill, builder's risk insurance and a superintendent who visits weekly instead of staying on site. The $3,400 assumes the superintendent goes to another job. If you have no other job for that superintendent, B5 jumps toward the full $9,800 and the pause loses most of its advantage. In this example remobilization costs more than demobilization because crews, equipment and the site layout all come back at once, and the original mobilization line in the schedule of values has usually been billed already. Our <a href="/blog/construction-mobilization-payment-calculator-excel">mobilization payment calculator</a> shows what that first move-in really cost; the second one is not in it unless you price it now.</p>
+<p>Skipping F17 to win the comparison is the most expensive mistake on this page. If the bearing soil freezes and heaves, the footing is out of tolerance, and the remedy is the engineer of record's decision. The $7,200 is cheap against tearing out and re-pouring footings in March.</p>
+
+<h2>Who pays for the 12 weeks between the two finish dates</h2>
+<p>Path A finishes 3 weeks late against a fair-weather schedule. Path B finishes 15 weeks late. The 12-week gap goes in F22 as <code>=B6-B7</code>, and it is invisible on the contractor's ledger because the contractor's contract price does not change when the building opens later. The owner's books carry it. Two example owners, same building:</p>
+<ul>
+<li>Owner with a tenant: an 18,000 square foot medical office lease at $28 a square foot a year, net of operating costs, starting at substantial completion. That is $504,000 a year in rent.</li>
+<li>Owner building on speculation: no lease signed, so the delay only costs loan interest.</li>
+</ul>
+<p>Both carry a construction loan with $1,100,000 drawn at December 1 (land, sitework, footings) at 8.5 percent. Using the balance at the start of the pause makes the interest figure a floor, because the balance at completion will be much higher.</p>
+<table>
+<thead><tr><th>Cell</th><th>Item</th><th>Formula</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>F20</td><td>Loan interest per week</td><td><code>=B28&#42;B29/52</code></td><td>$1,798.08</td></tr>
+<tr><td>F21</td><td>Rent lost per week (tenant case)</td><td><code>=B30&#42;B31/52</code></td><td>$9,692.31</td></tr>
+<tr><td>F22</td><td>Weeks between the two finish dates</td><td><code>=B6-B7</code></td><td>12</td></tr>
+<tr><td>F23</td><td>Path B cost to the tenant owner</td><td><code>=F18+(F20+F21)&#42;F22</code></td><td>$208,084.62</td></tr>
+<tr><td>F24</td><td>Path B cost to the spec owner</td><td><code>=F18+F20&#42;F22</code></td><td>$91,776.92</td></tr>
+</tbody>
+</table>
+<p>The owner pays the contractor's winter costs either way, through the bid price. Before markup, here is the total each owner carries:</p>
+<table>
+<thead><tr><th>Owner</th><th>Path A, build through</th><th>Path B, pause</th><th>Cheaper path</th><th>By</th></tr></thead>
+<tbody>
+<tr><td>Tenant waiting</td><td>$142,950</td><td>$208,084.62</td><td>Build through</td><td>$65,134.62</td></tr>
+<tr><td>Speculative, no lease</td><td>$142,950</td><td>$91,776.92</td><td>Pause</td><td>$51,173.08</td></tr>
+</tbody>
+</table>
+<p>The same building, the same contractor and the same winter give opposite answers. The deciding number is the owner's cost of one week of delay, which appears nowhere in the contractor's estimate. The break-even is one formula:</p>
+<p><code>=(F12-F18)/F22</code></p>
+<p>That is $72,750 of extra winter cost spread over 12 weeks of earlier completion, or $6,062.50 a week. An owner whose delay costs more than $6,062.50 a week should pay for winter conditions. The tenant owner's week costs $11,490.38, so building through is the right call. The spec owner's week costs $1,798.08, so pausing is. Put the test in a cell the owner can read:</p>
+<p><code>=IF(OwnerWeeklyCost&gt;(F12-F18)/F22,"Build through winter","Pause and remobilize")</code></p>
+<p>Read the delivery clause of the tenant's lease before you trust the rent line. If the lease gives the tenant a termination right or free rent after an outside delivery date, and a 15-week slip crosses that date, the owner risks losing the lease itself and F21 understates the pause.</p>
+
+<h2>Resequence before you choose between the two paths</h2>
+<p>The most expensive single item in Path A is the slab tent at $27,900, and it exists only because the schedule pours the slab-on-grade before the steel goes up. Flip the sequence: erect the steel and deck from the footings and piers, dry the building in, then pour the slab inside the envelope with temporary heat. The building does the job of the tent. With an example $11,000 quote for heater and fuel inside the closed shell (B32), Path A' replaces F10:</p>
+<p><code>=F12-F10+B32</code></p>
+<table>
+<thead><tr><th>Measure</th><th>Path A</th><th>Path A', slab after dry-in</th></tr></thead>
+<tbody>
+<tr><td>Winter cost to the GC</td><td>$142,950</td><td>$126,050</td></tr>
+<tr><td>Saving from resequencing</td><td></td><td>$16,900</td></tr>
+<tr><td>Extra cost over the pause</td><td>$72,750</td><td>$55,850</td></tr>
+<tr><td>Break-even owner cost per week</td><td>$6,062.50</td><td>$4,654.17</td></tr>
+<tr><td>Tenant owner saves against the pause</td><td>$65,134.62</td><td>$82,034.62</td></tr>
+<tr><td>Spec owner saves by pausing</td><td>$51,173.08</td><td>$34,273.08</td></tr>
+</tbody>
+</table>
+<p>Resequencing lowers the break-even from $6,062.50 to $4,654.17 a week. It does not flip the spec owner's answer, whose delay still costs only $1,798.08 a week, but it widens the range of owners for whom building through wins. Before you price it, ask the structural engineer of record whether the frame is stable without the slab. In some buildings the slab ties the column bases together or carries the lateral load, and the sequence cannot change.</p>
+
+<h2>Bid both paths with their own completion dates</h2>
+<p>The contractor cannot know the owner's weekly cost, and the owner cannot price thaw equipment. Bid the base on one path and the other as an alternate, each with its own completion date, and let the owner run the break-even. The owner with the tenant will buy the winter conditions. The spec owner will take the pause and the lower price. Either way you have not lost the job on a number the owner never saw.</p>
+<p>Before you send the bid, check each of these:</p>
+<ul>
+<li>Every Path A line has a quote or a measured history behind it, especially B9, the productivity loss.</li>
+<li>The steel erector's and the roofer's winter premiums are separate lines, and they are not also inside B8.</li>
+<li>Path B includes frost protection for anything already in the ground, with the method named.</li>
+<li>B5 reflects whether the superintendent actually has another job to go to during the pause.</li>
+<li>The completion date for each path is written into the bid, and the contract's liquidated damages clause, if any, matches the path the owner picks.</li>
+<li>The roofing manufacturer's minimum application temperatures have been checked against the window.</li>
+<li>The structural engineer has confirmed whether the slab can follow the steel.</li>
+<li>Weather days beyond normal for the window are tracked from day one, with the method in our <a href="/blog/construction-weather-delay-log-excel">weather delay log</a>, because the winter conditions price covers normal winter and nothing more.</li>
+</ul>
+<p>That last point matters in the contract. A winter conditions allowance prices the weather you expect. A January worse than the climate baseline is still an excusable delay claim, and your price should say so in its qualifications.</p>
+
+<h2>Recommendation: price the pause first, then the heat</h2>
+<p>Build Path B before Path A. It is the shorter list, it forces you to price frost protection and remobilization that the per-week comparison leaves out, and it gives you the 12-week gap that turns the decision into the owner's weekly cost. Then build Path A line by line, resequence the slab if the engineer allows it, and bid both with their completion dates. On this job that means offering winter conditions at $126,050 against a $70,200 pause, with a break-even of $4,654.17 a week that the owner can check against their own lease and loan.</p>
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> gives each winter cost its own budget line once the owner picks a path: heater fuel, thaw rental, blankets, snow removal and the extra weeks of general conditions. Log each invoice against its line as it arrives, and the variance column shows a cold January eating the fuel line in time to adjust the March pours. It does not compare the two paths or compute the owner's break-even for you; build that tab from the formulas above and carry the chosen total into the budget.</p>`,
+  },
+  {
     slug: 'construction-crane-rental-cost-calculator-excel',
     title: 'Construction Crane Rental Cost Calculator in Excel: Price the Calls, Not the Hourly Rate',
     metaTitle: 'Construction Crane Rental Cost Calculator | SheetCraft',
