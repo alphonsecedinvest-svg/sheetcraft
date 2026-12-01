@@ -16,6 +16,199 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'contractor-bid-hit-rate-tracker-excel',
+    title: 'Contractor Bid Hit Rate Tracker in Excel: Read the Wins Before You Raise Your Markup',
+    metaTitle: 'Contractor Bid Hit Rate Tracker Excel | SheetCraft',
+    metaDescription: 'A contractor bid hit rate tracker in Excel: split hit rate by category, price estimating hours, and test how much markup your wins can take.',
+    targetKeyword: 'contractor bid hit rate tracker Excel',
+    secondaryKeywords: ['construction bid win rate by category', 'money left on the table bid analysis', 'estimating cost per bid', 'public bid tabulation analysis', 'contractor markup test Excel'],
+    excerpt: 'A 21 percent hit rate blends three different bidding businesses. Split the log by category, price the estimating hours, and use the second-low numbers on your wins to test markup: on this example year, 1 point adds $36,348 and 6 points lose $83,262.',
+    publishedAt: '2026-12-01',
+    readTime: 12,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/contractor-bid-hit-rate-tracker-excel.png',
+    imageAlt: 'Stacked steel pipes on a blue storage rack at a contractor yard, ready for the next job',
+    content: `<p>A site work and utilities contractor closes the year at 13 wins out of 62 bids and tells the bank its hit rate is 21 percent. The number is accurate and close to useless. It blends a municipal program that wins 12 percent of the time and burns 27 cents of estimating for every dollar of gross profit it produces, a private developer program that wins 38 percent of the time and leaves a median of 6.35 percent on the table on every job it wins, and a sub-to-GC program where nobody knows why 9 of the 12 losses were lost. A contractor bid hit rate tracker in Excel exists to pull those three businesses apart, because each one calls for a different decision and the blended rate points at none of them.</p>
+
+<p>The usual advice is to track hit rate and stop bidding the work you never win. That covers half of what the log can tell you. The other half is in the wins: a hit rate that is too high is a pricing signal, and the bid log already holds the numbers that say how much markup you can add before you start losing jobs. Every figure below comes from one example year (an illustration, not survey data), built so you can rebuild it in your own workbook line for line.</p>
+
+<h2>Three Hit Rates From the Same Year</h2>
+
+<p>Before any category split, settle the denominator. The same 13 wins produce four different hit rates depending on what you divide by, and estimators, owners and sureties tend to quote whichever one they heard first.</p>
+
+<table>
+<thead><tr><th>Denominator</th><th>Count or volume</th><th>Hit rate</th></tr></thead>
+<tbody>
+<tr><td>Invitations received</td><td>97</td><td>13.4%</td></tr>
+<tr><td>Bids submitted, pending counted as losses</td><td>62</td><td>21.0%</td></tr>
+<tr><td>Bids decided (won plus lost)</td><td>60</td><td>21.7%</td></tr>
+<tr><td>Dollars decided ($7,115,350 won of $40,936,650)</td><td>$40,936,650</td><td>17.4%</td></tr>
+</tbody>
+</table>
+
+<p>Use bids decided for the count and dollars decided for volume, and report both. Invitations belong in the log, but they measure your selection, and a declined invitation was never a loss. Pending bids are not losses either: two open bids in December depress the year's rate and then quietly inflate January's. The gap between 21.7 percent by count and 17.4 percent by dollars is already a finding, because it says this contractor wins its smaller bids and loses its larger ones.</p>
+
+<h2>Build the Bid Log So It Can Answer Back</h2>
+
+<p>One row per invitation, declined ones included, on a sheet called Bids. Ten columns are enough. The two that most logs skip are F and J, and they hold most of what this article uses.</p>
+
+<table>
+<thead><tr><th>Column</th><th>Field</th><th>Entry</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Bid date</td><td>Typed</td></tr>
+<tr><td>B</td><td>Project and owner</td><td>Typed</td></tr>
+<tr><td>C</td><td>Category</td><td>Dropdown: Municipal, Private, Sub to GC</td></tr>
+<tr><td>D</td><td>Status</td><td>Dropdown: Declined, Pending, Won, Lost, No award</td></tr>
+<tr><td>E</td><td>Our bid</td><td>Typed</td></tr>
+<tr><td>F</td><td>Second-low bid if we won, winning bid if we lost</td><td>From the bid tab or the owner's call, blank if unknown</td></tr>
+<tr><td>G</td><td>Estimating hours</td><td>From the timesheet</td></tr>
+<tr><td>H</td><td>Direct bid costs (prints, addenda, bond paperwork, site walk mileage)</td><td>Typed</td></tr>
+<tr><td>I</td><td>Cost to bid</td><td>Computed</td></tr>
+<tr><td>J</td><td>Gap</td><td>Computed</td></tr>
+</tbody>
+</table>
+
+<p>The loaded estimating rate sits on a Settings sheet. A chief estimator at $92,000 with 30 percent burden over 1,880 available hours costs <code>=92000&#42;1.3/1880</code>, which is $63.62 an hour; the example rounds it to $64 in Settings!B2. Column I then prices each bid, with declined invitations at zero:</p>
+
+<p><code>=IF(D2="Declined",0,G2&#42;Settings!$B$2+H2)</code></p>
+
+<p>At this contractor's averages, a municipal bid (46 hours, $420 direct) costs $3,364, a private developer bid (22 hours, $90) costs $1,498 and a bid to a general contractor (18 hours, $60) costs $1,212.</p>
+
+<p>Column J turns column F into a percentage that means the same thing in both directions. On a win it is the money left on the table, measured against your own bid. On a loss it is how far above the winner you were:</p>
+
+<p><code>=IF(F2="","",IF(D2="Won",(F2-E2)/E2,IF(D2="Lost",(E2-F2)/F2,"")))</code></p>
+
+<p>Column F is where public work pays for itself. Under the Federal Acquisition Regulation, sealed bids are opened publicly and, if practical, read aloud (FAR 14.402-1), and the abstract of offers is made available for public inspection (FAR 14.403). State and municipal owners follow their own procurement laws; most open bids in public, and you can ask the clerk for the tabulation. On public work, then, most bids you submit come back with your competitors' numbers attached, for the price of a download or an email. On private work you only get column F by asking, which is why the feedback rate below is a metric in its own right.</p>
+
+<h2>Split It by Category and Price the Hours</h2>
+
+<p>On a Hit Rate sheet, put the three categories in A5:A7. Hit rate by count in F5, guarded against a category with nothing decided yet:</p>
+
+<p><code>=IF(D5+E5=0,"",D5/(D5+E5))</code></p>
+
+<p>where D5 is <code>=COUNTIFS(Bids!$C$2:$C$500,$A5,Bids!$D$2:$D$500,"Won")</code> and E5 is the same count with "Lost". Estimating cost on decided bids in H5:</p>
+
+<p><code>=SUMIFS(Bids!$I$2:$I$500,Bids!$C$2:$C$500,$A5,Bids!$D$2:$D$500,"Won")+SUMIFS(Bids!$I$2:$I$500,Bids!$C$2:$C$500,$A5,Bids!$D$2:$D$500,"Lost")</code></p>
+
+<p>Then divide it by the gross profit those wins produced using the margin you actually realized on closed jobs in each category. That ratio answers the question this tracker exists for: how much of each gross profit dollar did it cost to go get it.</p>
+
+<table>
+<thead><tr><th>Metric</th><th>Municipal</th><th>Private developer</th><th>Sub to GC</th></tr></thead>
+<tbody>
+<tr><td>Invitations</td><td>26</td><td>31</td><td>40</td></tr>
+<tr><td>Declined</td><td>0</td><td>9</td><td>26</td></tr>
+<tr><td>Decided (won plus lost)</td><td>25</td><td>21</td><td>14</td></tr>
+<tr><td>Won</td><td>3</td><td>8</td><td>2</td></tr>
+<tr><td>Hit rate by count</td><td>12.0%</td><td>38.1%</td><td>14.3%</td></tr>
+<tr><td>Hit rate by dollars</td><td>10.7%</td><td>38.8%</td><td>12.8%</td></tr>
+<tr><td>Estimating cost, decided bids</td><td>$84,100</td><td>$31,458</td><td>$16,968</td></tr>
+<tr><td>Contract value won</td><td>$2,826,650</td><td>$3,634,800</td><td>$653,900</td></tr>
+<tr><td>Realized gross margin</td><td>11%</td><td>15%</td><td>12%</td></tr>
+<tr><td>Gross profit on wins</td><td>$310,931.50</td><td>$545,220</td><td>$78,468</td></tr>
+<tr><td>Estimating as share of gross profit</td><td>27.1%</td><td>5.8%</td><td>21.6%</td></tr>
+<tr><td>Estimating hours, decided bids</td><td>1,150</td><td>462</td><td>252</td></tr>
+<tr><td>Gross profit per estimating hour</td><td>$270.38</td><td>$1,180.13</td><td>$311.38</td></tr>
+</tbody>
+</table>
+
+<p>Across the company, $132,526 of estimating produced $934,619.50 of gross profit, or 14.2 percent. Nobody would cut the municipal program on that line alone: it still clears $226,831.50 after estimating. The useful number is the last row, because estimating hours are the constraint. Each municipal win took 383 estimator hours; each private developer win took 58.</p>
+
+<p>Now look at the Declined row. This contractor turned down 9 private developer invitations while it was spending 1,150 hours on municipal bids. Answering those 9 would have cost 198 hours and $13,482. At the private hit rate of 8 in 21, that is about 3.4 expected wins, and at the average private win of $454,350 and a 15 percent margin, roughly $233,665.71 of expected gross profit. That figure assumes the declined invitations resemble the ones it bid, so treat it as an estimate of the stakes. Those 198 hours are 17 percent of the 1,150 hours spent on municipal bids.</p>
+
+<h2>Read the Wins: Money Left on the Table</h2>
+
+<p>A 38 percent hit rate on invited private work, against three to five bidders, is the pattern of a contractor priced below its market. Column J measures it directly. Here are the eight private developer wins, each with the second-low number the developer shared after award:</p>
+
+<table>
+<thead><tr><th>Our bid</th><th>Second-low bid</th><th>Left on the table</th><th>Gross profit at 15%</th></tr></thead>
+<tbody>
+<tr><td>$286,400</td><td>$290,410</td><td>1.4%</td><td>$42,960</td></tr>
+<tr><td>$412,800</td><td>$423,533</td><td>2.6%</td><td>$61,920</td></tr>
+<tr><td>$538,200</td><td>$562,957</td><td>4.6%</td><td>$80,730</td></tr>
+<tr><td>$197,600</td><td>$209,061</td><td>5.8%</td><td>$29,640</td></tr>
+<tr><td>$645,300</td><td>$689,826</td><td>6.9%</td><td>$96,795</td></tr>
+<tr><td>$354,900</td><td>$381,163</td><td>7.4%</td><td>$53,235</td></tr>
+<tr><td>$468,100</td><td>$509,293</td><td>8.8%</td><td>$70,215</td></tr>
+<tr><td>$731,500</td><td>$800,992</td><td>9.5%</td><td>$109,725</td></tr>
+</tbody>
+</table>
+
+<p>The median, from <code>=MEDIAN(FILTER(Bids!$J$2:$J$500,(Bids!$C$2:$C$500="Private")&#42;(Bids!$D$2:$D$500="Won")&#42;(Bids!$J$2:$J$500&lt;&gt;"")))</code>, is 6.35 percent. The tempting reading is to add 6 points of markup to private work. Run it against the same eight jobs before you do.</p>
+
+<p>Put a trial markup increase in B2 of a Markup Test sheet and the realized margin in B3. A job survives the increase only if the raised number still comes in under the second-low bid. Extra gross profit on the jobs you keep:</p>
+
+<p><code>=SUMPRODUCT((Bids!$C$2:$C$500="Private")&#42;(Bids!$D$2:$D$500="Won")&#42;(Bids!$F$2:$F$500&lt;&gt;"")&#42;(Bids!$E$2:$E$500&#42;(1+$B$2)&lt;Bids!$F$2:$F$500)&#42;Bids!$E$2:$E$500)&#42;$B$2</code></p>
+
+<p>Gross profit lost on the jobs the increase would have priced you out of, which is the whole margin on each of those jobs:</p>
+
+<p><code>=SUMPRODUCT((Bids!$C$2:$C$500="Private")&#42;(Bids!$D$2:$D$500="Won")&#42;(Bids!$F$2:$F$500&lt;&gt;"")&#42;(Bids!$E$2:$E$500&#42;(1+$B$2)&gt;=Bids!$F$2:$F$500)&#42;Bids!$E$2:$E$500)&#42;$B$3</code></p>
+
+<table>
+<thead><tr><th>Markup increase</th><th>Wins kept</th><th>Wins lost</th><th>Extra gross profit</th><th>Gross profit lost</th><th>Net</th></tr></thead>
+<tbody>
+<tr><td>1%</td><td>8</td><td>0</td><td>$36,348</td><td>$0</td><td>$36,348</td></tr>
+<tr><td>2%</td><td>7</td><td>1</td><td>$66,968</td><td>$42,960</td><td>$24,008</td></tr>
+<tr><td>3%</td><td>6</td><td>2</td><td>$88,068</td><td>$104,880</td><td>-$16,812</td></tr>
+<tr><td>4%</td><td>6</td><td>2</td><td>$117,424</td><td>$104,880</td><td>$12,544</td></tr>
+<tr><td>5%</td><td>5</td><td>3</td><td>$119,870</td><td>$185,610</td><td>-$65,740</td></tr>
+<tr><td>6%</td><td>4</td><td>4</td><td>$131,988</td><td>$215,250</td><td>-$83,262</td></tr>
+</tbody>
+</table>
+
+<p>One point is the best step on this year's data, and 6 points loses $83,262. The asymmetry is the whole reason: a lost job takes its full 15 percent margin with it, while the increase only adds the increment on the jobs that survive. At 15 percent margin and a 1 point increase, losing one job erases the gain on fifteen jobs of the same size. The median tells you there is room. The test tells you how much of it you can take.</p>
+
+<p>Two limits on this test. It assumes competitors bid the same next year, which they will not, so move one point per quarter and watch whether the private hit rate holds above 30 percent. And it only covers wins where the developer told you the second number, so the test covers all 8 private wins here only because this contractor asked after every award.</p>
+
+<h2>Read the Losses: Near Misses, Blowouts and Silence</h2>
+
+<p>Losses carry three different messages, and column J sorts them.</p>
+
+<h3>Near misses on public work</h3>
+
+<p>All 22 municipal losses came with a posted bid tab. The median loss was 7.9 percent above the winner, and three losses were within 2 percent (0.6, 1.1 and 1.8 percent). Count them with <code>=COUNTIFS(Bids!$C$2:$C$500,"Municipal",Bids!$D$2:$D$500,"Lost",Bids!$J$2:$J$500,"&lt;=0.02")</code>. A loss inside 2 percent is usually decided by one subcontractor quote or one quantity, so pull those three estimates and compare them line by line with the winner's unit prices on the tab. A loss beyond 15 percent (five of the 22 here) is a different job: either the winner self-performs something you sub out, or you read the scope differently. Either way, more markup discipline would not have changed the result.</p>
+
+<h3>The win that should worry you</h3>
+
+<p>The municipal wins were $842,350 against a second-low of $849,089 (0.8 percent), $1,365,900 against $1,391,852 (1.9 percent) and $618,400 against $688,898 (11.4 percent). The first two are normal competitive wins. The third is the one to reopen before you sign: when you are 11.4 percent under the next bidder on a public tab, the likeliest explanation is a missed quantity or scope item. Add a flag in column K, <code>=IF(AND(D2="Won",J2&gt;0.08),"CHECK SCOPE","")</code>, and let it trigger a second review of the takeoff the day the tab posts, while you can still raise a bid mistake with the owner under its procedures.</p>
+
+<h3>Silence on sub-to-GC work</h3>
+
+<p>Only 3 of the 12 sub-to-GC losses came with a number. Track the feedback rate per category:</p>
+
+<p><code>=COUNTIFS(Bids!$C$2:$C$500,$A7,Bids!$D$2:$D$500,"Lost",Bids!$F$2:$F$500,"&lt;&gt;")/E7</code></p>
+
+<p>At 25 percent, the log cannot tell price from relationship, and a 14.3 percent hit rate with no feedback is a category you are bidding blind. Two fixes, in this order. Ask every GC for your rank and the spread after award, and log the answer even when it is only "you were third." Then, once you have 10 or more losses with a number, decide on the data whether to keep bidding that GC. Of the 40 invitations in this category, 26 were already declined, so the selection problem is partly solved. What remains is 9 losses out of 12 with no recorded reason.</p>
+
+<p>If you want to cut the list before you spend the hours, the scored approach in the <a href="/blog/construction-go-no-go-bid-decision-matrix-excel">go no go bid decision matrix</a> uses this same log as its backtest. The two sheets work as a pair: the matrix decides what to bid, and the hit rate tracker checks afterward whether those decisions paid.</p>
+
+<h2>What to Change Next Quarter</h2>
+
+<p>For this contractor, the log supports four moves, each with a number attached:</p>
+
+<ol>
+<li>Raise private developer markup by 1 point, not by the 6.35 percent median. On last year's wins that is worth $36,348 with no job lost. Re-run the test each quarter with the new wins before adding another point.</li>
+<li>Answer every private developer invitation before taking on a marginal municipal bid. Private work returned $1,180.13 of gross profit per estimating hour against $270.38 on municipal work, and 9 private invitations went unanswered.</li>
+<li>Keep bidding municipal work, but only where the last tab for that owner put you within 5 percent, and review every win more than 8 percent below the second bidder before signing.</li>
+<li>Ask for feedback on every sub-to-GC loss and hold the category decision until at least 10 losses have a number.</li>
+</ol>
+
+<p>Hit rate also feeds the forward view. Multiply open bids by the hit rate of their category and you get the expected work that should land in your <a href="/blog/construction-backlog-report-template-excel">construction backlog report</a> over the next quarter, which is a far better staffing signal than the raw dollar value of everything out for bid. And when the markup test says to add a point, check what that point has to cover first: the <a href="/blog/construction-overhead-markup-calculator">overhead markup calculator</a> shows the floor below which a winning bid loses money.</p>
+
+<p>Here is the weekly routine that keeps the log usable:</p>
+
+<ul>
+<li>Every invitation gets a row the day it arrives, including the ones you decline.</li>
+<li>Estimating hours come from the timesheet on the day the bid goes out.</li>
+<li>Download the public bid tab within a week of opening and fill column F.</li>
+<li>After every private award, win or lose, ask for the spread and log it the same day.</li>
+<li>Update realized margins by category when a job closes out, because the markup test runs on realized margin.</li>
+</ul>
+
+<h2>Start With Margins You Can Trust</h2>
+
+<p>Every decision above depends on one input the bid log cannot produce: the gross margin you actually realized on the jobs you won. If that number comes from the bid rather than from the closed job, the markup test overstates what each lost job costs you, and the estimating-to-profit ratios are wrong in the same direction. The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> holds budget lines, actual costs and a variance column per job, and its fixed-price margin tracker gives you the realized margin by job that column B3 needs. It does not keep your bid log or run the markup test for you. Build the ten-column log from this article next to it, fill in last year's bids this week, and run the 1 point test on your own private wins before your next bid goes out.</p>`,
+  },
+  {
     slug: 'construction-winter-conditions-cost-calculator-excel',
     title: 'Construction Winter Conditions Cost Calculator in Excel: Price the Pause Before the Heat',
     metaTitle: 'Construction Winter Conditions Cost Calculator | SheetCraft',
