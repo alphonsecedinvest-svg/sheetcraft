@@ -16,6 +16,186 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-ocip-vs-ccip-wrap-up-insurance-cost-comparison-excel',
+    title: 'Construction OCIP vs CCIP Wrap Up Insurance Cost Comparison in Excel: Price the Credit You Actually Save',
+    metaTitle: 'OCIP vs CCIP Wrap Up Insurance Cost in Excel | SheetCraft',
+    metaDescription: 'OCIP vs CCIP wrap up insurance cost comparison: the worksheet asked $85,900.80 of credit, the carriers returned $56,640. Build the Excel sheet that prices it.',
+    targetKeyword: 'construction OCIP vs CCIP wrap up insurance cost comparison Excel',
+    secondaryKeywords: ['wrap-up insurance deduction subcontractor', 'OCIP insurance credit bid', 'CCIP deductible assessment', 'Texas consolidated insurance program', 'wrap-up completed operations coverage'],
+    excerpt: 'A wrap-up worksheet asked a mechanical subcontractor for $85,900.80 of insurance credit while its carriers would return $56,640 at audit. Add the deductible assessments and the gap is $38,770.80, a tenth of the job profit. Here is the Excel sheet that prices the credit line by line, OCIP or CCIP, with the Texas rules that let you demand the numbers first.',
+    publishedAt: '2026-12-02',
+    readTime: 12,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-ocip-vs-ccip-wrap-up-insurance-cost-comparison-excel.png',
+    imageAlt: 'Large galvanized spiral ducts running under the glazed roof of a commercial building',
+    content: `<p>A mechanical subcontractor bids a $4.8 million package on a medical office building where the insurance is bought centrally. The bid instructions say to remove your insurance cost from the price, and the administrator's worksheet comes back asking for $85,900.80. The subcontractor's carriers, asked the same question, will give back $56,640 at audit. The difference, plus the deductible assessments and reporting time the program pushes down, comes to $38,770.80, about a tenth of the expected profit on the job. A construction OCIP vs CCIP wrap up insurance cost comparison in Excel finds that number while the bid can still change, and it works the same way whether the owner or the general contractor runs the program.</p>
+
+<p>Every figure below comes from one worked example: the rates, premiums and claim frequency are illustrations chosen for the example. The statutes are real and cited section by section. Rebuild the sheet with your own policy numbers and the program's own manual, and the result will be yours.</p>
+
+<h2>What the Worksheet Asks For and What Your Carriers Give Back</h2>
+
+<p>In a wrap-up, one policy covers the enrolled contractors' work on the site. When the owner buys it, it is an OCIP (owner controlled insurance program). When the general contractor buys it, it is a CCIP (contractor controlled). Either way, the sponsor paid for coverage you would otherwise have priced into your bid, so it asks you to take that cost out.</p>
+
+<p>The trouble is in how the deduction is computed. The worksheet in this example applies your rates to the job: workers comp rate times job payroll, liability rate times contract value, umbrella cost as a share of revenue. That measures what the insurance cost you on paper. What you save is whatever your own carriers stop charging you at the year-end audit, and the two numbers only match on one line.</p>
+
+<table>
+<thead><tr><th>Coverage line</th><th>Deduction asked</th><th>Saved at your audit</th><th>You lose</th></tr></thead>
+<tbody>
+<tr><td>Workers comp (job payroll x rate x mod)</td><td>$38,860.80</td><td>$33,792.00</td><td>$5,068.80</td></tr>
+<tr><td>General liability (receipts x rate)</td><td>$32,640.00</td><td>$22,848.00</td><td>$9,792.00</td></tr>
+<tr><td>Umbrella (share of annual premium)</td><td>$14,400.00</td><td>$0.00</td><td>$14,400.00</td></tr>
+<tr><td>Total</td><td>$85,900.80</td><td>$56,640.00</td><td>$29,260.80</td></tr>
+</tbody>
+</table>
+
+<p>Each row has a specific cause. On workers comp, the worksheet used the whole job payroll of $1,380,000, which includes $180,000 of shop fabrication done in the subcontractor's own building. That shop payroll is off the site, outside the wrap-up, and stays on the subcontractor's own policy. On general liability, the example carrier still charges 30 percent of the standard rate on receipts from enrolled work, because the subcontractor's policy keeps covering things the wrap-up does not, so only 70 percent of the liability line comes back. On the umbrella, the carrier confirmed in writing that a flat annual premium of $66,000 does not move for one project. The worksheet spread it at $3.00 per $1,000 of revenue and asked for $14,400 that nobody will ever refund.</p>
+
+<p>Before the bid goes out, that is $29,260.80 handed over in the deduction alone, 1.79 percent of the contract asked against 1.18 percent actually saved.</p>
+
+<h2>Build the Credit Sheet Line by Line</h2>
+
+<p>Put the inputs in column B of a sheet called Wrap Credit. Everything here comes from documents you already have or can get in a day: your policy declarations, your last audit, your loss runs and the program manual.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Example value</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Contract value before deduction</td><td>$4,800,000</td><td>Your estimate</td></tr>
+<tr><td>B4</td><td>Total job payroll</td><td>$1,380,000</td><td>Labor estimate</td></tr>
+<tr><td>B5</td><td>Off-site shop payroll in B4</td><td>$180,000</td><td>Labor estimate, shop crew</td></tr>
+<tr><td>B6</td><td>Workers comp rate per $100 payroll</td><td>3.20</td><td>Policy declarations</td></tr>
+<tr><td>B7</td><td>Experience mod</td><td>0.88</td><td>Current rating worksheet</td></tr>
+<tr><td>B8</td><td>Liability rate per $1,000 receipts</td><td>6.80</td><td>Policy declarations</td></tr>
+<tr><td>B9</td><td>Liability charge on enrolled receipts, % of standard</td><td>30%</td><td>Written answer from your carrier</td></tr>
+<tr><td>B10</td><td>Umbrella annual premium</td><td>$66,000</td><td>Declarations</td></tr>
+<tr><td>B11</td><td>Annual revenue</td><td>$22,000,000</td><td>Last fiscal year</td></tr>
+<tr><td>B12</td><td>Umbrella reduction confirmed for this job</td><td>$0</td><td>Written answer from your carrier</td></tr>
+<tr><td>B13</td><td>Deductible assessment per claim</td><td>$5,000</td><td>Program manual</td></tr>
+<tr><td>B14</td><td>Claims reaching the deductible per $1M on-site payroll</td><td>1.2</td><td>Your loss runs, last 3 to 5 years</td></tr>
+<tr><td>B15 to B17</td><td>Reporting hours per month, months, loaded hourly cost</td><td>3, 14, $55</td><td>Program manual, schedule, payroll</td></tr>
+<tr><td>B18</td><td>Quote for completed operations after the program term</td><td>blank</td><td>Your agent</td></tr>
+</tbody>
+</table>
+
+<p>The outputs go in column E. The first pair reproduces the worksheet's workers comp line and then corrects it:</p>
+
+<ul>
+<li><code>=B4/100&#42;B6&#42;B7</code> in E3 gives $38,860.80, the deduction as asked.</li>
+<li><code>=(B4-B5)/100&#42;B6&#42;B7</code> in E4 gives $33,792.00, the premium that actually leaves your policy.</li>
+</ul>
+
+<p>Liability and umbrella follow the same pattern. <code>=B3/1000&#42;B8</code> in E5 is the asked liability credit of $32,640, and <code>=E5&#42;(1-B9)</code> in E6 is the $22,848 your carrier returns. <code>=B10/B11&#42;B3</code> in E7 is the $14,400 umbrella allocation, and E8 is simply <code>=B12</code>, which is zero until a carrier says otherwise in writing.</p>
+
+<p>Then the totals: <code>=E3+E5+E7</code> in E9 ($85,900.80 asked), <code>=E4+E6+E8</code> in E10 ($56,640 saved), and <code>=E9-E10</code> in E11, the over-credit of $29,260.80. Add a flag beside it so nobody sends a bid without looking: <code>=IF(E11&gt;0,"CREDIT EXCEEDS SAVINGS","OK")</code>.</p>
+
+<p>One more check belongs on workers comp. If your annual premium is large enough to earn a premium discount, ask your agent whether pulling $1,200,000 of payroll out of your own policy moves you into a smaller discount. In this example the annual premium falls from $211,200 to $177,408, and a smaller discount on what remains would shave the E4 savings further.</p>
+
+<h2>The Costs a Wrap-Up Leaves With You</h2>
+
+<p>The deduction is half the comparison. The other half is what the program pushes back down to you, and none of it appears on the worksheet.</p>
+
+<h3>Deductible assessments</h3>
+
+<p>Texas law assumes programs will charge contractors for part of the sponsor's deductible: 151.003(7) requires the principal to disclose the method of calculating any such assessment. In this example the manual charges $5,000 per claim caused by your work. The expected cost comes from your own claim history:</p>
+
+<p><code>=(B4-B5)/1000000&#42;B14&#42;B13</code> in E12 gives 1.44 expected claims on $1,200,000 of on-site payroll, times $5,000, or $7,200.</p>
+
+<table>
+<thead><tr><th>Claims reaching the deductible</th><th>Assessments you pay</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>$0</td></tr>
+<tr><td>1</td><td>$5,000</td></tr>
+<tr><td>2</td><td>$10,000</td></tr>
+<tr><td>3</td><td>$15,000</td></tr>
+<tr><td>4</td><td>$20,000</td></tr>
+</tbody>
+</table>
+
+<p>Read the table against the over-credit. It takes 5.85 claims at $5,000 to equal the $29,260.80 you gave away in the deduction before anything went wrong on site. On these numbers, the worksheet deserves more of your negotiating time than the deductible clause.</p>
+
+<h3>Reporting time</h3>
+
+<p>Enrolled contractors report payroll to the program and keep the records for its audit (151.003(8)(A) lists both among the duties a Texas principal must describe). In this example the manual asks for a monthly report. At 3 hours a month for 14 months at $55 an hour, <code>=B15&#42;B16&#42;B17</code> in E13 gives $2,310. It is small, but it is a real cost of the program and it belongs in the bid.</p>
+
+<h3>Everything off the site</h3>
+
+<p>The wrap-up covers the project site described in the program documents. Your shop, your trucks on the road and your equipment yard stay on your own policies. That is why B5 exists, and why the shop crew's payroll must never ride along in the deduction.</p>
+
+<h3>Completed operations after the program ends</h3>
+
+<p>In Texas, a consolidated program that provides general liability must provide completed operations coverage for at least three years (Texas Insurance Code 151.051). A claimant has 10 years after substantial completion to sue a builder over a defective or unsafe condition (Civil Practice and Remedies Code 16.009(a), 8 years when the claimant is a governmental entity), and a written claim presented inside that window extends the deadline to two years from the date the claim is presented (16.009(c)). A program that buys the minimum leaves years 4 through 10 on whatever liability coverage you carry then.</p>
+
+<p>Ask your agent two questions in writing. Does my policy carry a wrap-up exclusion endorsement for this project (ISO form CG 21 54 is the common one)? If it does, does the exclusion still apply after the program's completed operations term has ended? If the answer is yes, B18 needs a price. Until it has one, put <code>=IF(B18="","GET QUOTE",B18)</code> in E14 so the open item is visible on the summary. A <a href="/blog/contractor-callback-warranty-reserve-accrual-excel">callback and warranty reserve</a> covers the cost of fixing your own work after turnover; a third party's liability claim in year 6 is outside it and needs the B18 answer.</p>
+
+<h2>OCIP vs CCIP: Same Math, Different Counterparty</h2>
+
+<p>The credit sheet does not change between the two programs. What changes is who you negotiate with, where the money goes and who owes you the information.</p>
+
+<table>
+<thead><tr><th>Question</th><th>OCIP</th><th>CCIP</th></tr></thead>
+<tbody>
+<tr><td>Who buys the policy (the principal)</td><td>Owner</td><td>General contractor</td></tr>
+<tr><td>Who receives your deduction</td><td>Owner, through the GC's price</td><td>General contractor</td></tr>
+<tr><td>Who sets the deductible assessment</td><td>Owner's program manual</td><td>GC's program manual</td></tr>
+<tr><td>Who must give you the program information in Texas</td><td>The GC, passing on what the owner gave it (151.004)</td><td>The GC directly, as principal (151.003)</td></tr>
+<tr><td>Who you can ask for a copy of the policy</td><td>The principal or your direct contract party (151.007)</td><td>Same</td></tr>
+</tbody>
+</table>
+
+<p>Under a CCIP, your customer and the insurance buyer are the same company. The deduction you give lowers the GC's own cost on the program it sponsors, and the deductible assessment is collected by the party that also approves your pay applications. That does not make a CCIP worse for you, but it puts the credit, the backcharge and the payment in one negotiation. Under an OCIP, the GC is a pass-through, and the deduction is meant to reach the owner through the GC's price. The Texas chapter covers both: 151.105(1) names owner-controlled and contractor-controlled programs alike.</p>
+
+<p>If you already track <a href="/blog/certificate-of-insurance-tracking-spreadsheet">certificates of insurance</a> for your own lower tiers, enrollment status belongs on the same log, because an enrolled sub-tier is insured on the site by the program while a non-enrolled one must show you its own coverage for the same work.</p>
+
+<h2>What Texas Lets You Demand Before You Sign</h2>
+
+<p>Texas Insurance Code chapter 151 turns the questions above into obligations. Section 151.003 requires the principal, no later than the 10th day before entering the contract, to give you eight items, including:</p>
+
+<ul>
+<li>a description of the project site covered by the program;</li>
+<li>a summary of the coverages provided, with policy forms, limits, sublimits, terms and material endorsements;</li>
+<li>a summary of the coverages you must still provide yourself;</li>
+<li>instructions on how to include or exclude the program's insurance costs in your proposal (151.003(6));</li>
+<li>the method of calculating any assessment charged to you for the principal's payment of a deductible (151.003(7));</li>
+<li>your duties for payroll reporting, record retention, claims and safety inspections.</li>
+</ul>
+
+<p>Every input in column B that comes from the program manual is on that list. If the information does not arrive within the 10 days, 151.006 lets you elect not to enroll. A contractor that does not enroll and still takes the work must buy coverage that substantially matches what non-enrolled parties on the project carry, and the principal or contractor must compensate you for the actual cost of that coverage (151.006(c) and (d)). After you start, you can request a complete copy of the policy in writing; it is due by the later of 30 days after the request or 60 days after your covered work begins (151.007), and failing to provide it by the later of 75 days after the request or 90 days after work begins is a material breach of your contract (151.008). None of this can be waived by contract (151.151).</p>
+
+<p>Two limits: the chapter defines a construction project to exclude single family houses, townhouses and duplexes (151.001(2)), and outside Texas none of it binds the sponsor. The list still works as a checklist anywhere. Ask for the same items in writing with the bid documents, and treat a sponsor that will not state its deductible method as a $5,000 to $20,000 unknown in your price.</p>
+
+<h2>Two Bids, One Job</h2>
+
+<p>Here is the whole comparison on one screen. The sponsor expects the contract value minus its worksheet: <code>=B3-E9</code> in E15, or $4,714,099.20. The bid that holds your margin is the contract value minus what you actually save, plus what the program leaves with you: <code>=B3-E10+E12+E13+N(B18)</code> in E16, or $4,752,870.00. <code>N(B18)</code> reads a blank quote as zero, which is why the GET QUOTE flag in E14 matters.</p>
+
+<table>
+<thead><tr><th>Line</th><th>Sponsor's version</th><th>Your version</th></tr></thead>
+<tbody>
+<tr><td>Contract value before deduction</td><td>$4,800,000.00</td><td>$4,800,000.00</td></tr>
+<tr><td>Insurance credit</td><td>-$85,900.80</td><td>-$56,640.00</td></tr>
+<tr><td>Expected deductible assessments</td><td>$0.00</td><td>$7,200.00</td></tr>
+<tr><td>Payroll reporting</td><td>$0.00</td><td>$2,310.00</td></tr>
+<tr><td>Completed operations after year 3</td><td>$0.00</td><td>GET QUOTE</td></tr>
+<tr><td>Bid</td><td>$4,714,099.20</td><td>$4,752,870.00</td></tr>
+</tbody>
+</table>
+
+<p><code>=E16-E15</code> in E17 gives $38,770.80, which is 0.81 percent of the contract. That sounds small until you set it against an 8 percent net margin: $38,770.80 is 10.1 percent of the $384,000 profit this job was supposed to make.</p>
+
+<p>What to do with the number:</p>
+
+<ol>
+<li>Send the administrator your own credit calculation with the bid, line by line, with the carrier letters for B9 and B12 attached, and ask the administrator to use those figures.</li>
+<li>Carry E12 and E13 as cost lines in your estimate under a program heading, so they survive value engineering.</li>
+<li>Get the B18 answer before the contract is signed. If your agent cannot quote it, qualify the bid on that point.</li>
+<li>In Texas, put the 10-day date from 151.003 on the bid calendar. If the information is late, you hold the option to stay off the program and be paid your actual insurance cost.</li>
+</ol>
+
+<p>The same over-credit shows up in your <a href="/blog/construction-overhead-markup-calculator">overhead markup</a> if you let it: an umbrella premium that does not move is still overhead, and the jobs that are not on a wrap-up end up carrying the share the deduction took away.</p>
+
+<h2>Keep the Credit in Your Job Budget</h2>
+
+<p>The worksheet fight happens once, at bid time. The deductible assessments, the monthly payroll reports and the audit adjustment arrive over the next 14 months, and that is where a credit priced at bid time quietly turns into a loss on a job that looked fine. The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> gives each of those items a budget line with actual costs and a variance column next to it, logs every invoice and payment by vendor, status and date, and its fixed-price margin tracker shows the profit left on the job as assessments come in. It does not build the credit sheet or read the program manual for you. Build the Wrap Credit sheet from this article, run it on your next enrolled bid, and carry E12, E13 and E14 into the budget as their own lines the day the contract is signed.</p>`,
+  },
+  {
     slug: 'contractor-bid-hit-rate-tracker-excel',
     title: 'Contractor Bid Hit Rate Tracker in Excel: Read the Wins Before You Raise Your Markup',
     metaTitle: 'Contractor Bid Hit Rate Tracker Excel | SheetCraft',
