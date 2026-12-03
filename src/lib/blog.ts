@@ -16,6 +16,173 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-swppp-stormwater-compliance-cost-calculator-excel',
+    title: 'Construction SWPPP Stormwater Compliance Cost Calculator in Excel: Price the Rain, Not the Month',
+    metaTitle: 'SWPPP Stormwater Compliance Cost Calculator | SheetCraft',
+    metaDescription: 'SWPPP stormwater compliance cost calculator in Excel: count storm inspections from NOAA rain data, price repairs per rain day and the stabilization tail.',
+    targetKeyword: 'construction SWPPP stormwater compliance cost calculator Excel',
+    secondaryKeywords: ['SWPPP inspection cost', 'stormwater inspection frequency', 'erosion control budget', 'construction general permit', 'notice of termination'],
+    excerpt: 'A 3.8-acre site in Boston pays $4,885 more for the 14-day inspection schedule that sounds lighter, while the same choice saves $1,605 in Albuquerque. Count storm inspections from real rainfall, price repairs per rain day and budget the stabilization tail before the bid.',
+    publishedAt: '2026-12-03',
+    readTime: 13,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-swppp-stormwater-compliance-cost-calculator-excel.png',
+    imageAlt: 'Silt fence staked along a graded construction site after rain, with puddles on bare soil and straw mulch on the slope beside it',
+    content: `<p>A general contractor prices erosion control on a 3.8-acre retail pad the way most estimates do it: one line in general conditions, a monthly figure times seven months of sitework. The rain does not cooperate with that line. On the same job, May costs more than twice what June costs, the cheaper-looking inspection schedule turns out to be $4,885 more expensive, and the permit keeps billing for seven months after the building is finished because the grass has not come in. A construction SWPPP stormwater compliance cost calculator in Excel prices those three things from the permit's own rules and from real rainfall, so the number in the bid comes from the job's own rain record.</p>
+
+<p>The job, the contractor quotes and the repair rate below are one worked example, chosen to illustrate the method. The rainfall is real: NOAA daily records for Boston Logan and Albuquerque International from April 2025 onward. The permit rules come from EPA's 2022 Construction General Permit (CGP) as modified, cited part by part. Replace the example quotes with your own and the sheet gives your number.</p>
+
+<h2>What the Permit Puts in Your Budget</h2>
+
+<p>A SWPPP (stormwater pollution prevention plan) is the document; the permit is what sets the costs. EPA issues the CGP directly in Massachusetts, New Hampshire, New Mexico, the District of Columbia, most Indian country and most U.S. territories. Elsewhere, apart from some federal facilities, the state issues its own construction general permit with its own numbers. The structure of this sheet works for any of them, as long as every threshold sits in an input cell you fill from your own permit.</p>
+
+<p>Here is what the 2022 CGP requires, and the budget line each rule creates:</p>
+
+<table>
+<thead><tr><th>CGP part</th><th>Requirement</th><th>Budget line it creates</th></tr></thead>
+<tbody>
+<tr><td>1.1.2</td><td>Coverage if you disturb 1 acre or more, or less than 1 acre within a common plan of development that disturbs 1 acre or more</td><td>SWPPP preparation, notice of intent</td></tr>
+<tr><td>4.2</td><td>Inspect at least every 7 calendar days, or every 14 calendar days plus within 24 hours of a storm producing 0.25 inches or more of rain in 24 hours</td><td>Inspections</td></tr>
+<tr><td>5.2.1</td><td>Fix a problem by the close of the next business day; install a new or replacement control within 7 calendar days of discovery</td><td>Repair crew on call after rain</td></tr>
+<tr><td>2.2.14</td><td>Start stabilizing immediately where work stops for 14 days or more; finish within 14 days (5 acres or less disturbed at one time) or 7 days (over 5 acres)</td><td>Seed, mulch and blanket during the job</td></tr>
+<tr><td>2.2.14c, 8.2.1</td><td>Final stabilization at 70 percent of native vegetative cover, controls removed, before and after photos</td><td>Stabilization tail, removal</td></tr>
+<tr><td>8.4</td><td>Notice of termination within 30 calendar days after the conditions are met</td><td>The date the costs stop</td></tr>
+</tbody>
+</table>
+
+<p>Behind all of it sits the Clean Water Act penalty at 33 U.S.C. 1319(d): up to $68,445 per day per violation for penalties assessed on or after January 8, 2025, according to the inflation table in 40 CFR 19.4. Nobody should budget that number as an expected cost. It is the reason the inspection reports have to exist, signed, and kept for three years after coverage ends (Part 4.7.4).</p>
+
+<p>One date matters for anyone pricing work now: the 2022 CGP expires on February 17, 2027. EPA published a proposed 2027 CGP in the Federal Register on August 3, 2026. If your job runs past February 2027, check the final 2027 text before you lock the inputs.</p>
+
+<h2>The Inspection Schedule Is a Bet on Rainfall</h2>
+
+<p>Part 4.2 lets the operator pick one of two schedules. Weekly looks expensive because it guarantees about 4.3 inspections a month whether it rains or not. Every 14 days plus storm events looks cheap because the routine count halves. Which one costs less depends entirely on how often it rains 0.25 inches or more where the site is.</p>
+
+<p>Take the example job: active sitework from April 1 to October 31, 2025, a third-party inspector at $225 for a routine visit and $295 for a storm visit (it has to happen within 24 hours, which means call-outs on short notice). The inputs sheet holds the start date in <code>Inputs!B7</code>, the end date in <code>Inputs!B8</code>, the routine rate in <code>Inputs!B5</code> and the storm rate in <code>Inputs!B6</code>.</p>
+
+<p>Routine inspections on the weekly schedule: <code>=INT((Inputs!B8-Inputs!B7)/7)+1</code> returns 31. On the 14-day schedule, <code>=INT((Inputs!B8-Inputs!B7)/14)+1</code> returns 16. The storm inspections come from the rain sheet described in the next section. Here is the result with real 2025 rainfall for two cities where EPA is the permitting authority:</p>
+
+<table>
+<thead><tr><th>Apr 1 to Oct 31, 2025</th><th>Boston, MA</th><th>Albuquerque, NM</th></tr></thead>
+<tbody>
+<tr><td>Total rainfall (inches)</td><td>23.59</td><td>5.55</td></tr>
+<tr><td>Days with 0.25 in. or more</td><td>29</td><td>6</td></tr>
+<tr><td>Storm inspections required</td><td>28</td><td>6</td></tr>
+<tr><td>Weekly schedule: 31 x $225</td><td>$6,975</td><td>$6,975</td></tr>
+<tr><td>14-day schedule: 16 x $225 + storms x $295</td><td>$11,860</td><td>$5,370</td></tr>
+<tr><td>14-day minus weekly</td><td>+$4,885</td><td>-$1,605</td></tr>
+</tbody>
+</table>
+
+<p>In Boston, the schedule that sounds lighter costs $4,885 more over seven months. In Albuquerque, the same choice saves $1,605. The break-even is one line: <code>=(B15-B16)&#42;Inputs!B5/Inputs!B6</code>, where B15 and B16 hold the two routine counts. It returns 11.44 storm inspections over the active period, about 1.63 per month. Boston averaged 4 a month. Albuquerque averaged fewer than 1.</p>
+
+<p>The model counts storm visits and routine visits separately, even when they land on the same day. If your inspector can combine them and your permit allows it, the 14-day total drops slightly. In Boston it does not drop by $4,885.</p>
+
+<h2>Counting Storm Inspections from Daily Rain Data</h2>
+
+<p>The permit does not ask for one inspection per rainy day. It asks for one inspection within 24 hours of a qualifying storm, and when a storm keeps producing 0.25 inches or more on consecutive days, it asks for two: one after the first day and one after the last day (Part 4.2.2, with a worked example in footnote 69). In Boston, October 12 to 14, 2025 brought 0.45, 1.67 and 0.30 inches: three qualifying days, two inspections. That storm is why the 7 qualifying days that month produced only 6 inspections.</p>
+
+<p>Download your nearest station's daily precipitation from NOAA's Climate Data Online (the PRCP column of the daily summaries), for the same months of the last two or three years. Put dates in column A of a sheet named Rain, inches in column B, starting at row 6 and leaving row 5 empty so the first day has a neighbor above it. Then:</p>
+
+<ul>
+<li>Column C, qualifying day: <code>=--(B6&gt;=Inputs!$B$4)</code>, with 0.25 in <code>Inputs!B4</code>. If your state permit uses a different threshold, change that one cell.</li>
+<li>Column D, inspection required: <code>=IF(C6=0,0,IF(OR(C5=0,C7=0),1,0))</code>. A qualifying day after a dry day is the first day of a storm. A qualifying day before a dry day, with rain the day before, is the last day. A day in the middle of a run returns 0.</li>
+<li>Monthly count, with the first of the month in A6 of a Monthly sheet: <code>=SUMIFS(Rain!$D:$D,Rain!$A:$A,"&gt;="&amp;A6,Rain!$A:$A,"&lt;="&amp;EOMONTH(A6,0))</code>.</li>
+</ul>
+
+<p>Test column D against the permit's own example before trusting it: 0.30, 0.25 and 0.10 inches on three consecutive days must return 1, 1 and 0.</p>
+
+<p>Two limits are worth writing next to the sheet. Daily totals run midnight to midnight, so a storm that drops 0.15 inches before midnight and 0.15 after is a qualifying event under the permit's 24-hour rule and invisible in daily data; the count is a floor. And Part 4.2.3 requires a rain gauge on site or a representative weather station, with the reading recorded in the inspection report. The historical data prices the bid. The gauge is what the inspector answers to. If you already keep a <a href="/blog/construction-weather-delay-log-excel">weather delay log</a>, the same daily rain column feeds both sheets.</p>
+
+<h2>Repairs Follow the Rain, Not the Calendar</h2>
+
+<p>On the example job, inspections are not the largest line. Repairs are. Every qualifying rain day undercuts some silt fence, fills some inlet protection and pushes mud past the construction entrance, and Part 5.2.1 gives you until the close of the next business day to fix it, or 7 calendar days when a control has to be replaced. The example uses $340 per qualifying day for crew time and materials. Over 29 qualifying days in Boston, that is $9,860.</p>
+
+<p>Do not use $340. Pull it from your own corrective action log on the last few jobs: total repair cost divided by qualifying rain days over the same period, <code>=SUM(CALog!E:E)/SUM(Rain!C:C)</code> with both ranges limited to the dates of that job. A crew that keeps the log by date can calibrate this in an afternoon.</p>
+
+<p>Now the month-by-month cost in Boston on the weekly schedule, with $450 a month of routine maintenance (inlet cleanout, top-dressing the entrance stone). The monthly cost formula on the Monthly sheet is <code>=B6&#42;Inputs!$B$5+Inputs!$B$10+C6&#42;Inputs!$B$9</code>, where B6 holds the routine inspections that fall in the month and C6 the qualifying days:</p>
+
+<table>
+<thead><tr><th>Month (2025)</th><th>Routine inspections</th><th>Qualifying rain days</th><th>Inspections + maintenance + repairs</th></tr></thead>
+<tbody>
+<tr><td>April</td><td>5</td><td>6</td><td>$3,615</td></tr>
+<tr><td>May</td><td>4</td><td>8</td><td>$4,070</td></tr>
+<tr><td>June</td><td>4</td><td>1</td><td>$1,690</td></tr>
+<tr><td>July</td><td>5</td><td>3</td><td>$2,595</td></tr>
+<tr><td>August</td><td>4</td><td>1</td><td>$1,690</td></tr>
+<tr><td>September</td><td>5</td><td>3</td><td>$2,595</td></tr>
+<tr><td>October</td><td>4</td><td>7</td><td>$3,730</td></tr>
+<tr><td>Total</td><td>31</td><td>29</td><td>$19,985</td></tr>
+</tbody>
+</table>
+
+<p>The average is $2,855 a month. A flat allowance at that figure is right over the seven months and off by more than $750 in five of them: May runs $1,215 over it and June $1,165 under. On a cost-loaded schedule, that difference shows up as false variances in spring and fall. On a job that starts in June instead of April, the same flat rate overprices the dry stretch and runs out in October. Price the line by month from the rain table, the same way you would build the rest of your <a href="/blog/construction-general-conditions-cost-estimate-excel">general conditions estimate</a> from durations instead of percentages.</p>
+
+<h2>The Tail After the Building Is Done</h2>
+
+<p>Coverage does not end when the certificate of occupancy arrives. Under Part 8.2.1, you can file the notice of termination only after every disturbed area not covered by a permanent structure reaches final stabilization, which Part 2.2.14c defines as uniform perennial vegetation at 70 percent or more of the native cover of nearby undisturbed areas (or permanent non-vegetative cover such as riprap or pavement). You must also remove the temporary controls (biodegradable ones and those meant for long-term use excepted) and submit before and after photos. Until then, every condition of the permit still applies to you.</p>
+
+<p>Once an area is stabilized, Part 4.4.1 lets you drop to two inspections in the first month, no more than 14 days apart, then one a month until termination. The visits get cheaper, and they continue every month until the notice of termination is filed.</p>
+
+<p>The example job finishes paving at the end of October. Two ways to handle the landscape areas, with the landscaper's own estimate of when 70 percent cover arrives:</p>
+
+<table>
+<thead><tr><th>Tail line</th><th>Seed after paving (Nov 3)</th><th>Seed landscape areas early (Sept 12)</th></tr></thead>
+<tbody>
+<tr><td>Expected 70 percent cover (landscaper's estimate)</td><td>Late May 2026</td><td>Mid-November 2025</td></tr>
+<tr><td>Months of coverage after sitework</td><td>7</td><td>1</td></tr>
+<tr><td>Inspections (2 in month one, then 1 a month)</td><td>8 = $1,800</td><td>2 = $450</td></tr>
+<tr><td>Fence and inlet upkeep at $180 a month</td><td>$1,260</td><td>$180</td></tr>
+<tr><td>Spring reseed of bare spots</td><td>$1,400</td><td>$0</td></tr>
+<tr><td>Extra landscape mobilization</td><td>$0</td><td>$2,600</td></tr>
+<tr><td>Tail total</td><td>$4,460</td><td>$3,230</td></tr>
+</tbody>
+</table>
+
+<p>The early seeding saves $1,230 in cash, which is modest. What it changes is the exposure: one month instead of seven as the operator of record on a site you no longer staff, through a winter of snowplows and thaw, with the per-day penalty in 40 CFR 19.4 applying the whole time.</p>
+
+<p>There is a third route the cash comparison misses. Part 8.2.2 lets an operator terminate once it has transferred control of the site to another operator who has filed its own notice of intent and obtained coverage. On a project where the owner takes the building at substantial completion, the contract can say the owner files that notice for the stabilization tail. Price it either way, but write the answer into the contract. The <a href="/blog/construction-closeout-checklist-final-mile-nobody-plans-for">closeout checklist</a> is where the termination photos and the 30-day deadline in Part 8.4 belong, next to the other items that keep a job open after the crews leave.</p>
+
+<h2>The Full Line, Same Job in Two Cities</h2>
+
+<p>With every piece in the sheet, the erosion and sediment control line for the example job adds up as follows. SWPPP preparation is a consultant quote of $4,200. Installation covers 1,650 feet of silt fence at $3.40 ($5,610), 9 inlet protections at $210 ($1,890), a stabilized construction entrance at $4,600 and a concrete washout at $1,250. Removal is $1.15 a foot of fence ($1,897.50), $45 an inlet ($405) and $1,350 for the entrance.</p>
+
+<table>
+<thead><tr><th>Line</th><th>Boston, weekly, seed after paving</th><th>Albuquerque, 14-day, seed early</th></tr></thead>
+<tbody>
+<tr><td>SWPPP preparation</td><td>$4,200</td><td>$4,200</td></tr>
+<tr><td>Installation</td><td>$13,350</td><td>$13,350</td></tr>
+<tr><td>Inspections, active period</td><td>$6,975</td><td>$5,370</td></tr>
+<tr><td>Routine maintenance, 7 months</td><td>$3,150</td><td>$3,150</td></tr>
+<tr><td>Repairs at $340 per qualifying day</td><td>$9,860</td><td>$2,040</td></tr>
+<tr><td>Stabilization tail</td><td>$4,460</td><td>$3,230</td></tr>
+<tr><td>Removal</td><td>$3,652.50</td><td>$3,652.50</td></tr>
+<tr><td>Total</td><td>$45,647.50</td><td>$34,992.50</td></tr>
+</tbody>
+</table>
+
+<p>Installation, preparation and removal are fixed by the site plan and barely move between cities. The $10,655 gap comes from the three lines driven by weather: inspections, repairs and the tail. Those are the three that a monthly allowance cannot see. Had the Boston job picked the 14-day schedule, its total would be $50,532.50.</p>
+
+<p>The Albuquerque column is conservative on two points. Part 4.4.2 allows arid and semi-arid sites to drop to monthly inspections plus storm events during the seasonally dry period (a month whose long-term average precipitation is 0.5 inches or less, per the permit's definition; EPA publishes a locator tool for it). And the final stabilization criteria have their own exception for arid areas in Part 2.2.14c. Neither is in the model, because both depend on the site's location and should be checked before they are counted.</p>
+
+<p>The same approach works for other compliance programs that look like overhead. The <a href="/blog/construction-silica-exposure-control-plan-cost-calculator-excel">silica exposure control plan</a> calculator prices a written program from the tasks that trigger it. A SWPPP is the same exercise, with rainfall standing in for task hours.</p>
+
+<h2>What to Put in the Bid</h2>
+
+<ol>
+<li>Read your actual permit and fill the input cells from it: rain threshold, inspection intervals, repair deadlines, stabilization days, termination conditions. The EPA numbers above apply only where EPA is the permitting authority.</li>
+<li>Pull two or three years of daily rainfall for your station and count storm inspections by month for the months the job will be open. Compare the two schedules with the break-even formula before you commit to one in the SWPPP.</li>
+<li>Calibrate the repair cost per qualifying day from your own corrective action logs. On the example job it is the second-largest line after installation.</li>
+<li>Price the line by month, with the rain table, and load it into the schedule that way.</li>
+<li>Ask the landscaper when 70 percent cover will realistically arrive, count the tail months, and decide in the contract who holds the permit during that tail.</li>
+<li>Put the removal of controls in the bid as its own line. Part 8.2.1 does not let you terminate with silt fence still in the ground.</li>
+</ol>
+
+<h2>Carry the Line into the Job Budget</h2>
+
+<p>The bid is where you choose the schedule and set the line. The cost then arrives storm by storm over seven months or more, and that is where a SWPPP allowance quietly runs over without anyone tying the overrun to the rain. The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> gives inspections, repairs, maintenance, the tail and removal their own budget lines with actual costs and a variance column next to each, logs every invoice from the inspector and the erosion control sub by vendor, status and date, and its dashboard shows percent spent against percent complete. It does not download rainfall or count storm inspections for you. Build the Rain and Monthly sheets from this article for your next site, then enter the seven lines of the table above as separate budget lines on the day the job is awarded, so the first wet month shows up as a repair variance you already priced.</p>`,
+  },
+  {
     slug: 'construction-ocip-vs-ccip-wrap-up-insurance-cost-comparison-excel',
     title: 'Construction OCIP vs CCIP Wrap Up Insurance Cost Comparison in Excel: Price the Credit You Actually Save',
     metaTitle: 'OCIP vs CCIP Wrap Up Insurance Cost in Excel | SheetCraft',
