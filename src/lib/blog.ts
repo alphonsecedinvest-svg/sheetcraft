@@ -16,6 +16,159 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-material-restocking-fee-return-tracker-excel',
+    title: 'Construction Material Restocking Fee and Return Tracker in Excel: Find the Credits You Never Got',
+    metaTitle: 'Material Restocking Fee and Return Tracker | SheetCraft',
+    metaDescription: 'A $71,400 year of material returns cost $21,464 and the restocking fees were only $8,590. Track tickets, credit memos and causes in Excel to recover the rest.',
+    targetKeyword: 'construction material restocking fee and return tracker Excel',
+    secondaryKeywords: ['restocking fee', 'material return log', 'supplier credit memo tracking', 'construction material returns', 'excess material inventory'],
+    excerpt: 'Restocking fees are the visible cost of sending material back. In a year of 46 returns worth $71,400, they were $8,590 of a $21,464 total, and $13,141 was recoverable: credits that never posted, change-driven fees the owner should carry, and fees charged on vendor errors.',
+    publishedAt: '2026-12-04',
+    readTime: 13,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-material-restocking-fee-return-tracker-excel.png',
+    imageAlt: 'Leftover framing lumber strapped on blocks, a covered stack of gypsum board and empty pallets in a gravel contractor yard',
+    content: `<p>A construction material restocking fee and return tracker in Excel looks like a small housekeeping file, and most contractors who keep one track exactly one number: the fee. That is the wrong column to watch. In the twelve months of return tickets below, the restocking fees came to $8,590. The returns as a whole cost $21,464, and $13,141 of that was money the contractor could have collected or billed to someone else with a log that tied every ticket to a credit memo, a cause and a calendar.</p>
+
+<p>The example is a residential framing and remodeling contractor (hypothetical, numbers built for this article) who pulled every return ticket from a year of supplier statements. Forty-six trips back to the yard, $71,400 of material at invoice value. Here is what those trips cost once each one carries its fee, its handling and its credit.</p>
+
+<h2>What a year of returns actually cost</h2>
+
+<p>Handling is the cost nobody writes down. Two laborer hours to stack, strap and load at a $42 loaded rate, plus $55 for the truck and fuel, is $139 per return trip. Put the inputs in <code>B3</code> (hours), <code>B4</code> (rate) and <code>B5</code> (truck), and the handling cell is <code>=B3&#42;B4+B5</code>. Name it <code>Handling</code>, because every other sheet in the file reads it.</p>
+
+<table>
+<tr><th>Cause</th><th>Returns</th><th>Material returned</th><th>Fees charged</th><th>Handling at $139</th><th>Credits never received</th><th>Total cost</th></tr>
+<tr><td>Over-order (OVR)</td><td>29</td><td>$38,600</td><td>$3,180</td><td>$4,031</td><td>$3,920</td><td>$11,131</td></tr>
+<tr><td>Owner or design change (CHG)</td><td>9</td><td>$21,900</td><td>$4,270</td><td>$1,251</td><td>$1,610</td><td>$7,131</td></tr>
+<tr><td>Vendor error (VEN)</td><td>8</td><td>$10,900</td><td>$1,140</td><td>$1,112</td><td>$950</td><td>$3,202</td></tr>
+<tr><td>Total</td><td>46</td><td>$71,400</td><td>$8,590</td><td>$6,394</td><td>$6,480</td><td>$21,464</td></tr>
+</table>
+
+<p>The fee is 40.0 percent of the total. The other 60 percent splits between handling, which is real but mostly unavoidable once you decide to send material back, and five return tickets whose credit memos never posted to the account. Those five tickets are $6,480 of material that left the yard, came off the jobs, and was paid for in full anyway because nobody matched the ticket to a credit.</p>
+
+<p>Three lines in that table belong to someone other than the contractor:</p>
+<ul>
+<li>The $6,480 of missing credits belongs to the contractor and is sitting with the supplier.</li>
+<li>The $4,270 of fees and $1,251 of handling on change-driven returns, $5,521 together, is a cost of the owner's change and belongs on a change order request.</li>
+<li>The $1,140 of restocking fees on vendor errors should never have been charged: a supplier who shipped the wrong item or a damaged one is taking back its own mistake.</li>
+</ul>
+
+<p>That is $13,141, or 61.2 percent of what returns cost this contractor, recoverable by paperwork. Returned material cost 30.1 percent of its own value to send back. A log that tracks only the fee would report $8,590 and look fine.</p>
+
+<h2>The return clock: full credit, then 25 percent, then nothing</h2>
+
+<p>Every supplier publishes its own terms, and the terms are a calendar. Simonson Lumber's materials return policy (Minnesota, effective November 15, 2021) is a clean example of the shape. Stock products returned within 90 days of invoice in saleable condition receive full credit. After 90 days they carry a 25 percent restocking charge, and after 120 days they are not returnable. Treated lumber must come back within 30 days to receive any credit. Most special orders are not returnable at all, and the ones that are carry a minimum 30 percent restocking charge. Damaged or missing items must be reported within 5 days of delivery.</p>
+
+<p>Contractors Direct, an online tool, equipment and supply retailer, runs a different calendar on the same logic: a minimum 15 percent fee on returns requested more than 30 days after receipt, a minimum 20 percent on tile, a minimum 25 percent on used items, and no returns on special or custom orders once submitted.</p>
+
+<p>Two suppliers, two sets of numbers, so the tracker cannot hard-code anyone's policy. Put each supplier's tiers on a Vendors tab and let the yard sheet read them. The point of the calendar is that leftover material in your yard loses credit value on a schedule you can see in advance. Here is a yard count at one point in time, with the tiers above:</p>
+
+<table>
+<tr><th>Item</th><th>Job</th><th>Type</th><th>Days since invoice</th><th>Value</th><th>Fee today</th><th>Credit today</th><th>Days to next tier</th></tr>
+<tr><td>2x6 SPF studs</td><td>2417</td><td>Stock</td><td>74</td><td>$2,860</td><td>0%</td><td>$2,860</td><td>16, then 25%</td></tr>
+<tr><td>Treated 2x8</td><td>2421</td><td>Treated</td><td>22</td><td>$1,240</td><td>0%</td><td>$1,240</td><td>8, then no credit</td></tr>
+<tr><td>5/8 Type X drywall</td><td>2409</td><td>Stock</td><td>101</td><td>$1,980</td><td>25%</td><td>$1,485</td><td>19, then no credit</td></tr>
+<tr><td>LVL beams</td><td>2415</td><td>Special order</td><td>40</td><td>$3,450</td><td>30% if accepted</td><td>$2,415</td><td>50, then no credit</td></tr>
+<tr><td>Joist hangers</td><td>2417</td><td>Stock</td><td>74</td><td>$128</td><td>0%</td><td>$128</td><td>16, then 25%</td></tr>
+<tr><td>Housewrap rolls</td><td>2403</td><td>Stock</td><td>130</td><td>$640</td><td>Not returnable</td><td>$0</td><td>None</td></tr>
+</table>
+
+<p>$10,298 of material is in the yard, and $6,208 of it (studs, treated lumber, drywall and hangers) changes tier within the next 30 days. The studs lose $715 of credit if they sit 17 more days. The drywall loses its remaining $1,485 at day 120. The LVL beams are the special-order case: the 30 percent applies only if the supplier agrees to take them, so call the rep before you load anything.</p>
+
+<h3>The yard sheet formulas</h3>
+
+<p>Lay out the Yard tab with item in A, job in B, type in C (STOCK, TREATED or SPECIAL), invoice date in D and value in E. Days since invoice in F is <code>=TODAY()-D5</code>. The fee rate in G reads the type and the age and returns 1 when the material is no longer returnable:</p>
+
+<p><code>=IFS(C5="TREATED",IF(F5&lt;=30,0,1),C5="SPECIAL",IF(F5&lt;=90,0.3,1),F5&lt;=90,0,F5&lt;=120,0.25,TRUE,1)</code></p>
+
+<p>Credit today in H is <code>=E5&#42;(1-G5)</code>. Days to the next tier in I is <code>=IF(G5=1,"",IFS(C5="TREATED",30-F5,C5="SPECIAL",90-F5,F5&lt;=90,90-F5,TRUE,120-F5))</code>. The flag in J is what the yard foreman reads on Monday: <code>=IF(I5="","",IF(I5&lt;=21,"DECIDE NOW",""))</code>. Twenty-one days gives a three-week window to either schedule the pickup or assign the material to a job.</p>
+
+<p>Once the Vendors tab exists, replace the hard-coded 30, 90, 120, 0.25 and 0.3 with <code>XLOOKUP</code> calls against the vendor named on the line, so a supplier with a 60-day window gets its own clock.</p>
+
+<h2>Should this material go back at all?</h2>
+
+<p>A return is worth making only when the credit, net of the fee and the trip, beats what the material is worth to you if you keep it. The minimum return value is the handling cost divided by what the fee leaves you: <code>=Handling/(1-G5)</code>. At $139 per trip, anything under $139 loses money even with no fee, anything under $185.33 loses money at 25 percent, and anything under $198.57 loses money at 30 percent. When the return rides back on a supplier truck that was coming to the site anyway, the $55 truck cost drops out and the no-fee threshold falls to $84.</p>
+
+<p>Keeping material has a value too, but only if a job will use it. Give each line two estimates you can defend: the probability <code>P</code> that the next jobs on the board will use it before it ages out, and a shrink rate <code>S</code> for damage, weather and walk-off in the yard. Return value is <code>=E5&#42;(1-G5)-Handling</code>. Keep value is <code>=E5&#42;P5&#42;(1-S5)</code>. The decision is <code>=IF(K5&gt;L5,"RETURN","KEEP")</code>.</p>
+
+<table>
+<tr><th>Item</th><th>Value</th><th>Fee</th><th>Use probability</th><th>Shrink</th><th>Return value</th><th>Keep value</th><th>Decision</th></tr>
+<tr><td>2x6 SPF studs</td><td>$2,860</td><td>0%</td><td>60%</td><td>8%</td><td>$2,721.00</td><td>$1,578.72</td><td>Return, by $1,142.28</td></tr>
+<tr><td>5/8 Type X drywall</td><td>$1,980</td><td>25%</td><td>80%</td><td>5%</td><td>$1,346.00</td><td>$1,504.80</td><td>Keep, by $158.80</td></tr>
+<tr><td>Joist hangers</td><td>$128</td><td>0%</td><td>90%</td><td>0%</td><td>-$11.00</td><td>$115.20</td><td>Keep, by $126.20</td></tr>
+<tr><td>Treated 2x8</td><td>$1,240</td><td>0%</td><td>50%</td><td>10%</td><td>$1,101.00</td><td>$558.00</td><td>Return, by $543.00</td></tr>
+</table>
+
+<p>The drywall shows why the fee alone misleads. At 25 percent it already looks like a loss, so the instinct is to keep it, and here keeping is right, but only because an 80 percent chance of use is on the board. Drop that estimate to 60 percent and the keep value falls to $1,128.60, and the return wins by $217.40. The hangers go in the truck box for job 2417's punch list. The treated lumber goes back this week, because in 8 days its return value drops to zero.</p>
+
+<h2>Code the cause, because the cause decides who pays</h2>
+
+<p>The cause code column is the reason the log pays for itself. Three codes cover most returns, and each one routes the cost somewhere different.</p>
+
+<h3>OVR: your own over-order goes back to the estimate</h3>
+
+<p>Over-order returns are the contractor's cost and nobody else's. In the example, 29 of them cost $3,180 in fees and $4,031 in handling, $7,211 before counting missing credits. The fix is upstream: a return coded OVR means the quantity ordered exceeded what the crew used, so it is a data point for the waste allowance on that material. Sum OVR returns by material category with <code>=SUMIFS(Returns!$G:$G,Returns!$F:$F,"OVR",Returns!$Q:$Q,A5)</code> and feed the result into the ordered-against-installed comparison described in the <a href="/blog/construction-material-waste-factor-calculator-excel/">material waste factor calculator</a>. If framing lumber shows up as OVR on most jobs, the waste factor for framing lumber is set higher than your crews consume.</p>
+
+<h3>CHG: the owner's change pays for the trip</h3>
+
+<p>When an owner swaps a window package, changes a floor finish or deletes a room, the material already bought for the old scope has to go somewhere. The restocking fee on that return, the trip and the credit you lose to the special-order rules are costs created by the change. They belong on the change order request as direct costs, with the supplier's credit memo attached as backup, priced the same way as the rest of the change (see the <a href="/blog/construction-change-order-markup-calculator-excel/">change order markup calculator</a> for the layers). Read your contract's change clause first for what costs it allows. In the example, $5,521 of fees and handling on nine change-driven returns was absorbed because the return happened weeks after the change order was signed and nobody connected the two.</p>
+
+<p>Give every CHG line a change order reference in column P, and flag the empty ones: <code>=IF(AND(F5="CHG",P5=""),"ADD TO CO","")</code>. Run that flag before you submit any change order request on the same job, not after.</p>
+
+<h3>VEN: a vendor error is a rejection, and you have a deadline</h3>
+
+<p>When the supplier ships the wrong item, the wrong quantity or damaged goods, the return is not a return of your surplus. Under Article 2 of the Uniform Commercial Code (section 2-601 in the uniform text; check the version your state adopted), if goods fail in any respect to conform to the contract, the buyer may reject the whole, accept the whole, or accept some commercial units and reject the rest. Section 2-602 adds the condition that matters for a job site: rejection must happen within a reasonable time after delivery and is ineffective unless the buyer seasonably notifies the seller. Section 2-606 says that failing to make an effective rejection, after a reasonable opportunity to inspect, counts as acceptance, and section 2-607 says the buyer must pay at the contract rate for goods accepted.</p>
+
+<p>The uniform text also lets the parties agree otherwise on remedies (sections 2-718 and 2-719), which is where the supplier's own terms come in. Simonson's 5-day window for reporting damaged or missing items is that kind of term. So a VEN line has two dates that matter: delivery and the date you notified the supplier in writing. Add both, and flag any vendor-error line that carries a fee: <code>=IF(AND(F5="VEN",H5&gt;0),"DISPUTE FEE","")</code>. In the example, eight vendor errors carried $1,140 of fees. The $1,112 of handling on those trips is a harder conversation; the fees are not.</p>
+
+<h2>Match every return ticket to a credit memo</h2>
+
+<p>The single most expensive line in the first table is credits that never arrived, and it is the easiest to catch. The return ticket and the credit memo are two different documents. The ticket is written in the yard when the material comes off the truck. The credit memo is issued later by the supplier's accounting, sometimes weeks later, sometimes against the wrong job, sometimes not at all. If accounts payable pays from the original invoice, the bill gets paid in full whether or not the credit ever posts.</p>
+
+<p>Set up the Returns tab one row per ticket:</p>
+
+<table>
+<tr><th>Column</th><th>Field</th><th>Formula or entry</th></tr>
+<tr><td>A</td><td>Return ticket or RA number</td><td>Entry, from the yard ticket</td></tr>
+<tr><td>B</td><td>Date returned</td><td>Entry</td></tr>
+<tr><td>C, D, E</td><td>Job, vendor, original invoice number</td><td>Entry</td></tr>
+<tr><td>F</td><td>Cause code</td><td>OVR, CHG or VEN, from a data validation list</td></tr>
+<tr><td>G</td><td>Material value at invoice price</td><td>Entry</td></tr>
+<tr><td>H</td><td>Restocking fee charged</td><td>Entry, from the ticket or memo</td></tr>
+<tr><td>I</td><td>Expected credit</td><td><code>=G5-H5</code></td></tr>
+<tr><td>J</td><td>Credit memo number</td><td><code>=XLOOKUP(A5,Credits!$C:$C,Credits!$A:$A,"")</code></td></tr>
+<tr><td>K</td><td>Credit amount received</td><td><code>=XLOOKUP(A5,Credits!$C:$C,Credits!$B:$B,0)</code></td></tr>
+<tr><td>L</td><td>Days open</td><td><code>=IF(J5="",TODAY()-B5,"")</code></td></tr>
+<tr><td>M</td><td>Status</td><td><code>=IF(J5="",IF(L5&gt;30,"CHASE","OPEN"),IF(K5&lt;I5-1,"SHORT","OK"))</code></td></tr>
+</table>
+
+<p>The Credits tab is a paste of the supplier's credit memos from your accounting export: memo number in A, amount in B, and the return ticket number the supplier referenced in C. When a supplier does not print your ticket number on the memo, ask on the next statement call for the ticket number to appear in the memo reference.</p>
+
+<p>The number to put at the top of the file is unclaimed credit older than 30 days: <code>=SUMIFS(Returns!$I:$I,Returns!$J:$J,"",Returns!$B:$B,"&lt;"&amp;(TODAY()-30))</code>. In the example, that cell would have shown $6,480 across five tickets. A SHORT status catches the other failure, a credit that posted for less than expected. Check those for a fee charged on a vendor error, and for surcharge lines: if the original invoice carried a fuel or tariff surcharge line, the credit should reverse it at the same rate (the <a href="/blog/construction-material-tariff-surcharge-tracker-excel/">tariff surcharge tracker</a> covers how those lines get onto an invoice in the first place).</p>
+
+<p>Before paying any supplier statement, hold back the open credits on that account. In the same file, <code>=SUMIFS(Returns!$I:$I,Returns!$D:$D,A5,Returns!$J:$J,"")</code> gives the open expected credit by vendor, which is the amount to short-pay or to raise on the statement call.</p>
+
+<h2>What the log tells you after six months</h2>
+
+<p>Once the log has a few months of data, the summary tab answers four questions with four <code>SUMIFS</code> rows by cause code: how much material went back, what it cost in fees, what it cost in trips, and how much credit is still open. In the example year, those rows read $71,400 returned, $8,590 in fees (12.0 percent of value), $6,394 in handling and $6,480 never credited.</p>
+
+<p>Read them in this order:</p>
+<ol>
+<li>Open credit first, because it is cash owed to you today. Chase every CHASE line before the next statement is paid.</li>
+<li>CHG lines without a change order reference, because a cost the owner never saw on a request is a cost you have already absorbed.</li>
+<li>VEN lines with a fee, because the supplier's own reporting window may already be running.</li>
+<li>OVR totals by material, because those adjust the waste factor on the next bid and the next purchase order.</li>
+</ol>
+
+<p>The yard sheet runs on a different rhythm. Count the yard every two weeks, enter the invoice date for each leftover lot, and act on every DECIDE NOW line before it crosses a tier. In the example yard, that two-week habit protects $6,208 of material from moving into a worse tier.</p>
+
+<h2>Build it once, then run it every Monday</h2>
+
+<p>Start with the Returns tab and the credit match, because that is where the cash is: in the example, $6,480 of credits and $1,140 of wrongful fees sat in a year of tickets nobody had matched. Add the cause code the same week, and make CHG lines a standing item in every change order request. Add the yard sheet after that, with each supplier's tiers on the Vendors tab instead of in the formulas.</p>
+
+<p>The <a href="/products/construction-budget-tracker">SheetCraft Construction Budget Tracker</a> already carries the job budget lines, actual costs against each line, the variance column, a change order log, and a payment tracker you can filter by vendor, status and date. Add the Returns tab beside the payment tracker and point the credit lookup at the same vendor names: a credit that never posts then shows up as material cost still sitting on the right job, and every CHG return has a change order log to land in. It does not keep your yard count or read supplier return policies for you; the two tabs in this article do that part.</p>`,
+  },
+  {
     slug: 'construction-swppp-stormwater-compliance-cost-calculator-excel',
     title: 'Construction SWPPP Stormwater Compliance Cost Calculator in Excel: Price the Rain, Not the Month',
     metaTitle: 'SWPPP Stormwater Compliance Cost Calculator | SheetCraft',
