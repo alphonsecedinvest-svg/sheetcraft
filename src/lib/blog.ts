@@ -16,6 +16,184 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'rental-property-passive-activity-loss-carryforward-tracker-excel',
+    title: 'Rental Property Passive Activity Loss Carryforward Tracker in Excel: Which Sale Frees Which Loss',
+    metaTitle: 'Passive Activity Loss Carryforward Tracker | SheetCraft',
+    metaDescription: 'Rental property passive activity loss carryforward tracker in Excel: $53,800 suspended, and the condo sale frees only $18,357.43 of it. Track it by property.',
+    targetKeyword: 'rental property passive activity loss carryforward tracker Excel',
+    secondaryKeywords: ['suspended passive losses', 'Form 8582 carryover', 'rental loss special allowance', 'passive loss release on sale', 'MAGI phase-out rental losses'],
+    excerpt: 'Three rentals, $53,800 of suspended losses, and a condo sale that frees only $18,357.43 of it. Track the Form 8582 split by property and year, and price each exit before you list.',
+    publishedAt: '2026-12-05',
+    readTime: 13,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/rental-property-passive-activity-loss-carryforward-tracker-excel.png',
+    imageAlt: 'Three brass keys on wooden pegs beside an empty peg, illustration of tracking each rental property separately',
+    content: `<p>A rental property passive activity loss carryforward tracker in Excel usually holds one number: the total on last year's Form 8582. That number is true and almost useless at the moment it matters. In the example below, a couple with three rentals ends 2025 with $53,800 of suspended losses. They sell the condo in 2026 and expect the whole $53,800 to come off their return, worth $12,912 at a 24 percent marginal rate. The sale frees $18,357.43, worth $4,405.78. The other $35,442.57 belongs to the house they still own, and it stays suspended until they sell that one.</p>
+
+<p>The example is hypothetical, built for this article, and every figure in it comes from one model: the rules of Internal Revenue Code section 469 and the 2026 Instructions for Form 8582, applied to three properties over five years. The rates are assumptions. Swap in your own; the formulas carry them.</p>
+
+<h2>Why one carryforward balance is the wrong thing to track</h2>
+
+<p>Three sentences of section 469 decide where a suspended loss lives.</p>
+
+<ol>
+<li>Section 469(b): a disallowed loss "shall be treated as a deduction or credit allocable to such activity in the next taxable year." The loss stays attached to the activity that produced it.</li>
+<li>Section 469(j)(4): the passive activity loss and the $25,000 allowance "shall be allocated to activities, and within activities, on a pro rata basis." Each year's disallowed amount is split across the properties that lost money that year.</li>
+<li>Section 469(g): when you dispose of your "entire interest" in an activity in a fully taxable transaction to an unrelated person, the loss from that activity is no longer treated as passive. That activity's pile is released. The others are not touched.</li>
+</ol>
+
+<p>So the release at sale is a property-level number, while the number most landlords remember is the total in Part I of Form 8582. The per-property split sits further down the form, in Parts VII through IX, and if you changed preparers, make sure the new one carried those pages forward. A tracker that keeps it by property is what turns "we have $53,800 of losses" into "selling the condo frees $18,357.43."</p>
+
+<p>Here are the three properties. The figures are each property's Schedule E result after depreciation, before the passive loss rules, and the couple's modified adjusted gross income (MAGI) for each year. All three are rental real estate in which the couple actively participates.</p>
+
+<table>
+<thead><tr><th>Year</th><th>MAGI</th><th>Duplex</th><th>House</th><th>Condo</th></tr></thead>
+<tbody>
+<tr><td>2021</td><td>$128,000</td><td>-$2,400</td><td>-$14,800</td><td>not owned</td></tr>
+<tr><td>2022</td><td>$142,000</td><td>$1,100</td><td>-$12,600</td><td>-$6,200</td></tr>
+<tr><td>2023</td><td>$165,000</td><td>$2,600</td><td>-$10,900</td><td>-$8,400</td></tr>
+<tr><td>2024</td><td>$171,000</td><td>$3,900</td><td>-$9,300</td><td>-$5,100</td></tr>
+<tr><td>2025</td><td>$176,000</td><td>$4,700</td><td>-$7,800</td><td>-$3,600</td></tr>
+</tbody>
+</table>
+
+<p>The house is the big loser: bought in January 2021 with a large loan, so interest and depreciation outrun the rent. The condo loses less, mostly because the association dues climbed faster than the rent. If you own a condo rental, the <a href="/blog/condo-hoa-fee-impact-on-rental-cash-flow-excel">condo HOA fee model</a> is where those dues should be projected before they show up here as a passive loss.</p>
+
+<h2>How each year's disallowed loss is split between properties</h2>
+
+<p>The split follows Form 8582. For each property, the overall result for the year is its current result minus its own prior-year unallowed loss. Properties with an overall gain absorb their own carryforward first and add passive income to the pot. Properties with an overall loss share the disallowed amount in proportion to their overall losses. That is Part VI and Part VII of the form: "Divide each of the individual losses shown in column (a) by the total of all the losses in column (a)," then multiply each ratio by the amount that is not allowed.</p>
+
+<p>The amount not allowed depends on the special allowance. Under section 469(i), an actively participating landlord can deduct up to $25,000 of rental losses against other income, reduced by 50 percent of MAGI above $100,000. The Form 8582 instructions put it in dollars: between $100,000 and $150,000, the allowance is 50 percent of the difference between $150,000 and your MAGI, and at $150,000 or more there is none. Those are fixed dollar amounts in section 469(i), with no inflation adjustment, so a raise that pushes MAGI from $140,000 to $150,000 costs the full remaining $5,000 of allowance.</p>
+
+<p>Run the couple's five years through those two rules and the carryforward builds like this:</p>
+
+<table>
+<thead><tr><th>Year</th><th>Allowance</th><th>Net passive loss</th><th>Disallowed</th><th>Duplex carries</th><th>House carries</th><th>Condo carries</th></tr></thead>
+<tbody>
+<tr><td>2021</td><td>$11,000</td><td>$17,200</td><td>$6,200</td><td>$865.12</td><td>$5,334.88</td><td>$0</td></tr>
+<tr><td>2022</td><td>$4,000</td><td>$23,900</td><td>$19,900</td><td>$0</td><td>$14,787.90</td><td>$5,112.10</td></tr>
+<tr><td>2023</td><td>$0</td><td>$36,600</td><td>$36,600</td><td>$0</td><td>$23,984.11</td><td>$12,615.89</td></tr>
+<tr><td>2024</td><td>$0</td><td>$47,100</td><td>$47,100</td><td>$0</td><td>$30,738.85</td><td>$16,361.15</td></tr>
+<tr><td>2025</td><td>$0</td><td>$53,800</td><td>$53,800</td><td>$0</td><td>$35,442.57</td><td>$18,357.43</td></tr>
+</tbody>
+</table>
+
+<p>Two details in that table are the reason a by-property tracker exists. First, the duplex lost $2,400 in 2021 and was given $865.12 of the disallowed amount. In 2022 the duplex earned $1,100, and that income absorbed its own $865.12 before anything else. The duplex carries nothing after 2022, even though it was a loss property once. Second, the duplex's income in later years did not reduce the house's or the condo's pile directly. It reduced the net passive loss for the year, and the reduction was shared pro rata. In 2025 the condo's ratio was $19,961.15 over $58,500, or 34.1 percent, so it took $18,357.43 of the $53,800.</p>
+
+<h2>Build the tracker: one tab per tax year, one fixed row per property</h2>
+
+<p>Each tax year gets its own tab, named for the year, laid out like Form 8582 Part IV and Part VII. Properties sit in fixed rows, 6 through 15, in the same order on every tab. Never sort a year tab. The prior-year link is a plain cell reference to the same row of last year's tab, so a sorted tab silently hands the condo's carryforward to the house.</p>
+
+<ul>
+<li><code>B6</code> property name, <code>C6</code> Schedule E result for the year, after depreciation.</li>
+<li><code>D6</code> prior-year unallowed loss: <code>='2024'!H6</code> on the 2025 tab. On your first tab, type the per-property unallowed losses from Part VIII or IX of your last filed Form 8582.</li>
+<li><code>E6</code> overall result: <code>=C6-D6</code>. A positive number means the property's income covered its own carryforward.</li>
+<li><code>F6</code> overall loss: <code>=MAX(0,-E6)</code>.</li>
+<li><code>G6</code> share of the disallowed loss: <code>=IF(F6=0,0,F6/SUM($F$6:$F$15))</code>.</li>
+<li><code>H6</code> unallowed loss carried to next year: <code>=G6&#42;$C$21</code>. This is the column that matters at sale.</li>
+<li><code>I6</code> loss allowed this year: <code>=F6-H6</code>.</li>
+</ul>
+
+<p>Below the property rows, the year block:</p>
+
+<ul>
+<li><code>C18</code> MAGI for the year.</li>
+<li><code>C19</code> special allowance: <code>=MAX(0,25000-0.5&#42;MAX(0,C18-100000))</code>.</li>
+<li><code>C20</code> net passive loss: <code>=MAX(0,SUM(F6:F15)-SUMIF(E6:E15,"&gt;0"))</code>.</li>
+<li><code>C21</code> total disallowed: <code>=MAX(0,C20-C19)</code>.</li>
+<li><code>C22</code> control: <code>=ROUND(SUM(H6:H15)-C21,2)</code>, which must read 0. Then compare <code>C21</code> with the carryforward on the Form 8582 you actually filed. If they differ, find out why before you trust either.</li>
+</ul>
+
+<p>The one-tab-per-year layout also prevents a circular reference. A single long ledger with <code>SUMIFS</code> over whole columns looks tidier, but the year totals then depend on every row, including next year's rows that depend on this year's totals, and Excel reports a circular reference. Separate tabs break the loop the same way the tax return does: each year starts from the closed numbers of the year before.</p>
+
+<p>The formulas assume every property is rental real estate with active participation, which is the common landlord case. Two limits apply. The Form 8582 instructions say a prior-year loss goes into the allowance only if you actively participated "in both the year the loss arose and the current year." And a married couple filing separately who lived together at any time during the year gets no allowance at all; living apart all year, the figures are $12,500 and $50,000. If you hold limited partnership interests or other passive businesses, they join the pro rata split and need their own rows.</p>
+
+<p>If you are tracking a single rental, the <a href="/blog/rental-property-depreciation-calculator-excel">rental property depreciation calculator</a> already carries a suspended column next to allowable and claimed depreciation. This tracker is what that column becomes once a second property shares the allowance.</p>
+
+<h2>Three ways to count, three different answers</h2>
+
+<p>Landlords who track suspended losses without the pro rata split tend to use one of two shortcuts. Here is what each one says the condo sale will free, against the Form 8582 method.</p>
+
+<table>
+<thead><tr><th>Method</th><th>Condo balance claimed</th><th>Released at condo sale</th><th>Value at 24%</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>One total, released by any sale</td><td>$53,800.00</td><td>$53,800.00</td><td>$12,912.00</td><td>$8,506.22 too high</td></tr>
+<tr><td>Sum of each property's own losses</td><td>$23,300.00</td><td>$23,300.00</td><td>$5,592.00</td><td>$1,186.22 too high</td></tr>
+<tr><td>Pro rata, Form 8582 Parts VI and VII</td><td>$18,357.43</td><td>$18,357.43</td><td>$4,405.78</td><td>none</td></tr>
+</tbody>
+</table>
+
+<p>The second shortcut fails in a way that is easy to spot once you look. Adding up each property's raw losses gives $55,400 for the house, $23,300 for the condo and $2,400 for the duplex, $81,100 in all, against $53,800 actually suspended. The missing $27,300 is the $15,000 of allowance used in 2021 and 2022 plus the duplex income that absorbed losses each year. Raw totals never reconcile to the form, which is why the control cell in <code>C22</code> exists.</p>
+
+<p>The first shortcut is the expensive one. A couple who plans the condo sale around $12,912 of tax savings will set aside $8,506.22 too little for the April bill. If they are choosing between the condo and the house, the single-balance tracker cannot tell them that selling the house frees $35,442.57, worth $8,506.22, nearly twice the condo's figure.</p>
+
+<h2>What each exit releases, and what it never will</h2>
+
+<p>"Released on sale" covers one kind of sale. Section 469(g) and the Form 8582 instructions treat the others differently, and the difference for the condo's $18,357.43 is large.</p>
+
+<table>
+<thead><tr><th>How the condo leaves</th><th>Rule</th><th>Deductible in that year</th><th>Value at 24%</th></tr></thead>
+<tbody>
+<tr><td>Sale to an unrelated buyer, all gain recognized</td><td>469(g)(1)(A)</td><td>$18,357.43</td><td>$4,405.78</td></tr>
+<tr><td>Sale to your brother or your daughter</td><td>469(g)(1)(B), family under 267(c)(4)</td><td>$0 until the relative sells to an unrelated person</td><td>$0</td></tr>
+<tr><td>Like-kind exchange deferring all the gain</td><td>not a fully taxable transaction</td><td>$0 in the exchange year</td><td>$0</td></tr>
+<tr><td>Installment sale, 30% of gross profit recognized in year one</td><td>469(g)(3)</td><td>$5,507.23</td><td>$1,321.74</td></tr>
+<tr><td>Death, $12,000 step-up in basis</td><td>469(g)(2)</td><td>$6,357.43 on the final return; $12,000 never deductible</td><td>$1,525.78</td></tr>
+<tr><td>Gift</td><td>469(j)(6)</td><td>$0; $18,357.43 added to the basis of the gift</td><td>$0</td></tr>
+<tr><td>All rentals grouped as one activity</td><td>less than an entire interest</td><td>$0 while you own the other two</td><td>$0</td></tr>
+</tbody>
+</table>
+
+<p>The grouping row catches landlords who never noticed it happened. The Form 8582 instructions allow rental activities to be grouped into one "appropriate economic unit," and once you choose a grouping "you must continue using that grouping in later tax years" unless it becomes clearly inappropriate. If an early return grouped all three rentals, selling the condo is a disposition of less than the entire interest, and the instructions are blunt: it "doesn't trigger the allowance of prior-year unallowed losses." Check how your returns describe the activities before you plan a sale around a release.</p>
+
+<p>Two more lines from the statute shape the sale year. In a fully taxable sale, the released loss is first set against net passive income from your other activities that year, under 469(g)(1)(A)(ii), and only the rest becomes nonpassive. That changes which line it lands on, not its value. And the gain itself is reported on Form 4797 with its own rates, while the released loss comes off on Schedule E. In the example, the condo's $12,000 gain and its $18,357.43 plus the year's $1,500 operating loss are separate entries; your preparer works the combined tax.</p>
+
+<p>Add a Release tab that reads the last year tab and applies the exit:</p>
+
+<ul>
+<li><code>C5</code> carryforward: <code>='2025'!H8</code> for the condo row.</li>
+<li><code>D5</code> exit type, from a drop-down list: Taxable sale, Related party, Exchange, Installment, Death, Gift, Grouped.</li>
+<li><code>E5</code> installment share, gain recognized this year over gross profit. <code>F5</code> step-up at death, the heir's basis minus your adjusted basis.</li>
+<li><code>G5</code> deduction released: <code>=IF(D5="Taxable sale",C5,IF(D5="Installment",C5&#42;E5,IF(D5="Death",MAX(0,C5-F5),0)))</code>.</li>
+<li><code>H5</code> value: <code>=G5&#42;$C$2</code>, with your marginal rate in <code>C2</code>.</li>
+<li><code>I5</code> never deductible: <code>=IF(D5="Death",MIN(C5,F5),IF(D5="Gift",C5,0))</code>.</li>
+</ul>
+
+<p>The installment and death rows are simplified to the suspended balance alone; the statute applies the same ratio or limit to the sale year's operating result as well.</p>
+
+<h2>The release you can get without selling</h2>
+
+<p>The allowance also reaches old losses. Section 469(i)(1) applies it to rental losses "if any portion of such loss ... arose in another taxable year," so a year with MAGI under $150,000 drains the carryforward without a sale, as long as you actively participated in both years.</p>
+
+<p>Suppose one spouse retires in 2026 and the couple's MAGI falls to $96,000. They keep all three properties. The duplex earns $5,300, the house loses $6,900, the condo loses $1,500. The net passive loss is $56,900: the $53,800 carried in plus the year's $3,100. The full $25,000 allowance applies, so the carryforward drops to $31,900, split $21,715.88 to the house and $10,184.12 to the condo. At their old MAGI of $176,000 the same year would have ended with $56,900 suspended.</p>
+
+<table>
+<thead><tr><th>2026 scenario</th><th>MAGI</th><th>Carryforward at year end</th><th>Old losses used</th><th>Value at 12%</th><th>Value at 24%</th></tr></thead>
+<tbody>
+<tr><td>Both still working</td><td>$176,000</td><td>$56,900</td><td>$0</td><td>$0</td><td>$0</td></tr>
+<tr><td>One spouse retired</td><td>$96,000</td><td>$31,900</td><td>$21,900</td><td>$2,628</td><td>$5,256</td></tr>
+</tbody>
+</table>
+
+<p>The catch is the rate. A retirement year is often a low-bracket year, so $21,900 of old losses saves $2,628 at 12 percent where the same $21,900 deducted in a 24 percent year would save $5,256. Run both columns before deciding which year to sell and which year to let the allowance do the work.</p>
+
+<p>Two points about MAGI here. Section 469(i)(3)(E) computes it without any passive activity loss and without the deduction for IRA contributions under section 219, so a deductible IRA contribution does not move you down the phase-out. And it is the figure for your whole return, so a bonus or a stock sale in a planned low year can wipe out the allowance. Put the MAGI cell on every year tab and fill it from the filed return.</p>
+
+<p>The <a href="/blog/rental-property-cash-flow-spreadsheet">rental property cash flow spreadsheet</a> has the one-property version of the allowance block. Once a second rental competes for the same $25,000, replace it with the year tabs above.</p>
+
+<h2>What to do before the next return</h2>
+
+<ol>
+<li>Pull your last three filed Forms 8582, including Parts IV through IX, and copy the per-activity unallowed amounts into the first year tab. If those pages are missing, ask your preparer for them now, while the files exist.</li>
+<li>Build one tab per year with the properties in fixed rows, and check that <code>C22</code> reads 0 and <code>C21</code> matches the filed form every year.</li>
+<li>Find out how your returns group the rentals. If they are one activity, no single sale frees anything until the last property goes.</li>
+<li>Before you list a property, run the Release tab for that property and for the alternatives, at the marginal rate of the year you expect to close. In the example, the right figure for the condo was $4,405.78, not $12,912.</li>
+<li>If a low-income year is coming, compare the allowance path at that year's rate with the sale path at the sale year's rate, and take both sets of numbers to your preparer.</li>
+</ol>
+
+<p>The <a href="/products/rental-property-analyzer">Rental Property Analyzer</a> builds the inputs this tracker needs for each property: the operating expense breakdown, a tax benefit estimator with depreciation schedules and the mortgage interest deduction, the amortization schedule, and a 10-year projection, with up to 5 properties side by side. It does not keep the Form 8582 split or apply the exit rules for you. Use the analyzer to project each property's result before you buy, put the filed Schedule E result in column C of each year tab, and the release figure you plan a sale around is the one that will appear on the return.</p>`,
+  },
+  {
     slug: 'construction-material-restocking-fee-return-tracker-excel',
     title: 'Construction Material Restocking Fee and Return Tracker in Excel: Find the Credits You Never Got',
     metaTitle: 'Material Restocking Fee and Return Tracker | SheetCraft',
