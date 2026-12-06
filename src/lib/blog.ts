@@ -16,6 +16,189 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'statewide-rent-cap-allowable-increase-calculator-excel',
+    title: 'Statewide Rent Cap Allowable Increase Calculator in Excel: The Raise Your Pro Forma Cannot Take',
+    metaTitle: 'Rent Cap Allowable Increase Calculator Excel | SheetCraft',
+    metaDescription: 'Statewide rent cap allowable increase calculator in Excel: the 12-month lookback, CPI by renewal date and exemptions in California and Oregon, on six units.',
+    targetKeyword: 'statewide rent cap allowable increase calculator Excel',
+    secondaryKeywords: ['AB 1482 rent increase calculator', 'California rent cap 2026', 'Oregon maximum rent increase 2027', 'Tenant Protection Act rent increase', 'rent control pro forma'],
+    excerpt: 'California caps a rent increase on the lowest rent of the prior 12 months, seller increases included, with a CPI that depends on the renewal date. In a six-unit example, the market-at-renewal pro forma counts $68,730 of rent the law does not allow.',
+    publishedAt: '2026-12-06',
+    readTime: 15,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/statewide-rent-cap-allowable-increase-calculator-excel.png',
+    imageAlt: 'Illustration of an apartment walkway in late afternoon light, one front door freshly painted teal beside four faded beige doors',
+    content: `<p>A value-add pro forma for a California six-unit often carries one row that reads: below-market units go to market at the first renewal. For a unit covered by the state's rent cap, that row can describe an increase the law forbids. A statewide rent cap allowable increase calculator in Excel has to answer three questions the headline number skips: which rent the cap is measured from, which inflation figure applies on the renewal date, and whether the building is covered at all during your hold. In the six-unit example below, the "market at renewal" pro forma counts $68,730 of rent between February 2027 and December 2029 that California law does not let the owner collect, and it overstates the exit value by $352,560 at a 5 percent cap rate.</p>
+
+<p>The example is labeled as such: the rents, market rents and cap rate are assumptions, and the CPI figures from April 2027 onward are a 3.0 percent placeholder. The legal rules and the published index values are read from the statutes and from the Bureau of Labor Statistics, and each one is cited where it is used.</p>
+
+<h2>What California Section 1947.12 Actually Caps</h2>
+
+<p>California's Tenant Protection Act (AB 1482) put the cap in Civil Code section 1947.12. Subdivision (a)(1) limits any increase "over the course of any 12-month period" to 5 percent plus the percentage change in the cost of living, or 10 percent, whichever is lower. Four details in the same section decide what your spreadsheet has to compute:</p>
+
+<ul>
+<li><strong>The base is the lowest rent in the prior 12 months.</strong> The percentage applies to "the lowest gross rental rate charged for that dwelling or unit at any time during the 12 months prior to the effective date of the increase."</li>
+<li><strong>The seller's increases count.</strong> Subdivision (g)(2) defines "owner" to include "a predecessor in interest to the owner." The 12-month lookback runs straight through your closing date.</li>
+<li><strong>Concessions do not lower the base if you list them separately.</strong> Accepted discounts and credits are excluded when finding the lowest rent, and the gross rate and any concession "shall be separately listed and identified in the lease." A free month written as a lower monthly rent becomes the new base.</li>
+<li><strong>A vacancy resets the rent.</strong> Subdivision (b) lets the owner set the initial rent freely "for a new tenancy in which no tenant from the prior tenancy remains in lawful possession." Section 1946.2 requires just cause to end a tenancy after 12 months of occupancy, and a no-fault termination costs one month of rent as relocation assistance or a rent waiver, so the owner cannot create that vacancy on demand.</li>
+</ul>
+
+<p>The penalty is set in subdivision (k): damages equal to the overcharge, up to three times that amount if the owner acted willfully, attorney's fees at the court's discretion, and a three-year window for the tenant to sue. The Attorney General and the city attorney can also enforce it. Subdivision (o) repeals the section on January 1, 2030, which is why the example below stops at December 2029.</p>
+
+<h2>Which CPI Applies to Which Renewal Date</h2>
+
+<p>The "percentage change in the cost of living" is not one statewide number. Subdivision (g)(1) assigns four Bureau of Labor Statistics metro indexes (Los Angeles-Long Beach-Anaheim for Los Angeles and Orange counties, Riverside-San Bernardino-Ontario, San Diego-Carlsbad, San Francisco-Oakland-Hayward for five Bay Area counties) and falls back to the California CPI published by the Department of Industrial Relations everywhere else. Subdivision (g)(3) then sets the window by the effective date of the increase:</p>
+
+<ul>
+<li>An increase effective <strong>before August 1</strong> of a year uses the change from April two years back to April of the previous year.</li>
+<li>An increase effective <strong>on or after August 1</strong> uses the change from April of the previous year to April of the current year.</li>
+<li>Where a metro has no April figure, March is used instead. The result is rounded to the nearest one-tenth of a percent.</li>
+</ul>
+
+<p>Here are the published index values for increases effective August 1, 2026 through July 31, 2027, pulled from the BLS series for each metro:</p>
+
+<table>
+<thead><tr><th>Metro index</th><th>Month used</th><th>2025 value</th><th>2026 value</th><th>Change</th><th>Cap (5% + change, max 10%)</th></tr></thead>
+<tbody>
+<tr><td>Los Angeles-Long Beach-Anaheim</td><td>April</td><td>342.565</td><td>355.166</td><td>3.7%</td><td>8.7%</td></tr>
+<tr><td>San Francisco-Oakland-Hayward</td><td>April</td><td>355.707</td><td>369.215</td><td>3.8%</td><td>8.8%</td></tr>
+<tr><td>Riverside-San Bernardino-Ontario</td><td>March (no April release)</td><td>136.511</td><td>140.728</td><td>3.1%</td><td>8.1%</td></tr>
+<tr><td>San Diego-Carlsbad</td><td>March (no April release)</td><td>384.880</td><td>397.284</td><td>3.2%</td><td>8.2%</td></tr>
+</tbody>
+</table>
+
+<p>For Los Angeles and Orange counties, an increase effective July 31, 2026 used the April 2024 to April 2025 change (332.572 to 342.565, 3.0 percent, cap 8.0 percent), while one effective a day later used 8.7 percent. The August 1 switch also means that for a renewal on or after August 1, 2027, nobody knows the cap yet, because the April 2027 index does not exist yet. The workbook has to carry that number as an assumption and flag it.</p>
+
+<p>In Excel, put the CPI table on its own sheet, with the CPI year in column A, the two index values in B and C, and the change in D: <code>=ROUND(C2/B2-1,3)</code>. The cap goes in E: <code>=MIN(10%,5%+D2)</code>. Then any effective date in cell P1 finds its cap with <code>=INDEX(CPI!$E:$E,MATCH(IF(MONTH(P1)&gt;=8,YEAR(P1),YEAR(P1)-1),CPI!$A:$A,0))</code>, which is the August 1 rule in one line.</p>
+
+<h2>The Six-Unit Example: Three Pro Formas, One Legal</h2>
+
+<p>Example: a six-unit building in an Orange County city with no local rent ordinance, first certificate of occupancy in 1986, purchased February 1, 2027. Market rent for these units is $2,650 in 2027, $2,730 in 2028 and $2,812 in 2029 (3 percent a year, an assumption). Three ways to project the rent:</p>
+
+<ul>
+<li><strong>Plan A, market at renewal:</strong> each unit goes to market at its first renewal after closing; the month-to-month unit goes to market on March 1, 2027.</li>
+<li><strong>Plan B, the headline cap:</strong> each renewal adds 10 percent to the current rent, never above market.</li>
+<li><strong>Plan C, the law:</strong> each renewal adds the cap for its effective date to the lowest rent of the prior 12 months, rounded down to the dollar, never above market.</li>
+</ul>
+
+<table>
+<thead><tr><th>Unit</th><th>Rent at closing</th><th>Increase month</th><th>Rent history before closing</th><th>Dec 2029, Plan A</th><th>Dec 2029, Plan B</th><th>Dec 2029, Plan C</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$1,725</td><td>March</td><td>No increase in the prior 12 months</td><td>$2,812</td><td>$2,294</td><td>$2,187</td></tr>
+<tr><td>2</td><td>$2,119</td><td>Month to month</td><td>Seller raised it from $1,950 on Dec 1, 2026</td><td>$2,812</td><td>$2,812</td><td>$2,668</td></tr>
+<tr><td>3</td><td>$2,050</td><td>July</td><td>Raised from $1,900 in July 2026</td><td>$2,812</td><td>$2,728</td><td>$2,598</td></tr>
+<tr><td>4</td><td>$2,200</td><td>September</td><td>Raised from $2,025 in September 2026</td><td>$2,812</td><td>$2,812</td><td>$2,771</td></tr>
+<tr><td>5</td><td>$1,880</td><td>October</td><td>Last raised October 2025</td><td>$2,812</td><td>$2,501</td><td>$2,367</td></tr>
+<tr><td>6</td><td>$2,650</td><td>January</td><td>New tenancy at market, January 2027</td><td>$2,812</td><td>$2,812</td><td>$2,812</td></tr>
+<tr><td><strong>Total per month</strong></td><td><strong>$12,624</strong></td><td></td><td></td><td><strong>$16,872</strong></td><td><strong>$15,959</strong></td><td><strong>$15,403</strong></td></tr>
+</tbody>
+</table>
+
+<p>Summed over the 35 months from February 2027 to December 2029, the three plans produce:</p>
+
+<table>
+<thead><tr><th>Measure</th><th>Plan A</th><th>Plan B</th><th>Plan C (lawful)</th></tr></thead>
+<tbody>
+<tr><td>Gross rent, Feb 2027 to Dec 2029</td><td>$555,784</td><td>$502,787</td><td>$487,054</td></tr>
+<tr><td>Rent the law does not allow</td><td>$68,730</td><td>$15,733</td><td>$0</td></tr>
+<tr><td>Annual run rate at Dec 2029</td><td>$202,464</td><td>$191,508</td><td>$184,836</td></tr>
+<tr><td>Run rate overstated</td><td>$17,628</td><td>$6,672</td><td>$0</td></tr>
+<tr><td>Exit value overstated at a 5% cap rate</td><td>$352,560</td><td>$133,440</td><td>$0</td></tr>
+</tbody>
+</table>
+
+<p>Plan B is the version built by an investor who knows a cap exists, and it still overstates the run rate by $6,672 a year, because 10 percent is the ceiling of the formula, not the cap in a year when CPI runs near 3 percent. The gap to market does not close either: in December 2029, units 1 and 5 are still $625 and $445 below the $2,812 market. At an 8 percent cap against 3 percent market growth, unit 1 would reach market rent in 2035. That is five years after the scheduled repeal, so the workbook needs a second case for 2030: one with the cap extended, one with it repealed.</p>
+
+<p>The one fast path is turnover. If unit 1's tenant leaves voluntarily and a new tenancy starts in March 2028, the rent goes to $2,730 instead of the lawful $2,025, which is $705 a month. A plan that depends on turnover should carry it as a probability, the way the <a href="/blog/rental-property-loss-to-lease-calculator-excel">loss-to-lease calculator</a> does.</p>
+
+<h2>The Seller's Last Increase Is Now Your Problem</h2>
+
+<p>Unit 2 is the line that a rent roll hides. The rent roll says "month to month, $2,119." The seller raised it from $1,950 on December 1, 2026, two months before closing, by the full 8.7 percent. Plan A and Plan B both raise it in March 2027. Under 1947.12 the March 2027 ceiling is the lowest rent of March 2026 to February 2027, which is $1,950, times 1.087, rounded down: $2,119. That is exactly what the tenant already pays, so the lawful increase in March 2027 is zero. The first one is December 1, 2027, to $2,288, using the assumed 8.0 percent cap for that date.</p>
+
+<p>Over the 35 months this one unit accounts for $13,833 of Plan A's overstatement. The fix happens in due diligence:</p>
+
+<ol>
+<li>Ask for the rent ledger for every unit for the 12 months before closing, in addition to the rent roll. A clean ledger format is in the <a href="/blog/landlord-rent-ledger-template-excel">landlord rent ledger template</a>.</li>
+<li>Ask for every lease and amendment, and check that concessions are listed separately from the gross rent, as 1947.12(a)(1) requires. Where they are not, model the base at the net rent.</li>
+<li>Ask for the written notices of the seller's last increase per unit. If the seller went over the cap, the unit's rent is above the lawful maximum, and subdivision (k) reaches any owner who "demands, accepts, receives, or retains" the excess, which includes the buyer from the first rent check after closing.</li>
+<li>Put the history into the 12 columns before your first projected month, so the lookback formula sees it.</li>
+</ol>
+
+<p>The renewal timing matters too. Unit 3 renews July 1. An increase effective July 1, 2027 uses the known 3.7 percent change and goes to $2,228. Had the lease renewed August 1, the increase would use the April 2027 change, unknown today; at the 3.0 percent placeholder it goes to $2,214. On a month-to-month tenancy, section 827(b)(2) of the Civil Code requires 30 days of written notice for an increase of 10 percent or less, so the sheet needs a notice date beside each effective date: <code>=P1-30</code>.</p>
+
+<h2>Exemptions That Expire During Your Hold</h2>
+
+<p>Subdivision (d) lists the properties outside the cap. One exemption expires on a date you can compute, one ends at closing when the seller moves out, one depends on how you take title, and a local ordinance replaces the state cap entirely:</p>
+
+<table>
+<thead><tr><th>Exemption in 1947.12(d)</th><th>Condition in the statute</th><th>How it ends</th><th>Excel test</th></tr></thead>
+<tbody>
+<tr><td>(4) Newer housing</td><td>Certificate of occupancy issued "within the previous 15 years"</td><td>The 15 years roll forward; a 2012 certificate is covered from its 2027 anniversary</td><td><code>=IF(P1&gt;=EDATE(CO_Date,180),"COVERED","EXEMPT")</code></td></tr>
+<tr><td>(5) Single-family home or condo</td><td>Owner is not a REIT, a corporation, or an LLC with a corporate member, and the tenant received the statutory notice; for tenancies begun or renewed on or after July 1, 2020, the notice must be in the rental agreement</td><td>Missing notice in the lease, or a purchase through a corporation or through an LLC with a corporate member</td><td><code>=IF(AND(Owner_OK="Y",Notice_In_Lease="Y"),"EXEMPT","COVERED")</code></td></tr>
+<tr><td>(6) Owner-occupied duplex</td><td>Owner lived in one unit at the start of the tenancy and "continues in occupancy"</td><td>The seller moves out at closing; an investor buyer does not inherit it</td><td><code>=IF(Buyer_Occupies="Y","CHECK","COVERED")</code></td></tr>
+<tr><td>(3) Local rent control</td><td>Local ordinance with a lower annual limit</td><td>The local rule applies instead of the state cap</td><td>Separate cap table for the city</td></tr>
+</tbody>
+</table>
+
+<p>The single-family line is where small investors get caught. If the LLC that takes title has a member that is a corporation, including the investor's own S corporation (the S election is a federal tax status; the entity is still a corporation), the house falls under the cap the day it is deeded to that LLC. Check the member list before you run a <a href="/blog/rental-property-transfer-to-llc-cost-calculator-excel">transfer to an LLC</a>. The local line deserves its own check too: Los Angeles, for example, splits units between its Rent Stabilization Ordinance and its Just Cause Ordinance, with different registration fees, as shown in the <a href="/blog/landlord-rental-registration-inspection-fee-tracker-excel">rental registration fee tracker</a>.</p>
+
+<h2>Oregon Runs a Different Clock</h2>
+
+<p>Oregon's statewide cap sits in ORS 90.323 and 90.324. The Department of Administrative Services computes one number per calendar year by September 30: the lesser of 10 percent or 7 percent plus the September annual 12-month average change in the CPI-U for the West Region. The rules that change the spreadsheet:</p>
+
+<table>
+<thead><tr><th>Rule</th><th>California (Civ. Code 1947.12)</th><th>Oregon (ORS 90.323, 90.324)</th></tr></thead>
+<tbody>
+<tr><td>Formula</td><td>5% + metro CPI change, max 10%</td><td>7% + West Region CPI average change, max 10%</td></tr>
+<tr><td>Current figure</td><td>8.7% in Los Angeles and Orange counties, Aug 2026 to Jul 2027</td><td>9.5% for 2026, 10% for 2027</td></tr>
+<tr><td>Measured from</td><td>Lowest rent of the prior 12 months</td><td>Current rent; one increase in any 12 months</td></tr>
+<tr><td>First year of tenancy</td><td>Cap applies to increases after the initial rent</td><td>No increase allowed during the first year</td></tr>
+<tr><td>Notice</td><td>30 days if 10% or less (Civ. Code 827)</td><td>90 days, stating the amount, the new rent and the effective date</td></tr>
+<tr><td>New construction</td><td>Exempt for 15 years after the certificate of occupancy</td><td>Exempt if the first certificate was issued less than 15 years before the notice date</td></tr>
+<tr><td>Penalty</td><td>Overcharge, up to 3 times if willful</td><td>Three months' rent plus actual damages</td></tr>
+</tbody>
+</table>
+
+<p>Oregon's 2027 figure is capped: the DAS workbook published on September 30, 2026 shows a 3.1 percent CPI change, so 7 plus 3.1 exceeds 10 and the limit is 10 percent. For a value-add buyer, the first-year freeze and the 90-day notice are the Oregon rules that move the projection. A new tenancy at market starting January 1, 2027 cannot be raised before January 1, 2028, and the notice for that increase has to go out by October 3, 2027. ORS 90.323(4) adds one more limit: if the landlord ends a tenancy during its first year without cause, the next tenancy's rent cannot exceed what the capped increase would have allowed.</p>
+
+<h2>Building the Allowed-Increase Grid in Excel</h2>
+
+<p>The layout that makes the lookback work is a grid with one row per unit and one column per month. On a sheet named Grid:</p>
+
+<ul>
+<li>Row 1 holds the first day of each month, starting 12 months before closing in column D (February 2026) and running to December 2029 in column AX. Closing month February 2027 lands in column P.</li>
+<li>Row 2 holds market rent for the month: <code>=INDEX(Market!$B:$B,MATCH(YEAR(P$1),Market!$A:$A,0))</code>.</li>
+<li>Row 3 holds the cap for an increase effective that month, using the August 1 rule from the CPI sheet.</li>
+<li>Column A is the unit, column B the month number of the annual increase (12 for unit 2), column C the status from the exemption tests.</li>
+<li>Columns D through O for each unit hold the seller's actual monthly rents from the ledger. These are typed values, not formulas.</li>
+</ul>
+
+<p>From column P onward, each cell carries one formula, copied across and down:</p>
+
+<p><code>=IF(MONTH(P$1)=$B5,MAX(O5,MIN(P$2,ROUNDDOWN(MIN(D5:O5)&#42;(1+P$3),0))),O5)</code></p>
+
+<p>In business terms: on the unit's increase month, the new rent is the lowest rent of the 12 months to the left, times one plus the cap, rounded down so the sheet never proposes a rent a dollar over the limit, then held at or below market and never below the current rent. In every other month the rent carries forward. Because <code>MIN(D5:O5)</code> moves with the column, the seller's history needs no special case: set unit 2's increase month to 3 and the formula returns $2,119 for March 2027, the rent the tenant already pays, because the $1,950 months are still inside the window.</p>
+
+<p>For exempt units, wrap the same cell: <code>=IF($C5="EXEMPT",IF(MONTH(P$1)=$B5,MAX(O5,P$2),O5),</code> followed by the capped formula and a closing parenthesis. Then compare the grid to your pro forma sheet, cell by cell:</p>
+
+<ul>
+<li>Flag a unit-month: <code>=IF(ProForma!P5&gt;Grid!P5,"OVER CAP","OK")</code></li>
+<li>Rent the law does not allow: <code>=SUM(ProForma!P5:AX10)-SUM(Grid!P5:AX10)</code>, which returns $68,730 for Plan A in the example</li>
+<li>Exit value overstated: <code>=(SUM(ProForma!AX5:AX10)-SUM(Grid!AX5:AX10))&#42;12/B2</code>, with the cap rate in B2, which returns $352,560 at 5 percent</li>
+<li>Notice deadline per increase: <code>=DATE(YEAR(P$1),$B5,1)-30</code> in California, minus 90 in Oregon</li>
+</ul>
+
+<p>Once the grid carries lawful rents, the annual figure to use in a renewal negotiation is the lesser of the grid and the result of a <a href="/blog/rental-lease-renewal-rent-increase-calculator-excel">renewal increase calculator</a>, since the cap is a maximum and a tenant who leaves over a lawful maximum still costs a turnover.</p>
+
+<h2>What to Do Before You Sign</h2>
+
+<p>On a covered building with below-market tenants, price the offer on Plan C rents through December 2029 and treat anything above them as upside you are not paying for. In the example that means a December 2029 run rate of $184,836, which is $17,628 below the Plan A figure. If the offer is backed out of an exit value built on the Plan A run rate at a 5 percent cap rate, $352,560 of that value rests on rent the law does not allow you to collect.</p>
+
+<p>Request the 12-month ledger, every lease and amendment, and the seller's increase notices before the end of the inspection period, and enter the history in the grid the same day. Check each exemption against the deed you will actually take, including who the members of your LLC are. Put the April 2027 CPI cell in a different color until BLS publishes it, and rerun the grid when it does.</p>
+
+<p>The <a href="/products/rental-property-analyzer">Rental Property Analyzer</a> already holds the operating expenses, the loan amortization, the 10-year projection and five properties side by side. It does not compute the 1947.12 lookback or read leases for you. Enter the grid's lawful rent at closing as the starting rent and the growth the grid produces as rent growth (7.0 percent from 2028 to 2029 in the example, against 3 percent for market), and the cash flow, the cash-on-cash return and the 10-year projection will show what the building can lawfully collect.</p>`,
+  },
+  {
     slug: 'rental-property-passive-activity-loss-carryforward-tracker-excel',
     title: 'Rental Property Passive Activity Loss Carryforward Tracker in Excel: Which Sale Frees Which Loss',
     metaTitle: 'Passive Activity Loss Carryforward Tracker | SheetCraft',
