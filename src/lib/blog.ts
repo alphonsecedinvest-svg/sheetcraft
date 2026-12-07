@@ -16,6 +16,176 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'rental-property-flood-zone-nfip-premium-calculator-excel',
+    title: 'Rental Property Flood Zone NFIP Premium Calculator in Excel: Price the Glide Path',
+    metaTitle: 'Rental Flood Zone NFIP Premium Calculator | SheetCraft',
+    metaDescription: 'Rental property flood zone NFIP premium calculator in Excel: model the 18 or 25 percent glide path and the policy transfer before you make the offer.',
+    targetKeyword: 'rental property flood zone NFIP premium calculator Excel',
+    secondaryKeywords: ['NFIP Risk Rating 2.0 rental', 'flood insurance glide path', 'pre-FIRM discount rental property', 'flood insurance policy assignment', 'private flood insurance rental'],
+    excerpt: 'The seller pays $2,408 a year for flood insurance as an owner-occupant. Rent the house and the surcharge, the discount rules and the annual increase cap all change: $8,622 more over five years if the policy is assigned at closing, $19,890 more if it is not.',
+    publishedAt: '2026-12-07',
+    readTime: 14,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/rental-property-flood-zone-nfip-premium-calculator-excel.png',
+    imageAlt: 'Illustration of a blue wood-sided single-story house on short concrete piers, with a row of sandbags along the porch and shallow floodwater across the lawn',
+    content: `<p>The listing packet says flood insurance runs $2,408 a year, and the seller's declarations page backs it up. Put that number in your pro forma and you have underwritten someone else's policy: a homeowner who lived in the house, on a discount that was written for an owner-occupant. A rental property flood zone NFIP premium calculator in Excel has one job, which is to turn the seller's bill into the bill you will actually pay in years one through six, once the house is a rental in your name. On the example below, that difference is $8,622 over a five-year hold if the closing paperwork goes right, and $19,890 if it does not.</p>
+
+<p>Every rule in this article comes from three primary sources: the National Flood Insurance Act as codified in Title 42 of the U.S. Code, the Standard Flood Insurance Policy in 44 CFR Part 61, and FEMA's NFIP Flood Insurance Manual effective October 1, 2025. The property, the premiums and the private quote are an example built to show the mechanics. Your numbers come from the seller's declarations page and your agent's quote.</p>
+
+<h2>Read the seller's declarations page in the order FEMA builds it</h2>
+
+<p>The October 2025 manual fixes what every NFIP declarations page must display, line by line. The line that matters most is the one most buyers skip: the <strong>Full-Risk Premium</strong>, which the manual requires on every declarations page, "excluding fees, surcharges, assessments, and applicable discounts." That is where the policy is heading. The <strong>Discounted Premium</strong> below it is where the policy is today.</p>
+
+<p>The example: a single-family house built in 1962 in a Zone AE special flood hazard area, $250,000 of building coverage, owner-occupied by the seller. Built before the community's first flood map, it is pre-FIRM construction (the manual's test is start of construction on or before December 31, 1974, or before the community's initial Flood Insurance Rate Map date).</p>
+
+<table>
+<thead>
+<tr><th>Line on the declarations page</th><th>Seller (lives there)</th><th>You (rent it out), year 1</th><th>Source of the rule</th></tr>
+</thead>
+<tbody>
+<tr><td>Full-risk premium</td><td>$5,160</td><td>$5,160</td><td>FEMA rating engine</td></tr>
+<tr><td>Statutory discounts (pre-FIRM, annual increase cap)</td><td>($3,180)</td><td>($3,180)</td><td>42 U.S.C. 4014(a)(2), 4015(e)</td></tr>
+<tr><td>Discounted premium</td><td>$1,980</td><td>$1,980</td><td>Manual, real estate transaction note</td></tr>
+<tr><td>Reserve Fund Assessment, 18% of discounted premium</td><td>$356</td><td>$356</td><td>Manual, Table 33</td></tr>
+<tr><td>HFIAA surcharge</td><td>$25</td><td>$250</td><td>42 U.S.C. 4015a</td></tr>
+<tr><td>Federal Policy Fee</td><td>$47</td><td>$47</td><td>Manual, Table 35</td></tr>
+<tr><td>Total annual payment</td><td>$2,408</td><td>$2,633</td><td></td></tr>
+</tbody>
+</table>
+
+<p>In the sheet, the fees are formulas, never typed numbers. With the discounted premium in B13 and your occupancy in C5 (the layout in the next section), the Reserve Fund Assessment is <code>=ROUND(B13&#42;0.18,0)</code> and the surcharge is <code>=IF(C5="Primary",25,250)</code>. FEMA's own sample declarations page rounds the same way: a $1,675 discounted premium carries a $302 assessment. If the community is on NFIP probation, add the flat $50 Probation Surcharge from Table 36.</p>
+
+<h2>Three things change the day the house becomes a rental</h2>
+
+<p>The first change is visible in the table above. The Homeowner Flood Insurance Affordability Act surcharge is $25 for a primary residence and $250 for "a residential property that is not the primary residence of an individual." That is $225 a year, and it is the only change most investors model, if they model any.</p>
+
+<p>The second change is eligibility. The manual lists three conditions for the pre-FIRM discount, and the first is that the property "qualifies as a primary residence." The statute behind it, 42 U.S.C. 4014(a)(2)(A), bars FEMA from setting subsidized rates for "any residential property which is not the primary residence of an individual." Your rental does not qualify. What saves your first year is a single note in the manual: "If the previous owner received a discount that the new owner is ineligible for, the new owner may receive the same discounted premium as the previous owner. However, the annual increase cap (which is a component of the discounted premium) is based on the information provided by the new owner."</p>
+
+<p>That last sentence is the third change, and it is the expensive one. You keep the seller's $1,980 for year one, and the speed at which it climbs is set by the facts you report as the new owner. For most policies, 42 U.S.C. 4015(e)(1) caps the yearly increase at 18 percent. Paragraph (e)(4) of the same section says properties described in 4014(a)(2)(A) through (E), the list that opens with non-primary residences, "shall be increased by 25 percent each year." The manual describes the result for pre-FIRM rentals, businesses and severe repetitive loss properties: they "transition to the full-risk premium more quickly than Pre-FIRM primary residences." Model 25 percent for a pre-FIRM rental and 18 percent for a post-FIRM one, and ask the agent for a quote that shows the annual increase cap line before you remove the contingency.</p>
+
+<h2>Build the glide path in six rows</h2>
+
+<p>FEMA calls the climb from the discounted premium to the full-risk premium a glide path, and it ends on the renewal where the two numbers meet. The sheet needs eight inputs and six rows.</p>
+
+<ul>
+<li>C3: full-risk premium from the declarations page, $5,160</li>
+<li>C4: seller's discounted premium, $1,980</li>
+<li>C5: your occupancy, "Rental"</li>
+<li>C6: construction status, "Pre-FIRM"</li>
+<li>C7: annual cap, <code>=IF(AND(C6="Pre-FIRM",C5&lt;&gt;"Primary"),0.25,0.18)</code></li>
+<li>C8: Reserve Fund Assessment rate, 0.18</li>
+<li>C9: Federal Policy Fee, 47</li>
+<li>C10: HFIAA surcharge, <code>=IF(C5="Primary",25,250)</code></li>
+</ul>
+
+<p>Rows 13 to 18 are years one to six. B13 is <code>=C4</code>. B14 is <code>=MIN($C$3,ROUND(B13&#42;(1+$C$7),0))</code>, filled down: each year's discounted premium grows by the cap until it hits the full-risk premium, then stops. C13 is the assessment, <code>=ROUND(B13&#42;$C$8,0)</code>. D13 is the total you pay, <code>=B13+C13+$C$10+$C$9</code>. E13 is <code>=IF(B13=$C$3,"Full risk","Glide path")</code>, so the year the discount runs out is labeled instead of hidden.</p>
+
+<table>
+<thead>
+<tr><th>Year</th><th>Pro forma (seller's bill)</th><th>Pre-FIRM rental: discounted premium at 25%</th><th>Pre-FIRM rental: total paid</th><th>Same house if post-FIRM, 18%: total paid</th><th>No transfer: full risk from day one</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$2,408</td><td>$1,980</td><td>$2,633</td><td>$2,633</td><td>$6,386</td></tr>
+<tr><td>2</td><td>$2,408</td><td>$2,475</td><td>$3,218</td><td>$3,053</td><td>$6,386</td></tr>
+<tr><td>3</td><td>$2,408</td><td>$3,094</td><td>$3,948</td><td>$3,549</td><td>$6,386</td></tr>
+<tr><td>4</td><td>$2,408</td><td>$3,868</td><td>$4,861</td><td>$4,134</td><td>$6,386</td></tr>
+<tr><td>5</td><td>$2,408</td><td>$4,835</td><td>$6,002</td><td>$4,825</td><td>$6,386</td></tr>
+<tr><td>6</td><td>$2,408</td><td>$5,160</td><td>$6,386</td><td>$5,640</td><td>$6,386</td></tr>
+<tr><td>Years 1 to 5</td><td>$12,040</td><td></td><td>$20,662</td><td>$18,194</td><td>$31,930</td></tr>
+</tbody>
+</table>
+
+<p>The pro forma that copies the seller's bill is short $8,622 over five years on the pre-FIRM house, and by year six the real bill is $6,386, which is $3,978 a year above the pro forma line and stays there. The same house built after the flood map climbs at 18 percent, so it is short $6,154 over five years and is still on the glide path in year six. The 18 percent is the general cap; if your agent's quote applies 25 percent to a post-FIRM rental, use the pre-FIRM column as your forecast. Construction date decides which column you are buying, and the manual requires the insurer to confirm pre-FIRM status, so ask the agent for it in writing.</p>
+
+<p>One limit of the model: it holds the full-risk premium flat. The manual says "All renewals will increase or decrease to their full-risk premium, subject to the statutory caps," and the same table says the premium can change at each renewal through updated rating information and premium rate updates. Add a trend input beside C3 if you want to test a rising destination, and keep the base case at today's declarations page.</p>
+
+<h2>The $11,268 that depends on closing paperwork</h2>
+
+<p>The last column of the table is what happens when nobody carries the seller's policy across the closing table. The buyer applies for a new policy, FEMA rates it at full risk, and the first bill is $5,160 plus a $929 assessment, $250 and $47: $6,386. Over five years that is $31,930 against $20,662, a difference of $11,268 created entirely by paperwork.</p>
+
+<p>The manual gives you two ways to keep the seller's discounted premium.</p>
+
+<ol>
+<li><strong>Assignment.</strong> The Standard Flood Insurance Policy says "You may assign this policy in writing when you transfer title of your property to someone else." The manual sets the clock: the seller signs the assignment endorsement on or before the closing date, and the new owner has until the closing date plus 29 days to submit the Endorsement Form. In the sheet, <code>=C22+29</code> with the closing date in C22 gives the last day to file.</li>
+<li><strong>A new policy that references the old one.</strong> The new owner can buy a new policy and keep the prior statutory discount if the building is not a condominium, was insured by the NFIP with building coverage at the time of the transaction, the new policy is effective on or within one year after the transaction, and the insurer submits the prior policy number and the prior policy's primary NAIC number, with legal documentation of the transfer. <code>=IF(AND(C24&lt;&gt;"",C25-C22&lt;=365),"Discount can transfer","Rated at full risk")</code> checks the two conditions you can see in a spreadsheet, with the prior policy number in C24 and the new effective date in C25.</li>
+</ol>
+
+<p>After closing, the risk becomes the renewal. The manual's renewal table says that paying "30 days or more after the expiration date of the policy, causes a lapse in coverage that may result in the loss of Statutory Discounts including the Annual Increase Cap," and the new application "will be rated based on the full-risk premium." A rental owner who pays insurance from an operating account needs that date in the calendar. If the loan escrows the flood premium, as 42 U.S.C. 4012a(d) generally requires lenders to do for residential property, check the servicer's escrow analysis for the renewal amount; the <a href="/blog/rental-property-escrow-analysis-tracker-excel/">escrow analysis tracker</a> shows how to catch a shortage before it hits the payment.</p>
+
+<p>The 30-day waiting period on new NFIP policies does not block a closing: 42 U.S.C. 4013(c)(2)(A) exempts "the initial purchase of flood insurance coverage under this chapter when the purchase of insurance is in connection with the making, increasing, extension, or renewal of a loan." It does apply if you buy with cash and insure later.</p>
+
+<h2>What the lender requires and what the policy will not pay</h2>
+
+<p>The federal floor for a loan secured by a building in a special flood hazard area is coverage "at least equal to the outstanding principal balance of the loan or the maximum limit of coverage made available under the Act with respect to the particular type of property, whichever is less" (42 U.S.C. 4012a(b)(1)). The manual's Table 24 sets those maximums.</p>
+
+<table>
+<thead>
+<tr><th>Building occupancy</th><th>Maximum building coverage</th><th>Maximum contents coverage</th><th>Deductible options (building over $100,000)</th></tr>
+</thead>
+<tbody>
+<tr><td>Single-family home</td><td>$250,000</td><td>$100,000</td><td>$1,250 to $10,000</td></tr>
+<tr><td>Two-to-four family building</td><td>$250,000</td><td>$100,000</td><td>$1,250 to $10,000</td></tr>
+<tr><td>Other residential building (5 or more units)</td><td>$500,000</td><td>$100,000</td><td>$1,250 to $50,000</td></tr>
+</tbody>
+</table>
+
+<p>On the example, the loan is $198,750, so with the loan balance in C30 the lender's federal minimum is <code>=MIN(C30,250000)</code>, or $198,750. The seller carries $250,000. The manual says "The premium is based on the cost per $1,000 of coverage," so ask for quotes at both amounts and decide whether the extra $51,250 of coverage is worth its price on a house you are insuring as an investment. Coverage also cannot exceed the building's replacement cost value. The deductible also moves the premium; the trade-off between a higher deductible and the premium it saves is worked through in the <a href="/blog/rental-property-insurance-claim-vs-deductible-decision-excel/">claim versus deductible decision sheet</a>.</p>
+
+<p>One loss stays uninsured whatever premium you pay. The Dwelling Form in 44 CFR Part 61 pays only for direct physical loss and lists what it does not pay: "Loss of revenue or profits," "Loss of use of the insured property," and "Any additional living expenses incurred while the insured building is being repaired." For a landlord, that is the rent. If a flood empties the example house for four months, $9,800 of rent at $2,450 a month is yours to absorb, on top of the deductible.</p>
+
+<h2>Compare a private flood quote on the same six rows</h2>
+
+<p>Lenders cannot refuse a qualifying private policy. The statute tells regulated lenders to accept private flood insurance whose coverage is "at least as broad as the coverage provided under a standard flood insurance policy," and requires the insurer to give "45 days' written notice of cancellation or non-renewal" to both the insured and the lender. A private carrier writes its own form, so loss of rents may be included, sold as an option or absent. Read the policy form before you compare prices.</p>
+
+<p>Suppose a private carrier quotes $4,300 a year, all in, with loss of rents included. Put it in the six rows as if it held flat, which is an assumption: nothing obliges the carrier to renew at that price.</p>
+
+<table>
+<thead>
+<tr><th>Option</th><th>Year 1</th><th>Year 5</th><th>Years 1 to 5</th><th>Lost rent covered</th><th>What happens at renewal</th></tr>
+</thead>
+<tbody>
+<tr><td>NFIP, seller's policy carried over</td><td>$2,633</td><td>$6,002</td><td>$20,662</td><td>No</td><td>Up to 25% a year until $6,386</td></tr>
+<tr><td>Private quote, if held flat</td><td>$4,300</td><td>$4,300</td><td>$21,500</td><td>Per the form</td><td>Repriced or non-renewed on 45 days' notice</td></tr>
+<tr><td>NFIP, new policy at full risk</td><td>$6,386</td><td>$6,386</td><td>$31,930</td><td>No</td><td>Rerated to full risk each year</td></tr>
+</tbody>
+</table>
+
+<p>Over five years the private policy costs $838 more than the carried-over NFIP policy and pays the rent the NFIP never will. The catch is the order of events. The transfer route only works if "the building was insured by the NFIP with building coverage at the time of transaction," so a buyer who lets the seller's NFIP policy end at closing and goes private gives up both routes to the seller's discount. If the private carrier non-renews in year three, the fallback is a new NFIP application at full risk, $6,386 a year. The manual's lapse rules contain no exception for years spent with a private carrier. Take the assignment at closing, then decide whether to switch, with the private quote and the assigned policy side by side.</p>
+
+<h2>Price the deal at the year-six bill</h2>
+
+<p>The example's income side: rent of $2,450 a month, $19,200 of net operating income before flood insurance, and a $198,750 loan at 7 percent over 30 years, which costs $1,322.29 a month, or $15,867.46 a year.</p>
+
+<table>
+<thead>
+<tr><th>Flood line in the model</th><th>Monthly cash flow, year 1</th><th>Year 5</th><th>Year 6</th></tr>
+</thead>
+<tbody>
+<tr><td>Seller's bill (the pro forma)</td><td>$77.05</td><td>$77.05</td><td>$77.05</td></tr>
+<tr><td>NFIP carried over, pre-FIRM rental</td><td>$58.30</td><td>-$222.45</td><td>-$254.45</td></tr>
+<tr><td>NFIP carried over, post-FIRM rental</td><td>$58.30</td><td>-$124.37</td><td>-$192.29</td></tr>
+<tr><td>Private quote at $4,300</td><td>-$80.62</td><td>-$80.62</td><td>-$80.62</td></tr>
+<tr><td>NFIP new policy at full risk</td><td>-$254.45</td><td>-$254.45</td><td>-$254.45</td></tr>
+</tbody>
+</table>
+
+<p>The pro forma shows a thin positive deal. Every version with the real flood line is negative by year five, and the private quote and the full-risk policy start negative. To hold the $77.05 a month at the full-risk bill, you need either $331.50 more rent a month or a lower price. With 75 percent financing, each dollar off the price removes 75 cents of loan, and the annual payment on the loan is 7.98 percent of its balance, so the price cut is <code>=C40/(C41&#42;C42)</code>: the $3,978 gap in C40, the 0.75 loan-to-value in C41 and the 0.079836 loan constant in C42, which gives $66,436. On a $265,000 house, that is about a quarter of the price. If you are converting your own former home into a rental instead of buying one, the same occupancy rules apply to your own policy once the house stops being your primary residence; the <a href="/blog/converted-primary-residence-rental-section-121-calculator-excel/">converted residence calculator</a> covers the tax side of that move.</p>
+
+<p>Check one more date before closing in December 2026. FEMA's reauthorization page, last updated September 28, 2026, says the NFIP is authorized through December 11, 2026, and that during a lapse "FEMA would stop selling and renewing policies." A closing that needs a new NFIP policy or a renewal after that date depends on Congress acting first.</p>
+
+<p>The recommendation, in order:</p>
+
+<ol>
+<li>Get the seller's declarations page and read the full-risk premium line first. Have the agent confirm pre-FIRM or post-FIRM status in writing.</li>
+<li>Run the six rows at your cap, 25 percent for a pre-FIRM rental and 18 percent otherwise, and underwrite the year-six total.</li>
+<li>Write the assignment into the purchase contract as a seller obligation at closing, and calendar closing plus 29 days.</li>
+<li>Get a private quote with loss of rents in writing, and compare it on the same six rows before you let the NFIP policy go.</li>
+<li>If the deal only works at the seller's bill, pass or reprice it. In the example, the flood line alone moves the price that holds the cash flow by $66,436.</li>
+</ol>
+
+<p>The <a href="/products/rental-property-analyzer">Rental Property Analyzer</a> is where the result goes once you have it. Its operating expense section has an insurance line, and its 10-year projection applies an expense growth rate to it, which is the wrong shape for a premium that jumps 25 percent a year and then stops. Enter the year-six flood total from your six rows as the insurance expense, and the cash flow, cash-on-cash return and side-by-side comparison of up to five properties run from the number you will actually pay. It does not quote NFIP premiums or read a declarations page for you.</p>`,
+  },
+  {
     slug: 'statewide-rent-cap-allowable-increase-calculator-excel',
     title: 'Statewide Rent Cap Allowable Increase Calculator in Excel: The Raise Your Pro Forma Cannot Take',
     metaTitle: 'Rent Cap Allowable Increase Calculator Excel | SheetCraft',
