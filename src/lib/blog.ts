@@ -16,6 +16,152 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'assumable-loan-rental-property-deal-calculator-excel',
+    title: 'Assumable Loan Rental Property Deal Calculator in Excel: Price the Equity Gap',
+    metaTitle: 'Assumable Loan Rental Property Deal Calculator | SheetCraft',
+    metaDescription: 'Assumable loan rental property deal calculator in Excel: which FHA and VA loans an investor can assume, what the equity gap costs, what the rate is worth.',
+    targetKeyword: 'assumable loan rental property deal calculator Excel',
+    secondaryKeywords: ['assumable VA loan investor', 'FHA loan assumption investor', 'assumable mortgage equity gap', 'VA loan assumption funding fee', 'assumable mortgage calculator Excel'],
+    excerpt: 'A 2.75 percent VA loan on a $420,000 duplex is worth $71,376 more than a 7.25 percent DSCR loan over a seven-year hold, once the $116,795 equity gap is funded. The same rate on a smaller balance loses money every month, and FHA loans are closed to investors.',
+    publishedAt: '2026-12-08',
+    readTime: 13,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/assumable-loan-rental-property-deal-calculator-excel.png',
+    imageAlt: 'Illustration of a two-story side-by-side duplex with two front porches, a hand truck with two moving boxes on the left porch and a potted fern on the right',
+    content: `<p>The listing says "assumable 2.75 percent VA loan," and the pro forma practically writes itself: drop 2.75 percent into the mortgage line, watch the cash flow jump, write the offer. An assumable loan rental property deal calculator in Excel has to answer two questions before that number means anything. Can you, as an investor, legally take over this loan at all? And if you can, what does it cost to cover the gap between the price and the loan balance? On the duplex used below, the answer to the second question is the difference between a deal worth $71,376 more than new financing and one that loses money every month at the same 2.75 percent rate.</p>
+
+<p>The eligibility rules come from primary sources: the FHA regulations in 24 CFR Part 203, the VA statute at 38 U.S.C. 3714 and 3729 with VA's regulations in 38 CFR Part 36 and VA Form 26-10291, and the federal due-on-sale statute at 12 U.S.C. 1701j-3. The property, the rents, the rates and the second-lien terms are an example built to show the mechanics. Your numbers come from the seller's loan statement and real lender quotes.</p>
+
+<h2>Which assumable loans an investor can actually take over</h2>
+
+<p>"Assumable" in a listing describes the loan. It says nothing about whether you qualify to take it over, and the three loan types an investor meets have three different answers.</p>
+
+<p><strong>FHA loans are closed to investors.</strong> Under 24 CFR 203.512(c), the lender "shall not approve the sale or other transfer" to a person who cannot be approved as a substitute mortgagor under 24 CFR 203.258 "because the property will not be a primary residence or a secondary residence permitted by that section." For loans insured from December 15, 1989 on, the substitute borrower must occupy the home as a principal or approved secondary residence, or be an "eligible non-occupant mortgagor," a category limited to public entities, certain nonprofits, tribes and a few special cases (24 CFR 203.18(f)(3)). A landlord buying a rental is none of those. If you will move in and rent the other units, the FHA assumption is a house hack, and the numbers belong in an <a href="/blog/fha-self-sufficiency-test-calculator-excel/">FHA house hack model</a>, not a pure rental model.</p>
+
+<p><strong>VA loans are open to non-veterans.</strong> VA Form 26-10291 states it plainly: "Any qualified purchaser (including a non-Veteran) may assume the remaining balance of your VA-guaranteed loan," provided the loan is current and the buyer meets VA's credit and income standards. The statute says the same thing: the purchaser must qualify "from a credit standpoint, to the same extent as if the purchaser were a veteran" (38 U.S.C. 3714(a)(1)(B)(ii)). VA's 2023 Loan Guaranty Conference material on assumptions lists "Occupancy Required: No" for a plain assumption. Occupancy only applies when a veteran buyer substitutes their own entitlement for the seller's.</p>
+
+<p>The catch sits on the seller's side of the table. The same form tells the seller: "your entitlement will still be tied to the loan unless the assumption includes a SOE," a substitution of entitlement that only an eligible veteran buyer can provide. A veteran who sells to you gives up part of their VA borrowing power until your loan is paid off. That is why VA sellers ask for a premium, and why you need a number for how much premium the rate can carry.</p>
+
+<p><strong>Conventional loans usually come down to the note.</strong> Federal law lets a lender "enter into or enforce a contract containing a due-on-sale clause" (12 U.S.C. 1701j-3(b)(1)). The same section "encourages" lenders to allow assumptions at the contract rate, and nothing in it requires them to. Read the transfer section of the deed of trust and ask the servicer in writing. Taking title without the lender's approval is a different transaction with a different risk, covered in the <a href="/blog/subject-to-real-estate-deal-calculator-excel/">subject to deal calculator</a>.</p>
+
+<table>
+<thead><tr><th>Loan on the property</th><th>Can an investor assume it?</th><th>Occupancy required</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>FHA, insured from Dec. 15, 1989</td><td>No, unless you will live there</td><td>Principal or approved secondary residence</td><td>24 CFR 203.512(c), 203.258(b)</td></tr>
+<tr><td>VA, committed from March 1, 1988</td><td>Yes, with lender approval</td><td>No, for a plain assumption</td><td>38 U.S.C. 3714; VA Form 26-10291</td></tr>
+<tr><td>VA, with substitution of entitlement</td><td>Only if you are an eligible veteran</td><td>Yes</td><td>VA Form 26-10291</td></tr>
+<tr><td>Conventional</td><td>Only if the note allows it or the lender agrees</td><td>Set by the lender</td><td>12 U.S.C. 1701j-3(b)</td></tr>
+</tbody>
+</table>
+
+<p>The rest of this article works the VA case, because it is the one an investor who will not live in the property can actually close.</p>
+
+<h2>The example deal, and the two formulas that start the model</h2>
+
+<p>A duplex is listed at $420,000, which is also its appraised value. The two units rent for $3,500 a month combined, and operating expenses (taxes, insurance, maintenance, vacancy, management) run $1,250 a month. Net operating income is $2,250 a month, $27,000 a year, a 6.43 percent cap rate. Every line above the mortgage is identical whichever way you finance, so the comparison below isolates the financing.</p>
+
+<p>The seller's VA loan was originated at $350,000, 2.75 percent, 30 years, and 69 payments have been made at the planned transfer date. The alternative is a new DSCR loan at 75 percent of value: $315,000 at 7.25 percent over 30 years, with 2.5 percent in points and lender fees. Those two rates are example inputs. The point of the sheet is that you replace them with real quotes.</p>
+
+<p>Lay the inputs out on one tab. Price in <code>B3</code>, rent in <code>B4</code>, operating expenses in <code>B5</code>, and net operating income in <code>B6</code> as <code>=B4-B5</code>. The assumed loan takes rows 8 to 15: original amount <code>B8</code>, note rate <code>B9</code>, term in months <code>B10</code>, payments made <code>B11</code>. Two formulas do the work the listing skips:</p>
+
+<ul>
+<li>Monthly principal and interest in <code>B13</code>: <code>=-PMT(B9/12,B10,B8)</code>. This is $1,428.84, and it does not change when you take over the loan.</li>
+<li>Balance at transfer in <code>B12</code>: <code>=-FV(B9/12,B11,-B13,B8)</code>. This is $303,204.70, the amount you actually inherit, with 291 payments left.</li>
+</ul>
+
+<p>Do not take the balance from the listing. Take it from the servicer's assumption statement, and use the formula to check it. A gap between the two means missed payments, a modification or an escrow shortage, and any of them is a question to ask before you sign.</p>
+
+<p>Add the two VA charges. The assumption funding fee is 0.50 percent of the unpaid balance on the transfer date for every assumer, veteran or not (38 U.S.C. 3729(b)(2), line (I)): <code>=B12&#42;0.005</code> in <code>B14</code>, or $1,516.02 here. The lender's processing charge is capped by 38 CFR 36.4313 at $300 and the cost of the credit report, or a lower state maximum. The model puts $300 in <code>B15</code>.</p>
+
+<h2>The equity gap is the real price of the rate</h2>
+
+<p>Price minus balance is $116,795.30. That is the equity gap, and you have to fund it. The VA loan does not grow to cover it, so a 2.75 percent loan on a $420,000 house is a 2.75 percent loan on 72.2 percent of the price. The rest is cash or a second loan at today's rates.</p>
+
+<p>The example tests a second lien that brings combined debt to 75 percent of value, matching the DSCR loan's leverage: 11 percent, amortized over 10 years, with 2 percent in costs. Those terms are an example, and the second-lien quote is the input most likely to change your answer, so get a real one before you count on it.</p>
+
+<ul>
+<li>Second lien amount in <code>B18</code>: <code>=MAX(0,B3&#42;B17-B12)</code>, with the combined loan-to-value cap in <code>B17</code>. Here it is $11,795.30, because the old loan already covers most of the 75 percent.</li>
+<li>Second lien payment in <code>B21</code>: <code>=-PMT(B19/12,B20,B18)</code>, which is $162.48 a month.</li>
+<li>Cash to close the assumption in <code>B23</code>: <code>=B3-B12-B18+B14+B15+B22</code>, which is $107,051.93.</li>
+<li>Cash to close the DSCR loan in <code>B30</code>: <code>=B3-B26+B29</code>, with the loan in <code>B26</code> as <code>=B3&#42;B25</code> and points in <code>B29</code> as <code>=B26&#42;0.025</code>. That is $112,875.</li>
+</ul>
+
+<p>Closing costs that are the same on both paths (title, recording, inspection) are left out of both columns. Monthly cash flow is <code>=B6-B13-B21</code> for the assumption and <code>=B6-B28</code> for the new loan, and debt after an 84-month hold is <code>=-FV(B9/12,B11+B33,-B13,B8)-FV(B19/12,B33,-B21,B18)</code> against <code>=-FV(B27/12,B33,-B28,B26)</code>, with the hold in months in <code>B33</code>.</p>
+
+<table>
+<thead><tr><th>Line</th><th>Assume VA + second lien</th><th>Assume VA, gap in cash</th><th>New DSCR loan</th></tr></thead>
+<tbody>
+<tr><td>Cash to close</td><td>$107,051.93</td><td>$118,611.32</td><td>$112,875.00</td></tr>
+<tr><td>Monthly loan payments</td><td>$1,591.32</td><td>$1,428.84</td><td>$2,148.86</td></tr>
+<tr><td>Monthly cash flow</td><td>$658.68</td><td>$821.16</td><td>$101.14</td></tr>
+<tr><td>Cash-on-cash return, year one</td><td>7.38%</td><td>8.31%</td><td>1.08%</td></tr>
+<tr><td>Debt after 84 months</td><td>$240,262.91</td><td>$235,299.97</td><td>$288,213.08</td></tr>
+</tbody>
+</table>
+
+<p>Cash-on-cash return is <code>=B32&#42;12/B23</code>. At these inputs the assumption wins on every line, and the debt line is the one buyers forget: a 2.75 percent loan amortizes faster, so after seven years you owe $47,950.17 less than on the DSCR loan.</p>
+
+<h2>What the rate is worth in dollars, and how much over value you can pay</h2>
+
+<p>A VA seller who knows the rate is valuable will ask for more than appraised value, and the seller has a real reason to, since their entitlement stays tied to your loan. You need the ceiling before you negotiate. Put the three advantages on the same footing by discounting them at the DSCR rate, which is what borrowed money costs you on the alternative path:</p>
+
+<ul>
+<li>Cash flow edge in <code>B38</code>: <code>=PV(B27/12,B33,-(B32-B34))</code>. $557.53 a month for 84 months is worth $36,643.06 today.</li>
+<li>Debt edge at exit in <code>B39</code>: <code>=(B36-B35)/(1+B27/12)^B33</code>. $47,950.17 seven years out is worth $28,910.05 today.</li>
+<li>Cash edge at closing in <code>B40</code>: <code>=B30-B23</code>, which is $5,823.07.</li>
+<li>Value of the assumption in <code>B41</code>: <code>=B38+B39+B40</code>, which is $71,376.18. Undiscounted, the same three lines add up to $100,605.84.</li>
+</ul>
+
+<p>Then the test, with the premium asked in <code>B43</code>: <code>=IF(B41&gt;B43,"PREMIUM COVERED","WALK OR COUNTER")</code>. Suppose the seller wants $435,000, a $15,000 premium. The lender sizes the second lien on the $420,000 appraisal, so the premium comes out of your cash: $122,051.93 to close, cash-on-cash of 6.48 percent, and the assumption is still worth $56,376.18 more than new financing. If you plan to sell or refinance in three years instead of seven, rerun <code>B33</code>. The value falls with the hold because the payment edge stops when the loan goes away.</p>
+
+<p>That ceiling is also your argument with the seller. The rate is worth $71,376.18 to you on a seven-year hold, and a counteroffer that splits part of it is a number you can defend line by line.</p>
+
+<h2>Sensitivity: the rate gap shrinks, the equity gap moves</h2>
+
+<p>Run the same duplex at the same $420,000 against four different loans the seller might have. The DSCR alternative stays at $112,875 cash and $101.14 a month.</p>
+
+<table>
+<thead><tr><th>Loan being assumed</th><th>Balance at transfer</th><th>P&amp;I</th><th>Second lien</th><th>Cash to close</th><th>Monthly cash flow</th><th>Value vs DSCR loan</th></tr></thead>
+<tbody>
+<tr><td>$350,000 at 2.75%, 69 paid</td><td>$303,204.70</td><td>$1,428.84</td><td>$11,795.30</td><td>$107,051.93</td><td>$658.68</td><td>$71,376.18</td></tr>
+<tr><td>$360,000 at 5.25%, 55 paid</td><td>$334,386.20</td><td>$1,987.93</td><td>$0</td><td>$87,585.74</td><td>$262.07</td><td>$40,075.11</td></tr>
+<tr><td>$380,000 at 6.50%, 43 paid</td><td>$363,416.73</td><td>$2,401.86</td><td>$0</td><td>$58,700.35</td><td>-$151.86</td><td>$19,903.33</td></tr>
+<tr><td>$250,000 at 2.75%, 69 paid</td><td>$216,574.79</td><td>$1,020.60</td><td>$98,425.21</td><td>$108,351.38</td><td>-$126.41</td><td>$37,034.83</td></tr>
+</tbody>
+</table>
+
+<p>Two rows break the intuition that a low rate is the whole story.</p>
+
+<p>The 6.50 percent loan still shows $19,903.33 of value, almost all of it from leverage, not from the rate. The assumed balance is 86.5 percent of the price, so you close with $54,174.65 less cash than on the DSCR loan, and the duplex then loses $151.86 a month. An assumption at a rate close to market is a high-leverage loan you did not have to qualify for at today's terms, and it should be underwritten as one, with reserves for the negative months.</p>
+
+<p>The $250,000 loan carries the same 2.75 percent rate as the first row, yet it is worth about half as much. Its balance covers only 51.6 percent of the price, so the second lien has to carry $98,425.21. The blended rate on the debt is 5.33 percent, against 3.06 percent in the first row, computed as <code>=(B12&#42;B9+B18&#42;B19)/(B12+B18)</code>. Even that understates the problem: a 10-year amortizing second costs $1,355.81 a month in payment, and the property cash flows negative. Stretch the second to a longer term, fund part of the gap with a money partner (split it with a <a href="/blog/real-estate-partnership-split-calculator/">partnership split model</a>), or ask the seller to carry part of the gap on a note priced in a <a href="/blog/seller-financing-amortization-calculator-excel/">seller financing amortization schedule</a>. Each of those changes the <code>B18</code> to <code>B22</code> block, and the sheet tells you which one restores positive cash flow.</p>
+
+<h2>The timeline and paperwork that decide whether it closes</h2>
+
+<p>The servicer sets the calendar of an assumption. VA's regulation gives the holder 45 days from receipt of a complete application package to finish the credit review and advise the seller, extendable for documented delays outside its control, such as employers or banks slow to answer verification requests (38 CFR 36.4303). If the holder denies the assumption, the seller has 30 days to appeal to VA. A purchase contract written for a 30-day DSCR close will not survive that calendar.</p>
+
+<p>Put these terms in the offer:</p>
+
+<ul>
+<li>An assumption contingency with a hard date, and what happens after it: extension, conversion to new financing, or termination with the deposit returned.</li>
+<li>A copy of the seller's payment history from the servicer. The loan must be current for the assumption to be approved (38 U.S.C. 3714(a)(1)(A)), and a late payment found in week five kills the timeline.</li>
+<li>Who pays the 0.50 percent funding fee and the processing charge. VA's regulation makes the fee the assumer's obligation, but the price can absorb it.</li>
+<li>How the seller's escrow account balance is handled at closing, in writing.</li>
+<li>A backup financing date. Keep a DSCR quote alive so a denial does not cost you the property.</li>
+<li>The second-lien commitment, conditioned on the assumption, since the first lien is not yours until the servicer approves you.</li>
+</ul>
+
+<p>On the seller's side, an approved assumption releases them from liability to VA on the loan (38 U.S.C. 3714(a)(1)), which is a real benefit to put on the table when they worry about the entitlement.</p>
+
+<h2>The recommendation</h2>
+
+<p>Before you write an offer on any listing that says "assumable," settle eligibility first. If the loan is FHA and you will not live in the property, the assumption is off the table, and the deal has to work on new financing. If the loan is VA, you can assume it as an investor with lender approval and a 0.50 percent funding fee, and the seller's tied-up entitlement is the price of their cooperation. If the loan is conventional, get the servicer's answer in writing before you model anything.</p>
+
+<p>Then decide by the equity gap. Build the balance from the note with <code>=-FV()</code>, fund the gap the way you actually would, and discount the three advantages at the rate you would otherwise borrow at. On the example, that produces a $71,376.18 ceiling on a seven-year hold, and it tells you a $15,000 premium is affordable. On the low-balance loan at the same 2.75 percent, the same steps show negative cash flow until the gap is refinanced on longer terms. The listing would describe both loans with the same 2.75 percent rate.</p>
+
+<p>Once the assumption block has given you the balance, the payment and the gap financing, the <a href="/products/rental-property-analyzer">Rental Property Analyzer</a> carries the rest of the deal. Enter the assumed loan as one loan scenario (balance at transfer, 2.75 percent, 291 months left) and the DSCR loan as another in its mortgage comparison, and its operating expense lines and 10-year projection show cash flow, cash-on-cash return and mortgage paydown side by side for both. It does not compute the balance at transfer, the VA fees or the second lien for you, so keep the formulas above on their own tab and feed it their results.</p>`,
+  },
+  {
     slug: 'rental-property-flood-zone-nfip-premium-calculator-excel',
     title: 'Rental Property Flood Zone NFIP Premium Calculator in Excel: Price the Glide Path',
     metaTitle: 'Rental Flood Zone NFIP Premium Calculator | SheetCraft',
