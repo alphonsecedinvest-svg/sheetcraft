@@ -16,6 +16,187 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'fix-and-flip-loan-extension-fee-calculator-excel',
+    title: 'Fix and Flip Loan Extension Fee Calculator in Excel: Extend, Refinance or Cut',
+    metaTitle: 'Fix and Flip Loan Extension Fee Calculator | SheetCraft',
+    metaDescription: 'Fix and flip loan extension fee calculator in Excel: price extending, refinancing and cutting the price before maturity, with the paydown and real deadline.',
+    targetKeyword: 'fix and flip loan extension fee calculator Excel',
+    secondaryKeywords: ['hard money loan extension', 'fix and flip loan maturity', 'bridge loan default interest', 'extend or refinance hard money loan', 'flip price cut vs loan extension'],
+    excerpt: 'One point to extend a $296,000 flip loan looks like $2,960. After a re-underwriting paydown it needs $15,885 of cash on one day, and the decision is due February 19 for a March 31 maturity. Extending costs $5,953.75 on a 20-day slip, cutting the price $19,000.',
+    publishedAt: '2026-12-09',
+    readTime: 14,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/fix-and-flip-loan-extension-fee-calculator-excel.png',
+    imageAlt: 'Illustration of a renovated green craftsman house in late winter, an empty porch with a rocking chair, and a large brass hourglass on a porch post with most of its sand run out',
+    content: `<p>Your flip is listed at $419,000, the hard money loan matures in six weeks, and your agent thinks the house closes about three weeks late. The lender's term sheet says you can extend three months for one point, so the plan seems simple: pay the point if you have to. A fix and flip loan extension fee calculator in Excel exists to show what that plan leaves out. The point is less than half the bill. On the example below, the extension costs $5,953.75 if the house closes 20 days late, needs $15,885 of cash you may not have, and depends on an appraisal ordered on a falling listing. Cutting the price instead costs $19,000 flat. Refinancing costs more than either. The decision has to be made around February 19 for a loan that matures on March 31, while the closing date is still a guess.</p>
+
+<p>The lender behavior in this article comes from a primary source: the 2025 annual report (Form 10-K, filed March 13, 2026) of Sachem Capital, a publicly traded hard money lender whose typical borrower, in its own words, is "a real estate investor or developer." The federal rule on disclosures is 12 CFR 1026.3 (Regulation Z). The house, the loan, the extension terms, the refinance quote and the probabilities are an example built to show the mechanics. Your numbers come from your note, your extension clause and a real refinance quote.</p>
+
+<h2>Why the extension fee is the wrong number to watch</h2>
+
+<p>An extension clause reads like an option you already own. Sachem's 10-K describes something different. Its loans run "one to three years," interest is paid monthly, and principal "is due in a 'balloon' payment at the maturity date." On extensions it says: "Extensions may be granted if the borrower complies with all covenants and the loan meets our current underwriting criteria," and "The Company treats a loan extension as a new loan." The fixed rate is "typically between 10.0% to 13.0% per annum with a default rate of up to 24% per annum."</p>
+
+<p>Read those sentences as a flipper and three costs appear that the fee does not show:</p>
+
+<ul>
+<li><strong>Current underwriting.</strong> If the lender tests the loan against today's value, a house that has sat on the market, which is why you need the extension, may appraise lower than at purchase. The lender then asks for a paydown before it extends.</li>
+<li><strong>A new loan.</strong> Treated as a new loan, the extension can come with a new rate, a new appraisal and new fees, on whatever balance the lender agrees to carry.</li>
+<li><strong>The default rate.</strong> If the extension is refused, or your written request arrives after the deadline in the note, the balloon is past due and the default rate applies. At 24 percent on $296,000 that is $197.33 a day on a 360-day year.</li>
+</ul>
+
+<p>Extensions are common. In 2025 Sachem modified $74.253 million of loans for borrowers in financial difficulty through term extensions, 20.4 percent of the carrying value of its loans held for investment, adding a weighted average of 8.9 months to their life. Extension fees brought it $901,000 that year. Lenders do grant extensions, on their criteria and on their calendar.</p>
+
+<p>One more reason nobody shows you the true cost: Regulation Z, which requires an APR on consumer loans, does not apply to "an extension of credit primarily for a business, commercial or agricultural purpose" or to credit extended "to other than a natural person" (12 CFR 1026.3(a)(1) and (a)(2)). A flip loan to your LLC is both. Your term sheet never has to annualize the extension fee, so you have to do it yourself. One point bought to cover 20 days costs 18 percent a year on top of the note rate.</p>
+
+<h2>The example: one loan, four ways out</h2>
+
+<p>The flip below is an example. The loan is $296,000, fully drawn, interest-only at 11.5 percent, with a 12-month term that matures on March 31, 2027. Interest accrues on actual days over a 360-day year, a convention many notes use, so check yours. The house is listed at $419,000. Taxes, insurance and utilities cost $30 a day while you own it.</p>
+
+<p>The extension clause in this example gives three months for 1 percent of the loan balance, at 12.5 percent during the extension, if you request it in writing 30 days before maturity, the loan is not in default, and a new as-is appraisal supports a balance of no more than 70 percent of value. The appraisal costs $550 and comes back at $405,000.</p>
+
+<p>Set up the inputs in one column so every option reads the same cells:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>B4</td><td>Loan balance at maturity</td><td>$296,000</td></tr>
+<tr><td>B6</td><td>Maturity date</td><td>3/31/2027</td></tr>
+<tr><td>B7</td><td>As-is value on the extension appraisal</td><td>$405,000</td></tr>
+<tr><td>B8</td><td>Maximum loan to value at extension</td><td>70%</td></tr>
+<tr><td>B9</td><td>Extension fee, share of balance</td><td>1%</td></tr>
+<tr><td>B10</td><td>Days bought per extension</td><td>90</td></tr>
+<tr><td>B11</td><td>Rate during extension</td><td>12.5%</td></tr>
+<tr><td>B12</td><td>Extension appraisal</td><td>$550</td></tr>
+<tr><td>B13</td><td>Carrying cost per day</td><td>$30</td></tr>
+<tr><td>B14</td><td>Default rate</td><td>24%</td></tr>
+<tr><td>B15 to B20</td><td>Refinance: points, lender fees, title, appraisal, rate, minimum interest days</td><td>2%, $1,800, $2,400, $600, 11%, 90</td></tr>
+<tr><td>B21 to B23</td><td>List price, cut price, commission</td><td>$419,000, $399,000, 5%</td></tr>
+<tr><td>B24</td><td>Days the closing runs past maturity</td><td>20</td></tr>
+</tbody>
+</table>
+
+<p>Each option is priced against the same baseline: the house closes on the maturity date at $419,000. Everything below is the extra cost of not doing that.</p>
+
+<h2>Pricing each option in Excel</h2>
+
+<h3>Option A: extend</h3>
+
+<p>First, the balance the lender will carry after re-underwriting, and the paydown it asks for:</p>
+
+<p><code>=MIN(B4,B7&#42;B8)</code> in B27 returns $283,500, and <code>=B4-B27</code> in B28 returns a $12,500 paydown. That paydown is your money and comes back at the sale, but it has to be in the account on the day of the extension.</p>
+
+<p>The fee is charged per block of 90 days, so a closing on day 91 pays twice:</p>
+
+<p><code>=ROUNDUP(B24/B10,0)&#42;B27&#42;B9</code> in B29 returns $2,835 at 20 days and $5,670 at 100 days.</p>
+
+<p>The total extra cost of extending, in B30, adds the appraisal, the extension interest on the reduced balance and the daily carry:</p>
+
+<p><code>=B29+B12+B27&#42;B11/360&#42;B24+B13&#42;B24</code> returns $5,953.75 at 20 days: $2,835 of fee, $550 of appraisal, $1,968.75 of interest at $98.44 a day, and $600 of carry.</p>
+
+<p>The cash you need on extension day is a separate line, because a cheaper option you cannot fund is not an option. In B34, <code>=B28+B27&#42;B9+B12</code> returns $15,885.</p>
+
+<h3>Option B: refinance with another bridge lender</h3>
+
+<p>A new lender underwrites the same house at the same $405,000, so it lends the same $283,500. It charges 2 points ($5,670), $1,800 of lender fees, $2,400 of title and settlement, and $600 for its own appraisal, $10,470 in all. This example's lender also collects a minimum of 90 days of interest however early you pay off, which is the line most refinance comparisons drop. In B31:</p>
+
+<p><code>=B27&#42;B15+B16+B17+B18+B27&#42;B19/360&#42;MAX(B24,B20)+B13&#42;B24</code> returns $18,866.25 at 20 days, of which $7,796.25 is minimum interest on a loan you use for three weeks.</p>
+
+<p>Cash to close, in B35: <code>=B28+B27&#42;B15+B16+B17+B18</code> returns $22,970. The refinance needs more cash than the extension and costs three times as much at 20 days. It belongs in the model for one case only: the extension is refused.</p>
+
+<h3>Option C: cut the price and close before maturity</h3>
+
+<p>Drop the price by $20,000 to $399,000, aimed at a buyer who can close in 21 days. In B32, <code>=(B21-B22)&#42;(1-B23)</code> returns $19,000, because the commission on the $20,000 you give up was never yours anyway. The cost is fixed. It does not grow with the delay, and it needs no cash. Whether $20,000 is the right size of cut is its own question, and the <a href="/blog/house-flip-price-reduction-decision-calculator-excel/">price reduction decision calculator</a> sizes it from days on market and the search filter boundaries.</p>
+
+<h3>Option D: let it mature and pay default interest</h3>
+
+<p>In B33, <code>=B4&#42;B14/360&#42;B24+B13&#42;B24</code> returns $4,546.67 at 20 days, which looks like the cheapest line on the sheet. That column holds only the default interest and the carry. Your note decides the rest: whether a late charge applies to the balloon, whether the lender's legal fees for a demand letter or a foreclosure filing are added to your payoff, whether a default on this loan is a default on your other loans with the same lender, and whether this lender will fund your next deal. Sachem's 10-K lists "failure to make payment when due" as an event of default. Keep the column so you see what the lender's patience is worth, and never pick it on purpose.</p>
+
+<h2>The comparison: what each option costs if the closing slips</h2>
+
+<p>The closing date is the one input you do not control. Run the four formulas at three delays:</p>
+
+<table>
+<thead><tr><th>Days past maturity</th><th>A: extend</th><th>B: refinance</th><th>C: cut price</th><th>D: default</th></tr></thead>
+<tbody>
+<tr><td>20</td><td>$5,953.75</td><td>$18,866.25</td><td>$19,000.00</td><td>$4,546.67</td></tr>
+<tr><td>50</td><td>$9,806.88</td><td>$19,766.25</td><td>$19,000.00</td><td>$11,366.67</td></tr>
+<tr><td>100</td><td>$19,063.75</td><td>$22,132.50</td><td>$19,000.00</td><td>$22,733.33</td></tr>
+<tr><td>Expected, at 50/35/15 percent</td><td>$9,268.85</td><td>$19,671.19</td><td>$19,000.00</td><td>$9,661.67</td></tr>
+</tbody>
+</table>
+
+<p>The probabilities are the example agent's read of the market: half a chance of closing 20 days late, 35 percent of 50 days, 15 percent of 100 days. Put the three delays in A47:A49, the probabilities in B47:B49, each option's cost in C47:F49, and the expected cost of each option is <code>=SUMPRODUCT($B$47:$B$49,C47:C49)</code> copied across.</p>
+
+<p>The break-even matters more than the expected value. List the days 1 to 400 in A52:A451 with option A's cost beside each in C52:C451, and find the first day the extension costs as much as the price cut:</p>
+
+<p><code>=INDEX(A52:A451,MATCH(TRUE,INDEX(C52:C451&gt;=$B$32,0),0))</code> returns 100. Up to day 99 the extension is cheaper than cutting the price. From day 100 on, the cut would have been cheaper, and the second fee on day 91 is what brings the crossing forward. The same search against option B returns day 25: the refinance only beats the cut on a short slip, where the extension beats both.</p>
+
+<p>So on this deal the extension wins, on three conditions: the lender says yes, you have $15,885 on the day, and you do not believe the house sits more than three more months. Each of those conditions is a fact you can check before the deadline, and the next two sections are about checking them in time.</p>
+
+<h2>The appraisal decides whether you can extend</h2>
+
+<p>The paydown is set by the extension appraisal, and the appraisal is taken on a house that has not sold. Run the same deal at three appraised values:</p>
+
+<table>
+<thead><tr><th>As-is value</th><th>Balance at 70%</th><th>Paydown</th><th>Cash to extend</th><th>Cash to refinance</th><th>Extension cost at 20 days</th></tr></thead>
+<tbody>
+<tr><td>$425,000</td><td>$296,000</td><td>$0</td><td>$3,510</td><td>$10,720</td><td>$6,165.56</td></tr>
+<tr><td>$405,000</td><td>$283,500</td><td>$12,500</td><td>$15,885</td><td>$22,970</td><td>$5,953.75</td></tr>
+<tr><td>$390,000</td><td>$273,000</td><td>$23,000</td><td>$26,280</td><td>$33,260</td><td>$5,775.83</td></tr>
+</tbody>
+</table>
+
+<p>The extension cost barely moves, because a paydown lowers the interest. The cash moves by $22,770 between the top and bottom rows. A flipper who budgets "one point" for the extension has budgeted $2,960 for a bill that can be $26,280, due on one day, from someone who has just spent their reserves on carry. If the cash is not there, option A is off the table whatever it costs, and the comparison is between B, which needs even more cash, and C, which needs none.</p>
+
+<p>Add one line to catch this early: <code>=IF(B34&gt;B38,"EXTENSION NOT FUNDABLE","OK")</code>, with your available cash in B38. If it reads EXTENSION NOT FUNDABLE, the price cut is your plan, and the only open question is how soon you make it.</p>
+
+<h2>The deadline is six weeks before maturity</h2>
+
+<p>Each option has its own lead time, and they all count back from the maturity date. In this example:</p>
+
+<table>
+<thead><tr><th>Step</th><th>Rule in the example</th><th>Formula</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td>Written extension request</td><td>30 days before maturity</td><td><code>=B6-30</code></td><td>3/1/2027</td></tr>
+<tr><td>Order the extension appraisal</td><td>10 days before the request, so the answer comes back in time</td><td><code>=B6-30-10</code></td><td>2/19/2027</td></tr>
+<tr><td>Apply for a refinance</td><td>30 days for the new lender to close</td><td><code>=B6-30</code></td><td>3/1/2027</td></tr>
+<tr><td>Cut the price</td><td>10 days to an accepted offer plus a 21-day close</td><td><code>=B6-21-10</code></td><td>2/28/2027</td></tr>
+</tbody>
+</table>
+
+<p>Put the four dates in D40:D43 and the date that controls everything in D44: <code>=MIN(D40:D43)</code> returns 2/19/2027. Then <code>=IF(TODAY()&gt;=D44-7,"DECIDE THIS WEEK","OK")</code> warns you a week ahead.</p>
+
+<p>The order matters. Order the appraisal and send the extension request early enough that the lender's answer, and the paydown it asks for, come back before February 28, the last day a price cut can still close before maturity. If the lender says no on March 10, the cut can no longer close in time, a refinance needs 30 days, and every path left runs through the default rate. The flipper who waits to see whether an offer comes in during March keeps the most information and loses every option but the most expensive one.</p>
+
+<p>Before you fill in the model, get these from the note and the lender in writing:</p>
+
+<ol>
+<li>The extension conditions: notice period, whether a new appraisal is required, the maximum loan to value, and whether the lender may refuse.</li>
+<li>The fee base and the block length: share of the original loan or the current balance, and 30, 90 or 180 days per fee.</li>
+<li>The rate during the extension and the default rate, and from which day each one applies.</li>
+<li>Whether a late charge applies to the balloon payment.</li>
+<li>From any refinance lender: points, fees, minimum interest, loan to value on as-is value, and days to close.</li>
+</ol>
+
+<h2>When the comparison changes</h2>
+
+<p>The example favors the extension because its terms are mild. Three changes flip the answer, and the model shows each one as soon as you type it in.</p>
+
+<p><strong>A rate step instead of a flat fee.</strong> Some notes charge no fee but raise the rate for the extension, or charge both. Put the stepped rate in B11 and set B9 to zero. A step from 11.5 to 14 percent on $283,500 costs $19.69 a day more, which matters little on a 20-day slip and a lot on a 100-day one.</p>
+
+<p><strong>A longer, slower market.</strong> If the delay you expect moves past day 100, the extension costs more than the $19,000 cut, and the second fee arrives on day 91. A house that has sat long enough to need an extension often needs a price cut too, and paying for both is the worst result on the sheet. If you think it will not sell at $419,000 within three months, cut now and skip the extension.</p>
+
+<p><strong>A rental exit.</strong> If the house rents well, a long-term loan can replace the bridge loan for good. That changes the decision from three weeks of interest to a different business plan, with its own lease and seasoning rules, priced in the <a href="/blog/flip-to-rental-pivot-calculator-excel/">flip to rental pivot calculator</a>.</p>
+
+<p>The extension terms also belong in the lender choice before you buy. On this example, a lender that extends on request and one that refuses differ by $13,046.25 on a 20-day slip, $5,953.75 to extend against $19,000 for the cut you are forced into, and the <a href="/blog/hard-money-lender-comparison-spreadsheet-excel/">hard money lender comparison spreadsheet</a> is where those terms belong next to the headline price. The <a href="/blog/hard-money-loan-calculator-excel/">hard money loan calculator</a> covers the cost of the loan up to maturity.</p>
+
+<h2>The recommendation</h2>
+
+<p>Six weeks before maturity, with the house unsold, price all four options at three closing delays. Order the extension appraisal and send the written request early enough that the lender's answer comes back before the last day a price cut can still close on time; in the example that means February 19 for a March 31 maturity. Check the cash line before the cost line. If you can fund the paydown and expect to close within the first 90-day block, extend: on this deal it costs $5,953.75 at 20 days against $19,000 for the cut. If the cash is not there, or you believe the house sits past day 100, cut the price before February 28 and close before maturity. Refinance only if the lender refuses and the cut can no longer close in time. Never plan on the default column.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> already holds the numbers this decision starts from: the hard money terms with points and short-term rates, and the holding costs per month in its holding cost calculator. Use its side-by-side comparison to run the same deal three times, with the hold stretched by 20, 50 and 100 days, and read what each delay does to your profit. It does not read your extension clause or compute the paydown and the default interest for you, so put the five formulas above on their own tab next to its holding cost section and feed it their totals.</p>`,
+  },
+  {
     slug: 'assumable-loan-rental-property-deal-calculator-excel',
     title: 'Assumable Loan Rental Property Deal Calculator in Excel: Price the Equity Gap',
     metaTitle: 'Assumable Loan Rental Property Deal Calculator | SheetCraft',
