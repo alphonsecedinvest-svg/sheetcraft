@@ -16,6 +16,178 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-mold-remediation-cost-calculator-excel',
+    title: 'House Flip Mold Remediation Cost Calculator Excel: Crew, Clearance or Certificate',
+    metaTitle: 'House Flip Mold Remediation Cost Calculator | SheetCraft',
+    metaDescription: 'House flip mold remediation cost calculator in Excel: price your crew, a clearance test or licensed firms, the days each adds, and the certificate buyers see.',
+    targetKeyword: 'house flip mold remediation cost calculator Excel',
+    secondaryKeywords: ['mold clearance testing cost', 'Texas certificate of mold remediation', 'mold remediation license Texas', 'flip rehab holding costs', 'EPA mold remediation guidelines'],
+    excerpt: 'Mold found during demo gets priced as one removal quote, but the flip pays for a route. On a 1984 Texas ranch, the same 58.5 square feet costs $4,036.50 with your crew, $4,901.30 with a clearance test and $7,763.90 with licensed firms that issue a state certificate.',
+    publishedAt: '2026-12-10',
+    readTime: 14,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-mold-remediation-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a bathroom wall opened to the studs with dark water stains at the bottom, a zippered plastic sheeting containment, and a grey air scrubber with a flexible duct on the floor',
+    content: `<p>Your crew pulls the tile off the hall bath wall on day two of demo, and the back of the drywall is black from the floor up to the soap niche. A house flip mold remediation cost calculator in Excel has to answer a question the remediation company's quote does not: what does this cost the flip, including the days it adds and the paper the buyer will see. The quote prices the removal. The spreadsheet also has to settle who is legally allowed to do the work in your state, whether the leak gets fixed before anyone signs off, and whether you end the job holding a document that protects you at resale or a patch the buyer's inspector will find on their own.</p>
+
+<p>On the example below, a 1984 brick ranch in Texas with 58.5 square feet of mold in two spots, the same cleanup costs $4,036.50 done by your own crew, $4,901.30 with an independent clearance test, and $7,763.90 done by licensed firms that issue a state certificate. The licensed route costs $3,727.40 more. It pays for itself if it avoids one buyer concession of that size, or about 41.5 days of the house sitting on the market.</p>
+
+<p>Every dollar figure in this article is an example built on stated assumptions, not a market price. Replace each input with your own quotes before you decide anything.</p>
+
+<h2>The law in your state sets the price before any contractor quotes</h2>
+
+<p>There is no federal mold standard to comply with. The EPA says it plainly: "no EPA or other Federal threshold limits have been set for mold or mold spores." What EPA publishes is guidance. For homes, its brief guide says a moldy area under about 10 square feet is, "in most cases," a job you can handle yourself, and that anything larger should follow its guide for schools and commercial buildings, which "is applicable to other building types."</p>
+
+<p>The legal rules come from states, and they differ in exactly the place that moves your budget: who may do the work and what document comes out the other end.</p>
+
+<h3>Texas: read the 2025 text of Section 1958.102</h3>
+
+<p>Texas licenses mold assessors and mold remediators under Chapter 1958 of the Occupations Code. Section 1958.102 was last amended by S.B. 1255, effective September 1, 2025. Its current text carries two exemptions that matter for a flip:</p>
+
+<ul>
+<li><strong>Subsection (e):</strong> an owner, or the owner's managing agent or employee, does not need a license to perform mold assessment or remediation "on a residential property owned by that person with fewer than 10 dwelling units." That subsection has no square-foot cap.</li>
+<li><strong>Subsection (d):</strong> the person who is constructing or improving a one-family or two-family dwelling does not need a license when the mold work happens at the same time as the construction, improvement or repair.</li>
+</ul>
+
+<p>Both exemptions fall away if the person "engages in the business of performing mold assessment or mold remediation for the public." The older 25-square-foot line still sits in subsection (c): below 25 contiguous square feet, nobody needs a license to perform the remediation.</p>
+
+<p>So in Texas, your GC's crew can legally remove 52.5 square feet of moldy wall in your own flip. What the crew cannot produce is the certificate. Section 1958.154 ties it to licensed work: when a license holder completes mold remediation, the license holder provides a certificate of mold remediation within 10 days, carrying a licensed assessor's statement that the contamination "has been remediated as outlined in the mold management plan or remediation protocol." Section 1958.155 also bars the same license holder, or anyone owning both firms, from doing the assessment and the remediation on one project. That is two contracts and two schedules.</p>
+
+<h3>Florida: the line is 10 square feet</h3>
+
+<p>Florida's statute defines mold assessment and mold remediation as work on mold growth "of greater than 10 square feet" (Fla. Stat. 468.8411). Section 468.8419 bars a mold assessor or the assessor's company from remediating a structure it assessed within the last 12 months, with an exception for Division I certified contractors. If you flip in Florida, confirm with your state board who may legally do the removal before you price a crew route at all.</p>
+
+<p>In any other state, look up the licensing rule before you take a quote. The rule decides which of the three routes below even exists for you.</p>
+
+<h2>Map the mold by zone, because size picks the method</h2>
+
+<p>Mold is priced by area: the EPA tiers read total surface area, and the Texas license line reads contiguous square feet. A list of "mold in bathroom, mold under sink" cannot tell you which tier you are in. A grid of measured surfaces can.</p>
+
+<p>In the example, demo exposed four surfaces in two separate zones:</p>
+
+<table>
+<thead><tr><th>Surface</th><th>Length (ft)</th><th>Height (ft)</th><th>Sq ft</th><th>Zone</th><th>Material</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Hall bath wet wall, bath side drywall</td><td>7</td><td>4</td><td>28</td><td>Z1</td><td>Drywall</td><td>Discard</td></tr>
+<tr><td>Same cavity, closet side drywall</td><td>7</td><td>2.5</td><td>17.5</td><td>Z1</td><td>Drywall</td><td>Discard</td></tr>
+<tr><td>Bottom plate and stud faces</td><td>7</td><td>1</td><td>7</td><td>Z1</td><td>Wood framing</td><td>Clean, dry, replace if soft</td></tr>
+<tr><td>Kitchen sink base, floor and back panel</td><td>3</td><td>2</td><td>6</td><td>Z2</td><td>Particleboard</td><td>Discard</td></tr>
+</tbody>
+</table>
+
+<p>Put length in column B and height in column C, and compute each surface with <code>=B5&#42;C5</code>. The zone total is <code>=SUMIFS($D$5:$D$12,$E$5:$E$12,"Z1")</code>, which returns 52.5 for the wet wall and 6 for the sink base. Then let the sheet pick the EPA tier:</p>
+
+<p><code>=IF(H5&lt;10,"Small",IF(H5&lt;=100,"Medium","Large"))</code></p>
+
+<p>Zone 1 lands in Medium. EPA recommends "limited containment" between 10 and 100 square feet: a single layer of 6-mil fire-retardant poly, a slit entry with a flap, and negative pressure from a HEPA-filtered fan. Above 100 square feet it recommends full containment with double poly and a decontamination chamber. The sink base, at 6 square feet, is a Small job.</p>
+
+<p>The tier formula matters because demo is still in progress. Every wall you open can add surface to a zone, and a zone that crosses 100 square feet changes the containment and the quote. Re-measure the grid each time the crew opens a cavity next to a known zone.</p>
+
+<p>The material column matters for a different reason. EPA notes that porous materials with mold growing on them "may have to be discarded," while nonporous surfaces can usually be scrubbed. Drywall and particleboard go in double 6-mil bags and, per EPA, "can then usually be discarded as ordinary construction waste." Framing gets cleaned and dried, and replaced only where it is soft.</p>
+
+<h2>Three ways to pay for the same 58.5 square feet</h2>
+
+<p>Some costs are the same on every route, because the cause has to be fixed no matter who removes the mold. In the example, the shower valve leaks at a fitting behind the wall and the kitchen sink drain weeps into the cabinet base:</p>
+
+<ul>
+<li>Plumber, shower valve and supply fitting: $780</li>
+<li>Plumber, sink drain: $240</li>
+<li>Dehumidifier rental, 3 days at $65: $195</li>
+<li>Closet-side drywall patch, outside the original bath scope: $350</li>
+</ul>
+
+<p>That is $1,565 on every route. The routes differ in who removes the mold and who checks the result:</p>
+
+<ul>
+<li><strong>Route A, your crew:</strong> containment materials $240, HEPA air scrubber for 4 days at $90 ($360), respirators and suits $150, 2 workers for 12 hours each at $48 ($1,152), bagging and disposal $120. Subtotal $2,022.</li>
+<li><strong>Route C, your crew plus an independent clearance test:</strong> Route A plus a licensed assessor's post-remediation visit ($325) and 4 air samples at $90, two inside the work area, one next to it, one outdoor control ($360). Subtotal $2,707.</li>
+<li><strong>Route B, licensed assessor and licensed remediator:</strong> assessment and written protocol $575, remediation contract $3,950, clearance visit and samples $685. Subtotal $5,210.</li>
+</ul>
+
+<p>Then the days. Each route adds time to the critical path, and every day costs holding cost. The example loan is $205,000 at 11.5 percent, so interest runs <code>=205000&#42;0.115/365</code>, or $64.59 a day. Add $14.79 of property tax ($5,400 a year), $4.52 of insurance ($1,650 a year) and $6 of utilities, and the house costs $89.90 for every day it is not sold.</p>
+
+<table>
+<thead><tr><th>Route</th><th>Removal and checks</th><th>Moisture fix and patch</th><th>Days added</th><th>Holding cost</th><th>Total</th><th>Paper you end with</th></tr></thead>
+<tbody>
+<tr><td>A: your crew</td><td>$2,022</td><td>$1,565</td><td>5</td><td>$449.50</td><td>$4,036.50</td><td>Photos, invoices, your moisture readings</td></tr>
+<tr><td>C: crew plus clearance</td><td>$2,707</td><td>$1,565</td><td>7</td><td>$629.30</td><td>$4,901.30</td><td>Lab report from an independent assessor</td></tr>
+<tr><td>B: licensed firms</td><td>$5,210</td><td>$1,565</td><td>11</td><td>$988.90</td><td>$7,763.90</td><td>Texas certificate of mold remediation</td></tr>
+</tbody>
+</table>
+
+<p>The days are the example's assumptions: 2 days of removal and 3 of drying for Route A, plus 2 days of lab turnaround for Route C, and for Route B a 3-day wait for the assessor, 3 days of remediation, 3 of drying and 2 of lab work, all in sequence. Your own numbers will differ, and the days column is the one to argue with, because the licensed route stacks two firms' calendars in sequence.</p>
+
+<p>One line is missing on purpose: pre-remediation air sampling. Some assessors quote it by default, 4 samples at $90 would add $360. EPA's guidance is that "in most cases, if visible mold growth is present, sampling is unnecessary." When the mold is on the wall in front of you, ask the assessor to write the protocol from the visual inspection and spend the sampling budget at clearance, where the result becomes evidence.</p>
+
+<h2>The certificate is a document you will hand the buyer</h2>
+
+<p>What Route B adds over Route A is a document, and in Texas that document comes with obligations as well as protection.</p>
+
+<p>Section 1958.154(b) says that when an owner sells, the owner "shall provide to the buyer a copy of each certificate issued for the property" in the five years before the sale. Section 1958.303 says a property owner "is not liable for damages related to mold remediation on a property" when a certificate has been issued and the damages accrued on or before the certificate date. Have a real estate attorney tell you how far that shield reaches on your facts. Its condition is clear either way: no certificate, no shield.</p>
+
+<p>The certificate also carries one sentence that decides whether it helps or hurts your sale. If the licensed assessor finds "that the underlying cause of the mold has been remediated so that it is reasonably certain that the mold will not return," the assessor must say so on the certificate. If the leaking valve is still behind the wall when the assessor signs, your certificate will not carry that statement, and you will be handing the buyer a state form that names a mold problem without saying its cause was fixed. Schedule the plumber before the clearance visit, and put the plumber's invoice in the folder.</p>
+
+<p>The same five-year rule works for you at purchase. If the house you are buying in Texas had licensed remediation in the last five years, the seller owes you those certificates. Ask for them in writing during your option period, alongside the seller's disclosure. A certificate without the underlying-cause statement on a house you are about to buy is a reason to open that wall before closing, not after.</p>
+
+<p>Route C gives you a lab report and photos but no certificate. That report is still useful when the buyer's inspector sees fresh drywall in a closet and asks what happened. Check your state's seller disclosure form for what it asks about past water damage and mold, and answer it with the documents in hand.</p>
+
+<h2>Where the comparison flips</h2>
+
+<p>The licensed route costs $3,727.40 more than your crew in the example. Divide that by the daily holding cost and you get the break-even in days on market:</p>
+
+<p><code>=(F32-F30)/$B$24</code></p>
+
+<p>With Route B's total in F32, Route A's in F30 and holding cost in B24, that returns 41.5 days. If the certificate saves you one buyer concession of $3,727.40 or more, or keeps the house from sitting 42 extra days after a buyer walks on an inspection finding, Route B paid for itself. Route C costs $864.80 more than Route A, which is 9.6 days of holding cost, a much lower bar to clear for a report the buyer's inspector can read.</p>
+
+<p>Three things move the answer:</p>
+
+<table>
+<thead><tr><th>Change</th><th>Route B total</th><th>Gap to Route A</th><th>Break-even days</th></tr></thead>
+<tbody>
+<tr><td>Base case</td><td>$7,763.90</td><td>$3,727.40</td><td>41.5</td></tr>
+<tr><td>Clearance fails: re-clean $450, second clearance $685, 3 more days</td><td>$9,168.60</td><td>$5,132.10</td><td>57.1</td></tr>
+<tr><td>Zone 1 grows to 112 sq ft (Large), remediation quote $6,400, 1 more day</td><td>$10,303.80</td><td>Re-price Route A too</td><td>Recompute</td></tr>
+</tbody>
+</table>
+
+<p>A failed clearance adds $1,404.70 in the example. Keep the drying days before the clearance visit in the schedule, and read the framing with a moisture meter before the assessor arrives. EPA notes these meters can be used "to monitor the process of drying damaged materials."</p>
+
+<p>A zone that grows past 100 square feet changes every route, because full containment adds a double poly barrier and a decontamination chamber to the crew's materials and hours. At that size, price Route A again from scratch before you assume it is still the cheap one.</p>
+
+<p>The buyer pool also moves the answer. A retail buyer with an inspector makes the certificate worth more. A house sold as-is to another investor makes it worth less. If the buyer's inspector does flag the patched wall, the math for answering that repair request is in our <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel/">buyer inspection repair credit calculator</a>.</p>
+
+<h2>Build the mold block into your rehab budget</h2>
+
+<p>Mold is the same kind of hidden-condition line as asbestos, and it belongs in the same part of the workbook. If you already built the <a href="/blog/house-flip-asbestos-abatement-cost-calculator-excel/">asbestos abatement block</a>, add mold beside it with this layout:</p>
+
+<ol>
+<li><strong>Inputs (B19 to B23):</strong> loan amount, rate, annual tax, annual insurance, daily utilities. Holding cost per day in B24 is <code>=B19&#42;B20/365+B21/365+B22/365+B23</code>.</li>
+<li><strong>Area grid (A5 to G12):</strong> one row per measured surface, square feet as <code>=B5&#42;C5</code>, zone in column E.</li>
+<li><strong>Zone summary (H5 to J6):</strong> zone totals with <code>SUMIFS</code>, tier with the nested <code>IF</code> above, and a state check in J: <code>=IF($B$2&lt;&gt;"TX","Check your state",IF(H5&lt;25,"No license needed",IF($B$3="Yes","Exempt, no certificate","Licensed firms")))</code>, where B2 holds the state and B3 records whether the owner or improving-contractor exemption applies.</li>
+<li><strong>Route lines (rows 30 to 32):</strong> one row per route, cash in column C, moisture fix in D, days in E, total in F as <code>=C30+D30+E30&#42;$B$24</code>.</li>
+<li><strong>Break-even (G31 and G32):</strong> <code>=(F31-$F$30)/$B$24</code>, copied down.</li>
+</ol>
+
+<p>Then carry the chosen route's total into the rehab budget as its own line and its days into the schedule. A mold line hidden inside "bathroom" or "contingency" disappears from the next deal's estimate. If the extra days push you past your loan's maturity date, read our breakdown of <a href="/blog/fix-and-flip-loan-extension-fee-calculator-excel/">what a hard money extension really costs</a> before you assume the lender will grant one.</p>
+
+<p>Before you sign any mold contract, run this checklist:</p>
+
+<ul>
+<li>Every wet surface measured and assigned to a zone, with the tier recomputed after the last wall was opened.</li>
+<li>Your state's licensing rule checked against your zone sizes and your exemption, in writing.</li>
+<li>The moisture source identified, priced and scheduled before the clearance visit.</li>
+<li>Pre-remediation sampling struck from the quote when growth is visible, unless the assessor writes down what question it answers.</li>
+<li>Clearance samples including an outdoor control, since EPA says indoor results after remediation "should be similar to what is found in the local outdoor air."</li>
+<li>Photos before and after, invoices, moisture readings and any certificate filed in one folder, ready for the buyer's agent.</li>
+</ul>
+
+<h2>The recommendation</h2>
+
+<p>Price mold as three routes, never as one quote. Fix the leak first, because the certificate's underlying-cause statement depends on it and drying cannot start until the water stops. Then pick the route by the paper your buyer will expect. For a zone under 25 square feet on a house sold to investors, your crew with good photos is enough. For a Medium zone on a retail resale, Route C is the default, because $864.80 buys a lab report for about 10 days of holding cost. Choose Route B when the zone is large, when the buyer pool is cautious, or when you want the Section 1958.303 shield, and compare its $3,727.40 premium against the concession you expect to avoid.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> gives you the rest of the deal around this block: a line-item rehab budget where the mold route becomes one line, a holding cost calculator for loan payments, insurance, utilities and taxes during the rehab, and an all-in cost that shows what the extra days do to the cash you get back at refinance. It does not map mold zones or check your state's licensing rule for you. Build those two pieces from this article, then let the template carry the numbers through the deal.</p>`,
+  },
+  {
     slug: 'fix-and-flip-loan-extension-fee-calculator-excel',
     title: 'Fix and Flip Loan Extension Fee Calculator in Excel: Extend, Refinance or Cut',
     metaTitle: 'Fix and Flip Loan Extension Fee Calculator | SheetCraft',
