@@ -16,6 +16,150 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-knob-and-tube-wiring-replacement-cost-calculator-excel',
+    title: 'House Flip Knob and Tube Wiring Replacement Cost Calculator Excel: Rewire Before the 4-Point',
+    metaTitle: 'Knob and Tube Rewire Cost Calculator for Flips | SheetCraft',
+    metaDescription: 'House flip knob and tube wiring replacement cost calculator in Excel: price a full or partial rewire, the 4-point insurance check, and when to do it.',
+    targetKeyword: 'house flip knob and tube wiring replacement cost calculator Excel',
+    secondaryKeywords: ['knob and tube wiring insurance', '4-point inspection knob and tube', 'knob and tube insulation code', 'partial rewire cost', 'flip rehab holding costs'],
+    excerpt: 'FHA appraisal rules do not name knob and tube. The buyer\'s insurance form does. On a 1926 Tampa bungalow, a full rewire during demo costs $12,695, against $18,275 if a partial rewire gets forced to finish after the 4-point inspection.',
+    publishedAt: '2026-12-11',
+    readTime: 13,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-knob-and-tube-wiring-replacement-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a bungalow attic with old porcelain knobs carrying cloth-covered wires along the rafters, a coil of new white cable, a tool bag and blue tape on the floor',
+    content: `<p>Your inspector's report on a 1926 bungalow says "knob and tube wiring observed in attic, some circuits appear active," and you already own the house. A house flip knob and tube wiring replacement cost calculator in Excel has to answer more than the electrician's quote does. The quote prices a rewire. The flip has to price when the rewire happens, because the same wiring costs one amount with the plaster still unpainted and a much larger amount after the buyer's insurance inspector checks a box on a form three weeks before closing.</p>
+
+<p>On the example below, 64 outlets, switches and fixtures in a Tampa bungalow, a full rewire done during demolition costs $12,695. Rewiring only the rooms demo already opens costs $4,455 now and $18,275 in total if the buyer's insurer forces the rest after listing. Doing nothing and rewiring only when asked costs $20,920. The cheap route wins only if the chance that anyone asks stays under about 60 percent, and in Florida, for a house this old, that chance is close to certain.</p>
+
+<p>Every dollar figure here is an example built on stated assumptions, not a market price. Replace each input with your electrician's numbers before you decide anything.</p>
+
+<h2>What stops the sale is the buyer's insurance, not the appraisal</h2>
+
+<p>It is easy to assume knob and tube kills FHA financing. The FHA handbook does not say that. In Handbook 4000.1, the appraiser's electrical duty is to check that "there is no visible frayed wiring or exposed wires," to report if "the amperage and panel size appears inadequate," and to operate "a sample of switches, lighting fixtures, and receptacles." The appraiser "is not required to insert any tool, probe or testing device inside the electrical panel." Knob and tube is not named. Wiring hidden in a plaster wall that works when the appraiser flips a switch can pass that review.</p>
+
+<p>The buyer's insurer is a different gate. A lender needs a homeowners policy in place before it funds: Fannie Mae's Selling Guide sets rules for "the property insurance policy for the property securing any first mortgage," so no policy means no loan. In Florida that policy runs through a form. Citizens Property Insurance, the state's insurer of last resort, "requires a four-point inspection for all property owner, dwelling and mobile home applications for properties more than 20 years old." Its 4-Point Inspection Form (sample Insp4pt 03 25) asks the inspector to "indicate presence of" three items, and the second one reads "Active knob and tube." The wiring-type grid offers "Cloth (Knob &amp; Tube)" as a choice of its own.</p>
+
+<p>What a carrier does with a yes depends on its underwriting rules. Universal Property's published Florida binding guidelines (10-24-18 edition) list, under Electrical: "No Aluminum (branch wire), Cloth, Knob Tube or Double Tap Wiring," along with "Minimum of 100 Amps is Required" and "No Fuses." Read your own market's carrier rules before you trust any of this, but notice the sequence it creates. The buyer's inspection happens after you list, the binder has to exist before closing, and a closing credit cannot fix a policy that will not bind. If the buyer's agent asks for $18,925 off the price instead of a rewire, the credit lands at closing, which is after the day the insurer said no.</p>
+
+<h2>The insulation rule that turns a partial rewire into a full one</h2>
+
+<p>The second trigger is your own scope. Section 394.12 of the National Electrical Code, quoted here from Oregon's 2011 adoption of it, lists places where concealed knob and tube "shall not be used," and item (5) is "hollow spaces of walls, ceilings, and attics where such spaces are insulated by loose, rolled, or foamed-in-place insulating material that envelops the conductors." If your rehab plan includes blowing R-38 into the attic as a selling point, every live knob and tube run in that attic is in the way.</p>
+
+<p>Some states write an exception. Washington's WAC 296-46B-394 allows loose or rolled insulation around existing knob and tube only if a licensed electrical contractor surveys the wiring and "certif[ies] in writing to the department that the wiring is in good condition," the insulation meets a flame spread of 25 or less, and every knob and tube circuit has breaker or Type S fuse protection sized to the 60 degree column. It adds: "Foam insulation may not be used with knob-and-tube wiring." Oregon's 2011 electrical specialty code carried a similar exception, with an inspection, repair of all defects before insulating, and shielded splices. Check the edition and the amendments your jurisdiction actually adopted, because the exception is state law and the base rule is the NEC.</p>
+
+<p>For the spreadsheet this means a partial rewire is only partial if the remaining knob and tube runs sit where you will never insulate and where no insurer will look. In a one-story bungalow, most of the remaining runs are in the attic.</p>
+
+<h2>The example house and five ways to pay for the rewire</h2>
+
+<p>The example is a 1926 bungalow in Tampa, 1,380 square feet, bought for $248,000 with an after-repair value of $372,000. Demo guts the kitchen and both baths. The other rooms keep their plaster and get a skim coat and paint. The electrician counts 64 devices: 18 in the rooms demo opens, 46 in plaster walls that stay closed. The service is 60 amp on fuses, so the panel goes no matter what.</p>
+
+<table>
+<thead><tr><th>Input (example)</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Devices in walls demo opens</td><td>18</td></tr>
+<tr><td>Devices in closed plaster walls</td><td>46</td></tr>
+<tr><td>Rewire rate, open wall, per device</td><td>$85</td></tr>
+<tr><td>Rewire rate, fished through closed wall, per device</td><td>$140</td></tr>
+<tr><td>Plaster patch per device before paint</td><td>$35</td></tr>
+<tr><td>Patch and repaint per device after finish</td><td>$110</td></tr>
+<tr><td>Panel and service upgrade to 200 amp</td><td>$2,600</td></tr>
+<tr><td>Electrical permit, per pull</td><td>$325</td></tr>
+<tr><td>Holding cost per day</td><td>$95</td></tr>
+<tr><td>Critical-path days added if rewired during demo</td><td>2</td></tr>
+<tr><td>Days of delay if rewired after the buyer's 4-point</td><td>21</td></tr>
+<tr><td>Extra days if the buyer walks and you relist</td><td>30</td></tr>
+</tbody>
+</table>
+
+<p>Patching after finish costs three times as much as before paint because the crew is no longer patching a wall that gets skimmed anyway. It is cutting into a painted, staged room, then repainting the whole wall so the patch does not show in listing photos. In Route D the fished rate applies to every device, including the 18 in the new kitchen and baths, because by then those walls carry tile and cabinets.</p>
+
+<table>
+<thead><tr><th>Route</th><th>What happens</th><th>Total cost</th></tr></thead>
+<tbody>
+<tr><td>A. Full rewire during demo</td><td>All 64 devices, panel, one permit, 2 days on the critical path</td><td>$12,695</td></tr>
+<tr><td>B. Partial during demo</td><td>Opened rooms and panel only, 46 devices stay on knob and tube</td><td>$4,455</td></tr>
+<tr><td>C. Partial, then forced to finish after the 4-point</td><td>Route B, then 46 devices fished and repainted, second permit, 21 days of delay</td><td>$18,275</td></tr>
+<tr><td>C2. Same, and the buyer walks</td><td>Route C plus 30 days to find a new buyer</td><td>$21,125</td></tr>
+<tr><td>D. Nothing during demo, full rewire after the 4-point</td><td>All 64 devices fished and repainted, panel, permit, 21 days of delay</td><td>$20,920</td></tr>
+</tbody>
+</table>
+
+<p>Route A breaks down as $1,530 for the open-wall devices, $6,440 to fish the closed-wall devices, $1,610 of patching before paint, $2,600 for the panel, $325 for the permit and $190 of holding cost. That is 3.4 percent of the after-repair value. Route B saves $8,240 on the day you decide. If the insurer later forces the rest, Route C costs $5,580 more than doing it all in demo, and Route D costs $8,225 more.</p>
+
+<h2>Build the calculator: inputs, routes and one decision cell</h2>
+
+<p>Put the twelve inputs above in B4:B15, in the order of the first table, and the probability that the buyer's insurer or inspector forces a full rewire in B16. Each route is one cell, so changing one quote reprices every route at once.</p>
+
+<ul>
+<li>Route A in B18: <code>=B4&#42;B6+B5&#42;(B7+B8)+B10+B11+B13&#42;B12</code>. Every device rewired while walls are open or unpainted, one permit, two holding days.</li>
+<li>Route B in B19: <code>=B4&#42;B6+B10+B11</code>. Only the opened rooms and the panel. This is the number that looks attractive on the rehab budget.</li>
+<li>Route C in B20: <code>=B19+B5&#42;(B7+B9)+B11+B14&#42;B12</code>. Route B plus the remaining devices at the after-finish rate, a second permit and the delay.</li>
+<li>Route C2 in B21: <code>=B20+B15&#42;B12</code>. The same with a relist.</li>
+<li>Route D in B22: <code>=(B4+B5)&#42;(B7+B9)+B10+B11+B14&#42;B12</code>. Every device at the after-finish rate.</li>
+</ul>
+
+<p>Two more cells turn the route list into a decision. Expected cost of Route B in B24 is <code>=B19+B16&#42;(B20-B19)</code>, and of Route D in B25 is <code>=B16&#42;B22</code>. Route A has no probability term, because nobody can force you to redo it. The decision cell in B27 reads <code>=IF(B18&lt;=MIN(B24,B25),"FULL AT DEMO",IF(B24&lt;B25,"PARTIAL","WAIT"))</code>.</p>
+
+<p>Add a flag for the insulation rule in B28: <code>=IF(AND(B29="Yes",B27&lt;&gt;"FULL AT DEMO"),"CHECK LIVE K&amp;T UNDER PLANNED INSULATION","OK")</code>, with B29 holding Yes or No for attic insulation in the scope. The formula cannot know where the remaining runs are. It reminds you to ask the electrician before you accept Route B.</p>
+
+<h2>The probability that decides it</h2>
+
+<p>The break-even for Route B is <code>=(B18-B19)/(B20-B19)</code>, which returns 59.6 percent. For Route D it is <code>=B18/B22</code>, or 60.7 percent. Below those numbers, waiting is cheaper on average. Above them, the full rewire during demo is cheaper.</p>
+
+<table>
+<thead><tr><th>Chance the buyer's side forces a rewire</th><th>Route A</th><th>Route B expected</th><th>Route D expected</th></tr></thead>
+<tbody>
+<tr><td>25 percent</td><td>$12,695</td><td>$7,910</td><td>$5,230</td></tr>
+<tr><td>50 percent</td><td>$12,695</td><td>$11,365</td><td>$10,460</td></tr>
+<tr><td>75 percent</td><td>$12,695</td><td>$14,820</td><td>$15,690</td></tr>
+<tr><td>100 percent</td><td>$12,695</td><td>$18,275</td><td>$20,920</td></tr>
+</tbody>
+</table>
+
+<p>The table is honest about one thing the rehab budget hides: at 25 or 50 percent, waiting really is cheaper on average. That is a market where buyers pay cash, insurers do not inspect wiring, and you are not insulating. It is a bet on the buyer pool, and the expected value does not show the spread. Route D costs either nothing or $20,920 plus a closing at risk, with nothing in between.</p>
+
+<p>For the Tampa bungalow, set B16 to 100 percent. The house is about 100 years old, Citizens requires a four-point inspection above 20 years, and the form asks the question by name. A financed buyer needs a policy, and an all-cash buyer who wants to insure the house faces the same form. At 100 percent, Route A at $12,695 beats Route C at $18,275 and Route D at $20,920.</p>
+
+<p>Holding cost is the input to check twice. At $95 a day, the 21-day delay costs $1,995, and a relist adds $2,850. If your hard money loan, taxes and insurance run higher, every route that waits gets more expensive and the break-even falls. The <a href="/blog/house-flipping-holding-costs-calculator">holding costs calculator</a> gives you the daily figure to put in B12.</p>
+
+<h2>What a partial rewire has to prove on the 4-point form</h2>
+
+<p>If you choose Route B, do it so the form answers no. The Citizens form asks for photos of the "main electrical service panel with interior door label," the "electrical box with panel off," and "all hazards or deficiencies noted in this report," and it must be completed and signed by a Florida-licensed inspector. Here is what each line means for a knob and tube house.</p>
+
+<table>
+<thead><tr><th>Form item</th><th>What the inspector records</th><th>What you need before listing</th></tr></thead>
+<tbody>
+<tr><td>Indicate presence of: active knob and tube</td><td>Any knob and tube still energized</td><td>Every knob and tube circuit disconnected at the panel, with its breaker or fuse removed</td></tr>
+<tr><td>Wiring type: Cloth (Knob &amp; Tube)</td><td>Visible cloth-insulated conductors</td><td>Dead runs removed where reachable, the rest documented as disconnected by the electrician</td></tr>
+<tr><td>Panel age, year last updated, brand</td><td>Fuse box or old panel</td><td>New panel and the permit with final inspection date</td></tr>
+<tr><td>Hazards present</td><td>Blowing fuses, tripping breakers, double taps, exposed or unsafe wiring</td><td>None, with the panel photo to show it</td></tr>
+</tbody>
+</table>
+
+<p>A partial rewire that leaves even one knob and tube circuit live still answers yes to the first line. If the electrician cannot disconnect every run without opening the closed walls, Route B is Route C on a delay, and the spreadsheet should say so by setting B16 to 100 percent. Ask the electrician to write down, circuit by circuit, which runs stay energized after Route B.</p>
+
+<h2>Price it into the offer when you can</h2>
+
+<p>The cheapest moment to pay for knob and tube is before you own the house. Every dollar of Route A that you price during the inspection period comes off your offer price, and on this house that is $12,695. To get there, the inspection period needs three things:</p>
+
+<ul>
+<li>An electrician walkthrough in addition to the home inspector's note. Ask for a device count split between walls you plan to open and walls you plan to keep, which is exactly B4 and B5.</li>
+<li>The panel and service size, because the 100 amp floor and the no-fuse rule in carrier guidelines put the panel in every route.</li>
+<li>A written answer on whether the remaining runs can be disconnected from the attic and basement without opening walls, which decides whether Route B is real.</li>
+</ul>
+
+<p>Then run the permit through your schedule. A second electrical permit after listing is a second inspection on a house that is supposed to be finished, which is where the 21 days in the model come from. The <a href="/blog/house-flip-permit-cost-and-timeline-tracker-excel">permit cost and timeline tracker</a> prices permit and inspection time in days of carry. If the wiring only surfaces when the buyer's inspection report arrives, the <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">repair credit calculator</a> prices your counter to the buyer's repair request, with one difference for this item: a credit cannot fix a policy that will not bind before closing.</p>
+
+<p>Knob and tube is often found next to other old-house problems behind the same plaster. When demo opens a bath and finds both cloth wiring and staining at the sole plate, the routes in the <a href="/blog/house-flip-mold-remediation-cost-calculator-excel">mold remediation cost calculator</a> belong in the same budget, priced before the walls close.</p>
+
+<h2>The recommendation</h2>
+
+<p>Find out what the buyer's insurer will ask before you choose a route. In Florida, for any house over 20 years old, assume the 4-point will ask about active knob and tube and set the probability to 100 percent. At that setting, rewire everything while the walls are open or unpainted, which costs $12,695 on this example against $18,275 if you are forced to finish later. Outside Florida, call two carriers that write policies in your ZIP code, ask what they do with knob and tube, and put that answer in B16 instead of a guess. Choose the partial route only when the electrician confirms in writing that every remaining run can be disconnected without opening a wall, and when no insulation is planned over it.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> carries this decision into the rest of the deal: a line-item rehab budget where the chosen route becomes the electrical line, a holding cost calculator for loan payments, taxes, insurance and utilities during the rehab, and an all-in cost that shows what a 21-day delay does to your profit or to the cash you pull out at refinance. It does not count devices or read a 4-point form for you. Build the route comparison from this article, then enter the winning number in the template's rehab tab before you make the offer.</p>`,
+  },
+  {
     slug: 'house-flip-mold-remediation-cost-calculator-excel',
     title: 'House Flip Mold Remediation Cost Calculator Excel: Crew, Clearance or Certificate',
     metaTitle: 'House Flip Mold Remediation Cost Calculator | SheetCraft',
