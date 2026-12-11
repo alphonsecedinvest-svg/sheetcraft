@@ -99,7 +99,7 @@ export const blogPosts: BlogPost[] = [
 <li>Route D in B22: <code>=(B4+B5)&#42;(B7+B9)+B10+B11+B14&#42;B12</code>. Every device at the after-finish rate.</li>
 </ul>
 
-<p>Two more cells turn the route list into a decision. Expected cost of Route B in B24 is <code>=B19+B16&#42;(B20-B19)</code>, and of Route D in B25 is <code>=B16&#42;B22</code>. Route A has no probability term, because nobody can force you to redo it. The decision cell in B27 reads <code>=IF(B18&lt;=MIN(B24,B25),"FULL AT DEMO",IF(B24&lt;B25,"PARTIAL","WAIT"))</code>.</p>
+<p>Three more cells turn the route list into a decision. Expected cost of Route B in B24 is <code>=B19+B16&#42;(B20-B19)</code>, and of Route D in B25 is <code>=B16&#42;B22</code>. Route A has no probability term, because nobody can force you to redo it. The decision cell in B27 reads <code>=IF(B18&lt;=MIN(B24,B25),"FULL AT DEMO",IF(B24&lt;B25,"PARTIAL","WAIT"))</code>.</p>
 
 <p>Add a flag for the insulation rule in B28: <code>=IF(AND(B29="Yes",B27&lt;&gt;"FULL AT DEMO"),"CHECK LIVE K&amp;T UNDER PLANNED INSULATION","OK")</code>, with B29 holding Yes or No for attic insulation in the scope. The formula cannot know where the remaining runs are. It reminds you to ask the electrician before you accept Route B.</p>
 
