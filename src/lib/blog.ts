@@ -16,6 +16,210 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-resale-appraisal-gap-calculator-excel',
+    title: 'House Flip Resale Appraisal Gap Calculator: Price the Low Appraisal Before You Pick the Offer',
+    metaTitle: 'House Flip Resale Appraisal Gap Calculator | SheetCraft',
+    metaDescription: 'House flip resale appraisal gap calculator in Excel: test the buyer\'s cash, the FHA and VA walk-away clause, appeal odds and relist days before you accept.',
+    targetKeyword: 'house flip resale appraisal gap calculator Excel',
+    secondaryKeywords: ['appraisal gap clause', 'low appraisal on a flip', 'reconsideration of value', 'FHA amendatory clause', 'flip holding costs'],
+    excerpt: 'On a $389,000 flip that appraises at $371,000, a $10,000 gap clause is worth $9,400 over a price cut, but only if the buyer can fund it. An FHA or VA buyer can walk at any shortfall, and relisting only pays inside 67 days.',
+    publishedAt: '2026-12-12',
+    readTime: 14,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-resale-appraisal-gap-calculator-excel.png',
+    imageAlt: 'Renovated white kitchen with a brass balance scale on the island, a house key in the raised pan and wooden blocks in the lower pan, beside a tape measure',
+    content: `<p>The appraisal on your flip comes back at $371,000 against a $389,000 contract, and the buyer's agent says not to worry because the offer carries an appraisal gap clause. Whether that clause is worth anything depends on two facts you can check before you sign: which loan the buyer is using, and how much cash the buyer can actually show. This house flip resale appraisal gap calculator in Excel prices every way out of a low appraisal (cutting the price, holding the buyer to the clause, appealing the value, relisting) and then moves the same math back to the day you choose between offers, when the appraisal risk is still cheap to price.</p>
+
+<p>All figures below are a labeled example: a $285,000 hard money balance at 11.5 percent, $22 a day of taxes, insurance and utilities, and selling costs of 6 percent of the price (5 percent commission plus 1 percent for title and transfer). Put your own numbers in column B.</p>
+
+<h2>An FHA or VA buyer can walk away from any appraisal gap clause</h2>
+
+<p>The usual advice treats the gap clause as one of three exits, next to a price cut and a new buyer. On a government-backed loan it is only a promise the buyer can choose to keep. When an FHA buyer signs the contract before receiving the lender's statement of appraised value, which is the normal order on a resale, HUD Handbook 4000.1 requires the contract to be amended before closing with this clause:</p>
+
+<p>"It is expressly agreed that notwithstanding any other provisions of this contract, the purchaser shall not be obligated to complete the purchase of the property described herein or to incur any penalty by forfeiture of earnest money deposits or otherwise, unless the purchaser has been given ... a written statement ... setting forth the appraised value of the property of not less than $___." The blank holds the contract price. The next sentence gives the buyer "the privilege and option of proceeding with consummation of the contract without regard to the amount of the appraised valuation."</p>
+
+<p>"Notwithstanding any other provisions" covers your gap addendum. A buyer who promised to cover $10,000 of shortfall can decide, once the value comes in at $371,000, that they would rather keep their earnest money and leave. VA loans carry the same structure: under 38 CFR 36.4303(k), VA will not guarantee a loan on a contract priced above VA's reasonable value and signed before the veteran received it, unless the contract says the purchaser will not "incur any penalty by forfeiture of earnest money" when the price exceeds that value, again with the option to proceed anyway.</p>
+
+<p>So the first input on the sheet is the loan program, and the first flag reads it:</p>
+
+<p><code>=IF(OR(B19="FHA",B19="VA"),"BUYER MAY WALK","READ CLAUSE")</code></p>
+
+<p>"READ CLAUSE" is deliberate. On a conventional or cash-plus-loan offer the gap clause binds the buyer only as far as your state's contract form and the addendum's wording say it does, and that is a question for your agent or attorney, not for a spreadsheet. What the spreadsheet can answer is whether the buyer has the money to honor it.</p>
+
+<h2>A gap clause is a cash promise, so test the buyer's cash</h2>
+
+<p>The lender does not lend against your contract price. Fannie Mae's Selling Guide defines the property value for a purchase loan as "the lower of the sales price or the current appraised value," and FHA's Adjusted Value works the same way. Every dollar of gap lands on the buyer's side of the closing table, on top of the down payment.</p>
+
+<p>The buyer's loan, in B16, is the appraised value times the financed share:</p>
+
+<p><code>=B5&#42;(1-B7)</code></p>
+
+<p>The extra cash the buyer needs beyond their planned down payment, at the price the gap clause produces (B17) and at full price (B18):</p>
+
+<p><code>=B14-B16-B4&#42;B7</code></p>
+
+<p><code>=B4-B16-B4&#42;B7</code></p>
+
+<p>B14 is the price after the clause, <code>=MIN(B4,B5+B6)</code>, which is $381,000 here: the $371,000 appraisal plus the $10,000 cap.</p>
+
+<table>
+<thead>
+<tr><th>Buyer's loan (example)</th><th>Loan at $371,000 value</th><th>Planned cash at $389,000</th><th>Extra cash at $381,000 (clause)</th><th>Extra cash at $389,000 (full gap)</th></tr>
+</thead>
+<tbody>
+<tr><td>Conventional, 10% down</td><td>$333,900</td><td>$38,900</td><td>$8,200</td><td>$16,200</td></tr>
+<tr><td>FHA, 3.5% down</td><td>$358,015</td><td>$13,615</td><td>$9,370</td><td>$17,370</td></tr>
+</tbody>
+</table>
+
+<p>The conventional buyer needs $8,200 more than planned to honor a $10,000 clause, because the price drops by $8,000 and their 10 percent down payment shrinks with it. The FHA buyer, who planned on $13,615, needs $9,370 more for the clause and $17,370 more for the full gap: more than double the cash they budgeted. (FHA's upfront mortgage insurance premium is usually financed on top of the base loan and is left out here.)</p>
+
+<p>Ask for proof of funds that covers the planned cash plus the clause amount, before you accept. Put the verified figure in B20 and let the sheet decide:</p>
+
+<p><code>=IF(B20&gt;=B17,"CLAUSE CAN CLOSE","CLAUSE IS PAPER")</code></p>
+
+<p>A pre-approval letter does not answer this question. It shows the loan the buyer qualifies for, and the gap is precisely the money the loan will not provide.</p>
+
+<h2>What each path costs once the appraisal lands</h2>
+
+<p>Once the report is in, you have four moves, and each one has a price and a number of days. Carry runs at <code>=B9&#42;B10/365+B11</code>, $111.79 a day in the example ($89.79 of interest plus $22). Each path's net is the price after selling costs, less the extra days of carry beyond the original closing date:</p>
+
+<p><code>=C42&#42;(1-$B$8)-D42&#42;$B$12</code></p>
+
+<table>
+<thead>
+<tr><th>Path after a $371,000 appraisal</th><th>Price</th><th>Extra days</th><th>Extra carry</th><th>Net after selling costs and carry</th></tr>
+</thead>
+<tbody>
+<tr><td>Cut the price to the appraisal</td><td>$371,000</td><td>0</td><td>$0.00</td><td>$348,740.00</td></tr>
+<tr><td>Buyer honors the $10,000 gap clause</td><td>$381,000</td><td>0</td><td>$0.00</td><td>$358,140.00</td></tr>
+<tr><td>Buyer covers the full $18,000 gap</td><td>$389,000</td><td>0</td><td>$0.00</td><td>$365,660.00</td></tr>
+<tr><td>Reconsideration of value succeeds</td><td>$389,000</td><td>14</td><td>$1,565.12</td><td>$364,094.88</td></tr>
+<tr><td>Reconsideration fails, clause applies</td><td>$381,000</td><td>14</td><td>$1,565.12</td><td>$356,574.88</td></tr>
+<tr><td>Relist, next buyer closes at full price</td><td>$389,000</td><td>75</td><td>$8,384.59</td><td>$357,275.41</td></tr>
+<tr><td>Relist, next appraisal also $371,000, clause again</td><td>$381,000</td><td>75</td><td>$8,384.59</td><td>$349,755.41</td></tr>
+<tr><td>Relist, next appraisal also $371,000, price cut</td><td>$371,000</td><td>75</td><td>$8,384.59</td><td>$340,355.41</td></tr>
+</tbody>
+</table>
+
+<p>First, the clause is worth $9,400 against a price cut ($358,140.00 minus $348,740.00), which is why the cash test in the previous section matters so much: a clause the buyer cannot fund is worth zero.</p>
+
+<p>Second, relisting loses to the clause even in its best case. A new buyer at full price 75 days later nets $357,275.41, which is $864.59 less than taking the clause today. The break-even is the uncovered gap after selling costs divided by daily carry:</p>
+
+<p><code>=(B4-B14)&#42;(1-B8)/B12</code></p>
+
+<p>It returns 67.3 days. Relisting only pays if the next contract closes at full price within about 67 days of today and its appraisal agrees, and the next appraiser is likely to work from the same closed sales as the one who just said $371,000. The 75 days in the table are an example input: use your own days on market plus your typical contract-to-close time. If you are tempted anyway, run the <a href="/blog/house-flip-price-reduction-decision-calculator-excel/">price reduction decision calculator</a> first, because a relisted flip usually ends up there.</p>
+
+<p>Third, a reconsideration of value is cheap to try if someone has real evidence. With 14 days of delay (an example input) at $111.79, it costs $1,565.12 and gains $7,520.00 when it succeeds. The odds you need are:</p>
+
+<p><code>=B23&#42;B12/((B4-B14)&#42;(1-B8))</code></p>
+
+<p>That is 20.8 percent. If you have closed sales the appraiser missed, a one-in-five chance is a low bar. If you have only active listings and your own opinion, it is not.</p>
+
+<h2>You cannot appeal the appraisal, so prepare the buyer's file before it arrives</h2>
+
+<p>The appraisal belongs to the buyer's loan, and both FHA and Fannie Mae keep the seller outside it. Handbook 4000.1 lets the FHA underwriter request "a clarification or reconsideration of value" when "the Appraiser did not consider information that was relevant on the effective date of the appraisal," and states that "the Mortgagee may not discuss the contents of an appraisal with anyone other than the Borrower." Calling the buyer's lender to argue your comps gets you nowhere.</p>
+
+<p>On conventional loans sold to Fannie Mae, section B4-1.3-12 of the Selling Guide requires lenders to run a borrower-initiated reconsideration of value process with these limits:</p>
+
+<ul>
+<li>only one borrower-initiated ROV is permitted per appraisal;</li>
+<li>the request may add no more than five comparable properties or other data, with their sources, such as the MLS listing number;</li>
+<li>it must explain why the new data supports a different value;</li>
+<li>it must be submitted before closing, because after the loan closes it is no longer allowed.</li>
+</ul>
+
+<p>One shot, five comps, and the buyer has to file it. That changes when you should do the work. Build the comp package while the house is under contract, before the appraiser visits: the five strongest closed sales, each with its MLS number, the date, the adjustments you would argue, and a line on why it fits better than what a typical appraiser would pull. The <a href="/blog/arv-comps-spreadsheet-excel/">ARV comps spreadsheet</a> already holds this grid, with net and gross adjustments, if you used it to buy the house. Hand the package to your listing agent to give the buyer's agent if the value comes in short, so the buyer can file the same day instead of a week later. Every day saved is $111.79 in the example.</p>
+
+<p>On an FHA deal, a low value can also outlast the buyer. The appraisal is valid for 180 days from its effective date. The handbook provides for a lender that "uses an existing appraisal for a different Borrower" (the new borrower pays the appraisal fee and the first borrower is refunded), and it prohibits a lender from "ordering an additional appraisal to achieve an increase in value." If your FHA buyer walks and the next offer is also FHA, ask that buyer's lender in writing whether it will order a new appraisal before you count on a different number. If it plans to reuse the $371,000 report, the last row of the path table is your realistic case.</p>
+
+<p>Appraisals are not the only third party that can break a flip sale between contract and closing. The buyer's insurer can too, as the <a href="/blog/house-flip-knob-and-tube-wiring-replacement-cost-calculator-excel/">knob and tube rewiring calculator</a> shows for older houses that need a four-point inspection.</p>
+
+<h2>Price the appraisal risk when you choose the offer</h2>
+
+<p>Everything above happens after the report, when your options are narrow. The cheaper moment is the day two or three offers are on the table, because the loan type and the gap clause decide how much a low appraisal costs you, and you can still pick.</p>
+
+<p>Suppose these three offers arrive on the same weekend:</p>
+
+<ul>
+<li>Offer A: conventional, 10 percent down, $389,000 with a $10,000 gap clause, closing in 30 days.</li>
+<li>Offer B: FHA, 3.5 percent down, $392,000, closing in 35 days. Any gap clause in this offer is the buyer's option, so assume none.</li>
+<li>Offer C: cash, $376,000, no appraisal, closing in 14 days.</li>
+</ul>
+
+<p>Each offer has a net if the house appraises and a net if the appraisal lands at $371,000. For A, the low case is the clause price. For B, assume you cut to the appraisal to keep the FHA buyer. Put your probability of a low appraisal in B30 and weight the two outcomes:</p>
+
+<p><code>=(1-$B$30)&#42;C33+$B$30&#42;C34</code></p>
+
+<table>
+<thead>
+<tr><th>Offer</th><th>Net if it appraises</th><th>Net if appraisal is $371,000</th><th>Expected, 25% low-appraisal odds</th><th>Expected, 50% odds</th></tr>
+</thead>
+<tbody>
+<tr><td>A: conventional, $389,000, $10,000 clause</td><td>$362,306.16</td><td>$354,786.16</td><td>$360,426.16</td><td>$358,546.16</td></tr>
+<tr><td>B: FHA, $392,000</td><td>$364,567.19</td><td>$344,827.19</td><td>$359,632.19</td><td>$354,697.19</td></tr>
+<tr><td>C: cash, $376,000</td><td>$351,874.88</td><td>$351,874.88</td><td>$351,874.88</td><td>$351,874.88</td></tr>
+</tbody>
+</table>
+
+<p>Offer B is $3,000 higher on paper and wins only if a low appraisal is unlikely. The break-even odds between A and B come from the two swings:</p>
+
+<p><code>=(D33-C33)/((D33-D34)-(C33-C34))</code></p>
+
+<p>That returns 18.5 percent. If you believe there is more than about a one-in-five chance that the appraiser lands at $371,000, the lower conventional offer with the clause is worth more to you than the higher FHA one. The FHA offer nets $2,261.03 more than A when the house appraises and $9,958.97 less when it does not, because $392,000 sits even further above the comps and no clause can bind that buyer to cover the gap.</p>
+
+<p>Offer C loses to offer A at every probability in this example: even A's low case ($354,786.16) beats it. The cash price that ties A is <code>=(C35+B37&#42;B12)/(1-B8)</code>, where C35 is A's expected net and B37 the cash closing days: about $385,100 at 25 percent odds and $383,100 at 50 percent. A cash buyer who will not reach that is asking you to pay for certainty you can buy cheaper elsewhere.</p>
+
+<p>Where does the probability come from? From the comps. If your price sits at or below the adjusted value of your three best closed sales, a low appraisal is unlikely and 10 percent is a reasonable input. If you priced above the highest closed sale because the finishes are better than anything that sold, you are betting that an appraiser credits finishes, and an input of 40 to 50 percent is closer to the risk you are taking. The <a href="/blog/house-flip-seller-concession-calculator-excel/">seller concession calculator</a> covers the related bet, raising the price to cover a buyer's closing credit, and the <a href="/blog/house-flip-fha-90-day-resale-rule-calculator-excel/">FHA 90 day resale rule calculator</a> covers the second appraisal FHA can require on a fast resale.</p>
+
+<h2>Build the appraisal gap sheet in Excel</h2>
+
+<p>One sheet, inputs in column B, the path table starting at row 42 and the offer comparison at rows 33 to 35.</p>
+
+<table>
+<thead>
+<tr><th>Cell</th><th>What it holds</th><th>Formula or input</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>B4</td><td>Contract price</td><td>input</td><td>$389,000</td></tr>
+<tr><td>B5</td><td>Appraised value</td><td>input when the report arrives</td><td>$371,000</td></tr>
+<tr><td>B6</td><td>Gap clause cap</td><td>input from the addendum</td><td>$10,000</td></tr>
+<tr><td>B7</td><td>Buyer's down payment share</td><td>input</td><td>10%</td></tr>
+<tr><td>B8</td><td>Selling costs as a share of price</td><td>input</td><td>6%</td></tr>
+<tr><td>B9 to B11</td><td>Loan balance, rate, other carry per day</td><td>inputs</td><td>$285,000, 11.5%, $22</td></tr>
+<tr><td>B12</td><td>Carry per day</td><td><code>=B9&#42;B10/365+B11</code></td><td>$111.79</td></tr>
+<tr><td>B13</td><td>Appraisal gap</td><td><code>=B4-B5</code></td><td>$18,000</td></tr>
+<tr><td>B14</td><td>Price under the clause</td><td><code>=MIN(B4,B5+B6)</code></td><td>$381,000</td></tr>
+<tr><td>B16</td><td>Buyer's loan at the appraisal</td><td><code>=B5&#42;(1-B7)</code></td><td>$333,900</td></tr>
+<tr><td>B17</td><td>Buyer's extra cash for the clause</td><td><code>=B14-B16-B4&#42;B7</code></td><td>$8,200</td></tr>
+<tr><td>B18</td><td>Buyer's extra cash for the full gap</td><td><code>=B4-B16-B4&#42;B7</code></td><td>$16,200</td></tr>
+<tr><td>B19</td><td>Loan program</td><td>input: Conventional, FHA, VA, Cash</td><td>Conventional</td></tr>
+<tr><td>B20</td><td>Buyer's verified funds above plan</td><td>input from proof of funds</td><td>your figure</td></tr>
+<tr><td>B23</td><td>Days a reconsideration adds</td><td>input</td><td>14</td></tr>
+<tr><td>B24</td><td>Odds needed for the ROV</td><td><code>=B23&#42;B12/((B4-B14)&#42;(1-B8))</code></td><td>20.8%</td></tr>
+<tr><td>B26</td><td>Relist break-even days</td><td><code>=(B4-B14)&#42;(1-B8)/B12</code></td><td>67.3</td></tr>
+<tr><td>B30</td><td>Your odds of a low appraisal</td><td>input</td><td>25%</td></tr>
+<tr><td>B37</td><td>Cash offer closing days</td><td>input</td><td>14</td></tr>
+</tbody>
+</table>
+
+<p>Two cautions on the layout. Keep B5 blank until the report arrives and point the offer comparison at a separate "low case value" input instead, so you do not overwrite your planning assumption with the real number and lose the record of how far off you were. And if your lender charges interest on a 360-day year, change the 365 in B12; check your note.</p>
+
+<p>If the holding cost side of B12 is still a guess, the <a href="/blog/house-flipping-holding-costs-calculator/">holding costs calculator</a> builds it line by line from your loan, taxes, insurance and utilities.</p>
+
+<h2>What to do, in order</h2>
+
+<ol>
+<li>Before you accept, put the loan program in B19. On FHA or VA, value any gap clause at zero, because the federal amendatory clause lets the buyer walk at any shortfall.</li>
+<li>On a conventional offer with a clause, get proof of funds covering the planned cash plus B17. If the B20 flag reads "CLAUSE IS PAPER", value the clause at zero too.</li>
+<li>Enter your honest odds of a low appraisal in B30 and compare offers on expected net, not on headline price. In the example, a $3,000 higher FHA offer loses once the odds pass 18.5 percent.</li>
+<li>While under contract, build the five-comp ROV package with MLS numbers and give it to your agent, so the buyer can file the one request they are allowed the day the value comes in.</li>
+<li>After a low appraisal, take the clause or a negotiated price before you relist. In the example, relisting only pays if a full-price contract closes within 67 days, against the same comps that produced the low value.</li>
+</ol>
+
+<p>The <a href="/products/flip-brrrr-calculator/">BRRRR Deal Calculator</a> already holds the inputs this decision runs on: your hard money balance and rate, a holding cost calculator for interest, insurance, utilities and taxes, and a side-by-side comparison of up to three deals. Enter the carry per day it produces in B12, then add the gap block above to compare the offers on your current flip. It does not read a gap clause or a buyer's proof of funds for you; those two inputs stay with you and your agent.</p>`,
+  },
+  {
     slug: 'house-flip-knob-and-tube-wiring-replacement-cost-calculator-excel',
     title: 'House Flip Knob and Tube Wiring Replacement Cost Calculator Excel: Rewire Before the 4-Point',
     metaTitle: 'Knob and Tube Rewire Cost Calculator for Flips | SheetCraft',
