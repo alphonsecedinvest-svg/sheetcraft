@@ -16,6 +16,146 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'probate-property-offer-calculator-excel',
+    title: 'Probate Property Offer Calculator in Excel: Price the Overbid Before You Bid',
+    metaTitle: 'Probate Property Offer Calculator Excel | SheetCraft',
+    metaDescription: 'Probate property offer calculator in Excel: your walk-away price, the 90% appraisal floor and the court overbid rule that decides who keeps the house.',
+    targetKeyword: 'probate property offer calculator Excel',
+    secondaryKeywords: ['court confirmation sale', 'minimum overbid', 'probate referee appraisal', 'notice of proposed action', 'probate house flip'],
+    excerpt: 'In a California court confirmation sale, the court file prints your accepted price and the minimum overbid that beats it: $373,775 on a $355,500 bid. Build the walk-away price, the 90 percent floor and the bid ladder before you write the offer.',
+    publishedAt: '2026-12-13',
+    readTime: 11,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/probate-property-offer-calculator-excel.png',
+    imageAlt: 'Empty 1950s ranch house living room with furniture under white dust sheets and a wooden gavel resting on a cardboard box',
+    content: `<p>A probate property offer calculator in Excel has one job the usual flip math skips: it has to price the court hearing, because in a California court confirmation sale the price the executor accepts is only the opening number. Run the 70 percent rule on an estate house, get your offer accepted, and you have just published a floor for every other buyer in the county. The Report of Sale that goes to the court (Judicial Council form DE-260) carries your bid, your deposit and, in items 10 and 11, the exact minimum another buyer has to offer to take the house from you at the hearing.</p>
+
+<p>This article builds that calculator on one worked example, a 1958 three-bedroom ranch sold by an estate in Riverside County. Every price, cost and timeline in the example is an assumption for illustration. The legal rules are quoted from the California Probate Code, because California writes the overbid as a formula. Other states run probate sales under different procedures, so read your own state's statute before you reuse the cells that encode the law.</p>
+
+<h2>What the Court Does to Your Accepted Price</h2>
+
+<p>Under Probate Code section 10308, every sale of estate real estate has to be reported to the court and confirmed before title passes, unless the executor (the code calls them the personal representative) holds the authority described in the next section. At the confirmation hearing, section 10311 tells the judge to accept a written higher offer from any responsible person if it is at least 10 percent more on the first $10,000 of the original bid and 5 percent more on the rest. If several offers qualify, the court confirms the highest. The court may also refuse every offer and order a new sale.</p>
+
+<p>Written as a cell in B27, with your accepted bid in B26:</p>
+
+<p><code>=B26+0.1&#42;MIN(B26,10000)+0.05&#42;MAX(B26-10000,0)</code></p>
+
+<p>For any bid above $10,000 the minimum overbid collapses to 1.05 times the bid plus $500. On a $355,500 accepted bid, the minimum first overbid is $373,775. That is the same arithmetic DE-260 walks through in item 10 (original bid, plus 10 percent of the first $10,000, plus 5 percent of the remainder), so the number you compute is the number the court file prints.</p>
+
+<p>Two details change how you write the offer. Section 10311(e) says the court compares bids without regard to any broker commission, so a bid that says "price includes my agent's fee" is measured on its face amount. And section 10162.5 refers to an "increased bid made at the time of the hearing" by the original purchaser, so you are allowed to raise in the courtroom. Section 10313(a)(6) adds that the court should not confirm the sale to the original bidder if it appears a sum beating that bid by the same margin can be obtained.</p>
+
+<h2>Find Out Which Sale You Are Buying Before You Model Anything</h2>
+
+<p>California estates can be administered under the Independent Administration of Estates Act (IAEA). The executor's Letters (form DE-150, item 3) state whether that authority is full or limited. The difference decides whether your offer ever sees a courtroom:</p>
+
+<table>
+<thead><tr><th>Executor's authority (DE-150 item 3)</th><th>How the house is sold</th><th>Overbid at a hearing?</th><th>90 percent appraisal floor?</th></tr></thead>
+<tbody>
+<tr><td>Full authority</td><td>Notice of Proposed Action to heirs, at least 15 days before the sale date (sections 10510, 10586)</td><td>No, unless an heir or beneficiary objects in writing</td><td>No (section 10503)</td></tr>
+<tr><td>Full authority, heir objects</td><td>Executor must go through court supervision (section 10589(a))</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Limited authority, or no IAEA authority</td><td>Report of Sale and confirmation hearing (sections 10501(b), 10308)</td><td>Yes</td><td>Yes (section 10309)</td></tr>
+</tbody>
+</table>
+
+<p>San Diego County's Public Administrator states the trade plainly on its estate sale terms page: when a Notice of Proposed Action is used, "a petition to the court to confirm the sale will not take place," which eliminates the overbid procedure. The same page says the buyer pays a 10 percent non-refundable deposit on winning the offer, in cash or certified funds, buys the property as is, and gets no termite clearance. Other counties and private executors set their own deposit terms, so ask for them in writing.</p>
+
+<p>Put the answer in a single input cell (B17, "FULL" or "COURT") and make every overbid cell below read it. If the executor holds full authority, your calculator is a normal flip calculator with a 15-day notice clock and an objection risk. If it shows limited authority, every cell below applies.</p>
+
+<h2>Build the Walk-Away Price First</h2>
+
+<p>The walk-away price is the highest price at which the flip still pays your target profit. Here are the example inputs, all assumptions:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Probate referee appraisal (inventory value)</td><td>$395,000</td></tr>
+<tr><td>B4</td><td>After-repair value (ARV)</td><td>$585,000</td></tr>
+<tr><td>B5</td><td>Rehab budget before contingency</td><td>$88,000</td></tr>
+<tr><td>B6</td><td>Contingency (as is, no termite clearance)</td><td>15%</td></tr>
+<tr><td>B7</td><td>Selling costs, share of ARV</td><td>6.5%</td></tr>
+<tr><td>B8 / B9</td><td>Holding days after closing / holding cost per day</td><td>165 / $112</td></tr>
+<tr><td>B10</td><td>Purchase closing costs, share of price</td><td>1.5%</td></tr>
+<tr><td>B11</td><td>Target profit</td><td>$55,000</td></tr>
+<tr><td>B12 / B13</td><td>Deposit share / your cost of capital per year</td><td>10% / 12%</td></tr>
+<tr><td>B14 / B15</td><td>Days from accepted offer to closing: notice path / court path</td><td>40 / 85</td></tr>
+<tr><td>B16</td><td>Money spent before the hearing that you lose if outbid</td><td>$2,875</td></tr>
+</tbody>
+</table>
+
+<p>The contingency sits at 15 percent instead of a typical 10 because an as-is estate sale gives you no repair credits and no seller disclosures worth leaning on. The holding cost per day comes from the same build-up described in our <a href="/blog/house-flipping-holding-costs-calculator">holding costs calculator</a>: loan interest, insurance, taxes and utilities, divided by days.</p>
+
+<p>The calculation block:</p>
+
+<ul>
+<li>B18, rehab with contingency: <code>=B5&#42;(1+B6)</code> returns $101,200.</li>
+<li>B19, selling costs: <code>=B4&#42;B7</code> returns $38,025.</li>
+<li>B20, holding after closing: <code>=B8&#42;B9</code> returns $18,480.</li>
+<li>B21, money left for the price and its costs: <code>=B4-B18-B19-B20-B11</code> returns $372,295.</li>
+<li>B23, walk-away price on the court path: <code>=B21/(1+B10+B12&#42;B13&#42;B15/365)</code> returns $365,786.01.</li>
+</ul>
+
+<p>The divisor in B23 charges each dollar of price for its closing costs and for the deposit sitting idle until closing. The same formula with B14 in place of B15 gives the notice-path walk-away in B22, $366,318.49. The gap between the two is $532.48. The idle deposit, the cost a long probate timeline is usually blamed for, moves the maximum price by about 0.15 percent.</p>
+
+<h2>The 90 Percent Floor and the Bid You Cannot Defend</h2>
+
+<p>Section 10309 sets the other edge. A private sale cannot be confirmed unless the property was appraised within one year before the hearing and the price is at least 90 percent of that appraisal. The appraisal that counts is the one on file with the court; section 10309(c) covers both an appraisal by a probate referee and one made by someone else.</p>
+
+<ul>
+<li>B24, the floor: <code>=0.9&#42;B3</code> returns $355,500.</li>
+<li>B25, floor check: <code>=IF(B23&lt;B24,"NO CONFIRMABLE PRIVATE SALE","OK")</code> returns OK, because $365,786.01 clears $355,500.</li>
+<li>B28, the highest accepted bid you can still defend: <code>=(B23-500)/1.05</code> returns $347,891.44.</li>
+<li>B29, defense check: <code>=IF(B26&gt;B28,"ANY VALID OVERBID BEATS YOU","ROOM TO ANSWER")</code>.</li>
+</ul>
+
+<p>B28 holds the highest accepted price at which the first legal overbid would still land below your walk-away, so that you could raise and keep the house. In this example that price is $347,891.44, and the court cannot confirm anything below $355,500. No confirmable bid leaves you room. If anyone files a valid overbid at the hearing, you lose the house, because topping it would put you above $365,786.01. Your deal closes only if nobody else shows up.</p>
+
+<p>Run the same check with a referee appraisal of $410,000 and the floor becomes $369,000, above your walk-away. The court path is then closed to you at your numbers. Section 10309(b)(4) does allow a new appraisal when the court is satisfied the last one is too high or too low, but that is the executor's petition to make, and it adds weeks you have not modeled.</p>
+
+<h2>What Each Extra Dollar on Your Accepted Bid Buys</h2>
+
+<p>If you cannot win a bidding war, the useful question becomes which competitors your accepted price keeps out of the courtroom. Each dollar you add to the accepted bid costs you about 1.018 dollars of profit (the dollar plus its closing cost and idle deposit), and it raises the first legal overbid by $1.05. Put your profit at the accepted bid in B30: <code>=B4-B18-B19-B20-B26&#42;(1+B10+B12&#42;B13&#42;B15/365)</code>.</p>
+
+<p>Model two competitors on the same house with the same ARV. A "mid" buyer finances like you but carries a 10 percent contingency and a $50,000 target, which gives a walk-away of $375,021.67. A cash buyer with a 10 percent contingency, $68 a day of holding cost and a $45,000 target walks away at $387,067.32. The bid that shuts each one out is <code>=(C23-500)/1.05</code>, with that buyer's walk-away in C23: $356,687.30 for the mid buyer and $368,159.35 for the cash buyer.</p>
+
+<table>
+<thead><tr><th>Your accepted bid</th><th>Minimum first overbid</th><th>Your profit if confirmed to you</th><th>Mid buyer shut out?</th><th>Cash buyer shut out?</th></tr></thead>
+<tbody>
+<tr><td>$355,500</td><td>$373,775</td><td>$65,469</td><td>No</td><td>No</td></tr>
+<tr><td>$356,700</td><td>$375,035</td><td>$64,248</td><td>Yes</td><td>No</td></tr>
+<tr><td>$361,000</td><td>$379,550</td><td>$59,871</td><td>Yes</td><td>No</td></tr>
+<tr><td>$365,000</td><td>$383,750</td><td>$55,800</td><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+
+<p>Read the rows from the top. At the floor you keep the most profit, $65,469, and the mid buyer can still overbid at $373,775 and make money. Moving to $356,700 costs you $1,221 of profit and puts the first overbid at $375,035, above the mid buyer's walk-away. Nothing you can afford keeps the cash buyer out: shutting them out would take an accepted bid of $368,159.35, which is above your own walk-away. Every dollar above $356,700 buys you nothing in this example, because the only buyer it could still exclude is one you cannot exclude anyway.</p>
+
+<p>The useful bid is therefore the floor, or the floor plus the small step that excludes the competitor you expect, never your walk-away. Bidding your walk-away as the accepted price costs you $10,469 of profit against the floor bid and still loses to the cash buyer.</p>
+
+<h2>The Money at Risk Before and After the Hearing</h2>
+
+<p>Of the three amounts at risk around the hearing, the idle deposit is the smallest. At the floor price the 10 percent deposit is $35,550. Parked for 85 days at a 12 percent cost of capital it costs $993.45, against $467.51 on the 40-day notice path. The difference is $525.95. The day counts are estimates: the statute fixes at least 15 days of notice before the hearing (section 1220) and gives the executor 30 days after the sale to file the report, after which the buyer may file it (section 10308(b)), but the hearing date depends on the court's calendar.</p>
+
+<p>The second amount is the spend you lose when outbid. Inspection, sewer scope, an attorney reading the probate file and your lender's appraisal and fees come to $2,875 in this example, and all of it is gone if the house is confirmed to someone else. Because B29 says any valid overbid beats you, size this cell as money you may never see again, and spend it in the order that kills a bad deal cheapest: the court file and the Letters first, the inspection last.</p>
+
+<p>The largest exposure comes after confirmation. If the sale is confirmed to you and you fail to close, section 10350 lets the court vacate the order, resell, and award damages against you: the difference between your price and the resale price, the expenses made necessary by your breach, and other consequential damages. Confirmed at $355,500 and resold at an assumed $338,000 with an assumed $7,400 of extra expenses, the claim is $24,900 before consequential damages. The statute measures the estate's loss and does not stop at your deposit, so lock your financing before the hearing, not after it. A hard money lender that has seen the confirmation timeline in writing is the minimum; our <a href="/blog/hard-money-lender-comparison-spreadsheet-excel">hard money lender comparison</a> lays out the terms to ask about.</p>
+
+<h2>Before You Write the Offer on a Probate House Flip</h2>
+
+<ol>
+<li>Pull the Letters (DE-150) and read item 3. Full authority means a 15-day notice clock and no overbid unless an heir objects. Limited authority means a hearing.</li>
+<li>Find the probate referee's appraisal in the inventory and appraisal on file, and compute 90 percent of it in B24. If B25 flags the sale, stop or ask the executor's attorney whether a reappraisal is coming.</li>
+<li>Compute your walk-away in B23 with the court-path day count, then B28. If B28 sits below B24, accept that you win only when nobody else bids.</li>
+<li>Estimate who else is likely to bid. Estate houses reach investors through the same probate lists covered in our <a href="/blog/real-estate-direct-mail-campaign-tracker-excel">direct mail campaign tracker</a>, so assume at least one cash buyer has the address.</li>
+<li>Set the accepted bid at the floor, or at the step that shuts out the competitor you expect, using the ladder table.</li>
+<li>Get the deposit terms, the as-is language and the hearing date in writing, and keep the spend in B16 as small as the deal allows until the hearing is over.</li>
+<li>Line up financing that survives the gap between confirmation and closing, because section 10350 damages are not capped at the deposit.</li>
+</ol>
+
+<p>If the house is still worth buying after that, the rest is a standard flip, which our <a href="/blog/70-percent-rule-house-flipping-calculator">70 percent rule calculator</a> and <a href="/blog/house-flip-as-is-sale-vs-rehab-comparison-excel">as-is versus rehab comparison</a> cover.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> holds the part of this model that does not change from one estate to the next: the line-item rehab budget behind B18, the holding cost calculator behind B20 with loan payments, insurance, utilities and taxes, and the hard money terms that set your cost per day. It does not read a court file or compute the overbid for you. Add the eight probate cells from this article (B17 and B24 to B30) next to its acquisition tab, and the walk-away price you take into the courtroom comes from the same numbers as the rehab you will actually pay for.</p>`,
+  },
+  {
     slug: 'house-flip-resale-appraisal-gap-calculator-excel',
     title: 'House Flip Resale Appraisal Gap Calculator: Price the Low Appraisal Before You Pick the Offer',
     metaTitle: 'House Flip Resale Appraisal Gap Calculator | SheetCraft',
