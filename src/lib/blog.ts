@@ -16,6 +16,161 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'contractor-general-liability-premium-audit-calculator-excel',
+    title: 'Contractor General Liability Premium Audit Calculator in Excel: Price the Bill Before the Auditor Does',
+    metaTitle: 'General Liability Premium Audit Calculator | SheetCraft',
+    metaDescription: 'A contractor general liability premium audit calculator in Excel that rates every sub payment the way the auditor will, before the audit bill arrives.',
+    targetKeyword: 'contractor general liability premium audit calculator Excel',
+    secondaryKeywords: ['GL audit', 'insured subcontractor classification', 'uninsured sub', 'audit bill', 'total cost'],
+    excerpt: 'A $15,095 deposit turned into a $3,609.92 audit bill with no claims filed, and $2,640.52 of it came from four subs the auditor rated as uninsured. Here is the Excel ledger that rates every sub payment the way the auditor will, and the two records that cut the bill to $2,295.80.',
+    publishedAt: '2026-12-14',
+    readTime: 14,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/contractor-general-liability-premium-audit-calculator-excel.png',
+    imageAlt: 'Residential construction site at sunset with a ladder on the roof, drywall under a blue tarp, a concrete pump truck at the curb and a hard hat and file folder on a folding table',
+    content: `<p>A residential remodeler we will call Halvorsen Builders paid a general liability deposit of $15,095 for the year. Forty days after the policy expired, the audit bill asked for $3,609.92 more, 23.9 percent on top of the deposit, with 15 days to dispute it. Nobody had filed a claim. 73.1 percent of the bill came from $178,500 paid to four subcontractors the auditor did not treat as insured, and paperwork collected before the audit could have cut two of those four lines. A contractor general liability premium audit calculator in Excel exists for exactly this: rebuild the audit from your own ledger, class by class and sub by sub, while there is still time to chase the records that change it.</p>
+
+<p>Every figure in the Halvorsen example below is illustrative, including the rates. The rules come from published carrier audit guides (Builders Mutual, Travelers, Utica National, Hastings Mutual and Old Republic Bitco) and from the ISO manual definition of total cost. Carriers deviate from ISO and from each other, so the sheet keeps every rule in a cell you can change to match your own carrier.</p>
+
+<h2>Why the deposit was never the price</h2>
+
+<p>A contractor's GL premium is a rate per $1,000 of exposure, and the exposure is whatever the class says: payroll for your own trade crews, total cost for insured subcontracted work. At inception the carrier prices your estimates. Utica's audit page says it plainly: the premium "was based on estimated amounts provided by your agent at the outset of the policy period," and the audit at the end decides what you actually owed. Builders Mutual adds that most GL classes appear twice on the bill, once for premises and operations (while you build) and once for products and completed operations (after you hand over), each at its own rate. The rates below combine both lines to keep the arithmetic readable.</p>
+
+<p>Halvorsen estimated $640,000 of carpentry payroll at $18.50 per $1,000 and $1,050,000 of insured subcontracted work at $3.10 per $1,000. That is $11,840 plus $3,255, a deposit of $15,095. Here is where the extra $3,609.92 came from:</p>
+
+<table>
+<thead><tr><th>Driver</th><th>Estimate</th><th>Audited</th><th>Premium effect</th></tr></thead>
+<tbody>
+<tr><td>Own payroll, carpentry</td><td>$640,000</td><td>$698,600</td><td>+$1,084.10</td></tr>
+<tr><td>Insured subcontracted work</td><td>$1,050,000</td><td>$1,013,000</td><td>-$114.70</td></tr>
+<tr><td>Subs rated as uninsured</td><td>$0</td><td>$178,500 paid</td><td>+$2,640.52</td></tr>
+<tr><td>Audit bill</td><td></td><td></td><td>$3,609.92</td></tr>
+</tbody>
+</table>
+
+<p>The payroll line is ordinary growth: the crew worked more than the owner guessed in January. The sub line is the one that looks wrong to most contractors, because Halvorsen spent less on insured subs than estimated and still paid $2,640.52 for subs. All of it came from four subcontractors the auditor rated as uninsured.</p>
+
+<h2>Insured subs are not free on a GL audit</h2>
+
+<p>Contractors who learned the audit through workers comp expect an insured sub to drop out. On the comp audit it does: Builders Mutual's FAQ says a sub with workers comp insurance "is excluded from the WC audit." The same FAQ says the opposite for liability. A sub with GL insurance is "assigned to an insured subcontractor classification on the GL audit," at a lower rate, because your policy still answers when a sub's work goes wrong on your job. Builders Mutual counts insured subs at "the total amount paid to the subcontractor inclusive of materials."</p>
+
+<p>The ISO definition of total cost, quoted in the Big "I" Virtual University answer on the subject, is "the total cost of all work let or sublet in connection with each specific project," including "the cost of all labor, materials and equipment furnished, used or delivered for use in the execution of the work," with one carve-out for finished equipment a sub installs but does not furnish. A 2006 ISO response quoted in the same answer reads it to include materials and equipment "regardless of who furnishes the material or equipment." That is why the $58,000 lumber package Halvorsen bought for its framer shows up on the bill at $179.80. A later ISO reply added that insurers "may interpret our rules as they see fit," so ask your auditor before you fight it.</p>
+
+<p>That has two consequences for the sheet. First, the insured-sub base is every dollar on your sub ledger plus materials you bought for a sub's scope, not the labor alone. Second, the insured rate is small but it is never zero: Halvorsen's $1,013,000 of insured sub cost produced $3,140.30 of premium.</p>
+
+<h2>What makes a sub "uninsured" to an auditor</h2>
+
+<p>The auditor does not ask whether your sub had a policy. The auditor asks whether your file proves a policy that meets the carrier's test for the dates you paid. The published tests differ in their details:</p>
+
+<ul>
+<li><strong>Dates.</strong> Utica asks for certificates "valid for the entire period of subcontracted work." Builders Mutual asks for a new certificate at the start of each project and quarterly during it, and rejects a binder or certificate showing TBD or TBA as the policy number, and any handwritten certificate.</li>
+<li><strong>Limits.</strong> Builders Mutual treats a sub below the required limits as "underinsured, and treated as uninsured." On one family of its policies the floor is $300,000 each occurrence and $600,000 aggregate; on another, the sub's limits must equal or exceed yours. Old Republic Bitco generally wants $1,000,000 each occurrence, $1,000,000 general aggregate and $1,000,000 products and completed operations aggregate.</li>
+<li><strong>Name.</strong> Builders Mutual tells you to check that the name on the certificate matches the name on your check.</li>
+<li><strong>Type of sub.</strong> Builders Mutual cites ISO rule 24.E.2: a crane with operator and a concrete pumping sub count as uninsured even with a valid GL policy, at 33.33 percent of the amount paid, because you direct their work. Temp agencies and leased employees count at 100 percent.</li>
+</ul>
+
+<p>The additional insured endorsement is the item most contractors would put on that list, and none of the five carrier guides cited here makes it the audit test. It matters a great deal when a sub's work causes a loss, because it decides whether the sub's carrier defends you. For the premium, at least one carrier did use it: in a case published by the broker USI, a distributor's installation work was rated as its own employees' work because it was not named as additional insured on its subs' policies. Ask your auditor in writing which test applies, and put the answer in the sheet.</p>
+
+<p>Halvorsen's ledger, run through Builders Mutual's rules and an occurrence limit of $1,000,000 on its own policy:</p>
+
+<table>
+<thead><tr><th>Ledger line</th><th>Paid</th><th>Status at audit</th><th>Rated exposure</th><th>Rate per $1,000</th><th>Premium</th></tr></thead>
+<tbody>
+<tr><td>Framer</td><td>$412,000</td><td>Insured</td><td>$412,000</td><td>$3.10</td><td>$1,277.20</td></tr>
+<tr><td>Lumber package bought for framer</td><td>$58,000</td><td>Insured</td><td>$58,000</td><td>$3.10</td><td>$179.80</td></tr>
+<tr><td>Electrician</td><td>$238,000</td><td>Insured</td><td>$238,000</td><td>$3.10</td><td>$737.80</td></tr>
+<tr><td>Plumber</td><td>$196,000</td><td>Insured</td><td>$196,000</td><td>$3.10</td><td>$607.60</td></tr>
+<tr><td>Painter</td><td>$71,000</td><td>Insured</td><td>$71,000</td><td>$3.10</td><td>$220.10</td></tr>
+<tr><td>Roofer, paid by June 30</td><td>$38,000</td><td>Insured</td><td>$38,000</td><td>$3.10</td><td>$117.80</td></tr>
+<tr><td>Roofer, paid after June 30</td><td>$58,000</td><td>Uninsured</td><td>$29,000</td><td>$38.00</td><td>$1,102.00</td></tr>
+<tr><td>Drywall</td><td>$84,000</td><td>Underinsured</td><td>$75,600</td><td>$14.20</td><td>$1,073.52</td></tr>
+<tr><td>Concrete pumping</td><td>$14,500</td><td>Insured, counted as uninsured</td><td>$4,833.33</td><td>$12.00</td><td>$58.00</td></tr>
+<tr><td>Cleanup crew (1099)</td><td>$22,000</td><td>Uninsured</td><td>$22,000</td><td>$18.50</td><td>$407.00</td></tr>
+</tbody>
+</table>
+
+<p>The roofer's certificate expired June 30 and nobody asked for the renewal, so $58,000 of July and August payments fell outside it. The drywaller carried $500,000 per occurrence against Halvorsen's $1,000,000, which made a sub with a real policy into an uninsured one. The cleanup crew was paid on a 1099 with no certificate at all, and the pump truck was insured but sits on the list of subs that count as uninsured anyway.</p>
+
+<h2>How the uninsured dollars get rated</h2>
+
+<p>An uninsured sub is rated in the class of the work it did, on a payroll basis, at your rate for that class. The open question is how much of the sub's price counts as payroll. Builders Mutual says it applies its workers comp rules to uninsured subs on the GL audit, and those rules are specific:</p>
+
+<table>
+<thead><tr><th>What the invoice shows</th><th>Exposure applied (Builders Mutual)</th><th>Halvorsen line</th></tr></thead>
+<tbody>
+<tr><td>Labor only</td><td>100 percent of the price</td><td>Cleanup crew: $22,000</td></tr>
+<tr><td>Labor and materials, broken out on the original invoice</td><td>Labor, but no less than 50 percent of the price</td><td>Roofer after June 30: $29,000</td></tr>
+<tr><td>Materials included, not broken out</td><td>No less than 90 percent of the price</td><td>Drywall: $75,600</td></tr>
+<tr><td>Mobile equipment with operator</td><td>No less than 33 1/3 percent of the price</td><td>Concrete pumping: $4,833.33</td></tr>
+</tbody>
+</table>
+
+<p>The roofer's invoice listed $33,000 of materials against $58,000, so labor was $25,000, below the 50 percent floor, and the floor of $29,000 applied. The drywaller billed lump sums, so 90 percent of the price was rated as payroll in a class costing $14.20 per $1,000.</p>
+
+<p>One rule runs the other way. Travelers' GL audit guide says that with separate records, one third of overtime paid at time and a half, and one half of overtime paid at double time, comes out of payroll. Halvorsen paid $41,400 of time-and-a-half overtime, so $13,800 came off the base, worth $255.30 at the carpentry rate, only because the payroll report carries overtime in its own column.</p>
+
+<h2>Build the audit in Excel before the auditor does</h2>
+
+<p>Three tabs do it. <strong>Rates</strong> holds your classes and rates from the declarations page and your carrier's test. <strong>Ledger</strong> holds one row per subcontractor payment, copied from the payment log you already keep. <strong>Audit</strong> adds it up against the deposit.</p>
+
+<p>On Rates, list your classes in A2:A6 with their rate per $1,000 in B2:B6 (carpentry in B2, insured subcontracted work in B3, then roofing, drywall and concrete in B4 to B6). Put the carrier's minimum sub limits in B8 (each occurrence) and B9 (aggregate). If your carrier requires limits equal to yours, those are your own limits.</p>
+
+<p>On Ledger, from row 5 down: A date paid, B payee, C amount, D materials shown on the invoice (blank if not broken out), E labor only (Y or N), F equipment with operator or temp labor (Y or N), G class of the work, H and I the certificate's effective and expiration dates, J and K the sub's occurrence and aggregate limits. Then four formula columns.</p>
+
+<p>Status in L5: <code>=IF(F5="Y","EQUIP",IF(AND(A5&gt;=H5,A5&lt;=I5,J5&gt;=Rates!$B$8,K5&gt;=Rates!$B$9),"INSURED","UNINSURED"))</code>. A payment dated after the certificate expired, or a sub below the limit floor, comes out UNINSURED the day you enter it, which is months before the auditor sees it. A blank certificate date also fails the test, so a missing certificate cannot hide as a blank cell.</p>
+
+<p>Rated exposure in M5: <code>=IF(L5="INSURED",C5,IF(L5="EQUIP",C5/3,IF(E5="Y",C5,IF(D5="",0.9&#42;C5,MAX(C5-D5,0.5&#42;C5)))))</code>. This encodes the Builders Mutual rules from the table above; replace the 0.9, 0.5 and one third with your carrier's numbers. For temp agencies and leased labor, which count at 100 percent, mark E5 as Y and leave F5 as N.</p>
+
+<p>Rate in N5: <code>=IF(L5="INSURED",Rates!$B$3,XLOOKUP(G5,Rates!$A$2:$A$6,Rates!$B$2:$B$6))</code>, and premium in O5: <code>=M5&#42;N5/1000</code>. Materials you buy for a sub's scope, like Halvorsen's lumber package, go on their own row with the sub's certificate dates and limits copied in, so they ride at the insured rate the way the auditor will rate them.</p>
+
+<p>On Audit: gross payroll in B3, overtime paid at time and a half in B4, the excluded premium portion in B5 as <code>=B4/3</code>, rated payroll in B6 as <code>=B3-B5</code>, and own-crew premium in B7 as <code>=B6&#42;Rates!$B$2/1000</code>. Insured sub premium in B9 is <code>=SUMIFS(Ledger!$O:$O,Ledger!$L:$L,"INSURED")</code>, everything else in B10 is <code>=SUMIFS(Ledger!$O:$O,Ledger!$L:$L,"&lt;&gt;INSURED")</code>, earned premium in B11 is <code>=B7+B9+B10</code>, the deposit sits in B12 and the projected audit bill in B13 is <code>=B11-B12</code>. For Halvorsen that returns $18,704.92 earned and $3,609.92 due.</p>
+
+<p>The same tab answers a cash question every month. With the deposit billed in 12 installments and the months elapsed in B16, installments paid to date are <code>=B12&#42;B16/12</code> in B15, and the reserve in B17 is earned premium to date minus B15. At the end of June, Halvorsen had $405,300 of payroll with $21,600 of overtime, $702,000 of insured sub cost and $9,000 paid to the cleanup crew. Earned premium to date was $9,707.55 against $7,547.50 of installments, so $2,160.05 belonged in a reserve before a single uninsured roofing payment had gone out. If you also carry workers comp, the <a href="/blog/construction-workers-comp-class-code-cost-calculator-excel">workers comp class code cost calculator</a> runs the same ledger through the comp rules, where an uninsured sub costs far more.</p>
+
+<h2>Three records worth chasing before the auditor calls</h2>
+
+<p>Run the sheet in the last month of the policy, sort Ledger by status, and work the UNINSURED rows from the largest premium down. Builders Mutual says audits arrive within 45 days after expiration and gives 15 days from the final audit billing to resolve it, which leaves little time to reach a sub's insurance agent.</p>
+
+<table>
+<thead><tr><th>Record</th><th>Premium before</th><th>Premium after</th><th>Saved</th></tr></thead>
+<tbody>
+<tr><td>Roofer's renewal certificate, if the policy renewed July 1</td><td>$1,102.00</td><td>$179.80</td><td>$922.20</td></tr>
+<tr><td>Drywall invoices reissued with $36,000 of materials broken out</td><td>$1,073.52</td><td>$681.60</td><td>$391.92</td></tr>
+<tr><td>Own-crew premium, overtime in its own payroll column (already claimed)</td><td>$13,179.40</td><td>$12,924.10</td><td>$255.30</td></tr>
+</tbody>
+</table>
+
+<p>The roofer is the best hour of the year: if its policy simply renewed, the renewal certificate moves $58,000 from the roofing class at $38.00 to the insured rate and saves $922.20. The drywall invoices help less than they look, because labor of $48,000 still clears the 50 percent floor, and nothing makes the drywaller's limits retroactively higher. Two lines are not worth a fight this year: the lumber package ($179.80, backed by the ISO reading) and the pump truck ($58.00). Next year, hire the pump through the concrete sub, which is the fix Builders Mutual itself suggests. With the two fixes, the bill drops from $3,609.92 to $2,295.80.</p>
+
+<p>The cleanup crew stays at $407.00. Putting them on payroll would cost the same GL premium and add payroll taxes and comp, which is the trade the <a href="/blog/contractor-1099-vs-w2-labor-cost-comparison-excel">1099 vs W-2 labor cost comparison</a> prices out. If any of the year's jobs ran under a wrap-up, pull those separately: Builders Mutual asks for certified payrolls, certificates and the wrap-up declarations page for each OCIP or CCIP project, and the <a href="/blog/construction-ocip-vs-ccip-wrap-up-insurance-cost-comparison-excel">OCIP vs CCIP cost comparison</a> prices what your own carriers give back at audit on enrolled work.</p>
+
+<h2>The audit penalty is the small part of an uninsured sub</h2>
+
+<p>The sheet also answers a bid question. Suppose next year the same drywaller bids $84,000 again with $500,000 limits, against a fully insured competitor. The underinsured bid carries $1,073.52 of audit premium, so it really costs $85,073.52. An insured bid also pays $3.10 per $1,000, so it breaks even at $84,810.61. The break-even formula, with the uninsured bid in B20 and its rated exposure in B21, is <code>=(B20+B21&#42;Rates!$B$5/1000)/(1+Rates!$B$3/1000)</code>, where B5 holds the drywall rate.</p>
+
+<table>
+<thead><tr><th>Scope</th><th>Uninsured bid</th><th>Rated exposure</th><th>Audit penalty</th><th>Insured bid breaks even at</th><th>Room for the insured sub</th></tr></thead>
+<tbody>
+<tr><td>Drywall, no materials breakout</td><td>$84,000</td><td>$75,600</td><td>$1,073.52</td><td>$84,810.61</td><td>$810.61 (0.97 percent)</td></tr>
+<tr><td>Roofing, labor 60 percent of price</td><td>$96,000</td><td>$57,600</td><td>$2,188.80</td><td>$97,885.36</td><td>$1,885.36 (1.96 percent)</td></tr>
+</tbody>
+</table>
+
+<p>On premium alone, an insured drywaller is worth about one percent more and an insured roofer about two percent. If that were the whole case for certificates, plenty of contractors would rationally take the cheaper uninsured bid. The case is the claim. When an uninsured roofer's flashing leaks into a finished kitchen, there is no carrier behind the roofer to take the loss, so it lands on your policy and on your loss history at renewal. The audit penalty is the visible part of that risk, and the sheet makes it visible early enough to act. The <a href="/blog/certificate-of-insurance-tracking-spreadsheet">certificate of insurance tracking spreadsheet</a> handles expirations and endorsements on the claims side of the same file.</p>
+
+<h2>What to do before this policy expires</h2>
+
+<ol>
+<li>Get your carrier's audit rules in writing: the minimum sub limits, whether additional insured status is part of the test, and its percentages for uninsured labor, materials and equipment. Put them in Rates.</li>
+<li>Copy every subcontractor payment for the policy year into Ledger with the certificate dates and limits beside it. Add materials you bought for a sub's scope as their own rows.</li>
+<li>Sort by status. Request renewal certificates for every sub whose certificate expired before your last payment, and reissued invoices with materials broken out from every uninsured sub that billed lump sums.</li>
+<li>Book the projected bill as a payable now, and carry the monthly reserve from the first month of the next policy.</li>
+<li>Write next year's limit floor into your subcontracts, and route pumps and cranes through an insured sub.</li>
+</ol>
+
+<p>For Halvorsen, that work cut a $3,609.92 surprise to a $2,295.80 payable that was on the books before the auditor called. The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> already logs every invoice from every sub and supplier, filterable by vendor and date, which is the payment ledger this audit is built from. Add the four columns above to that log and the audit bill becomes a number you see every month. It does not rate your audit or read a certificate for you.</p>`,
+  },
+  {
     slug: 'probate-property-offer-calculator-excel',
     title: 'Probate Property Offer Calculator in Excel: Price the Overbid Before You Bid',
     metaTitle: 'Probate Property Offer Calculator Excel | SheetCraft',
