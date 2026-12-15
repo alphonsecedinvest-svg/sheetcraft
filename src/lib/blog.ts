@@ -16,6 +16,160 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-foundation-repair-cost-calculator-excel',
+    title: 'House Flip Foundation Repair Cost Calculator in Excel: Test the Survey Before You Price the Piers',
+    metaTitle: 'House Flip Foundation Repair Calculator | SheetCraft',
+    metaDescription: 'House flip foundation repair cost calculator in Excel: test the floor survey, price piers, permit and plumbing tests, and find your maximum offer.',
+    targetKeyword: 'house flip foundation repair cost calculator Excel',
+    secondaryKeywords: ['foundation repair cost per pier', 'floor elevation survey deflection L/360', 'engineer letter foundation repair', 'foundation repair warranty transfer', 'buying a house with foundation problems'],
+    excerpt: 'A floor that is 3.9 inches out of level can need 26 piers, 10 piers or none. Test the survey in Excel, price the full repair, and find how far your offer has to drop.',
+    publishedAt: '2026-12-15',
+    readTime: 13,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-foundation-repair-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a brick ranch house corner with an excavated pit, a concrete pier and a jack under the slab edge, and a stair-step crack in the brick',
+    content: `<p>A foundation repair company puts a level on a 1968 slab ranch, tells you the floor is 3.9 inches out, and quotes 26 piers for $22,100. You have nine days left to get out of the contract. A house flip foundation repair cost calculator in Excel should start with the 3.9 inches, because that figure alone does not say whether the slab needs 26 piers, 10 piers or none. The shape of the floor does, and you can test the shape in a spreadsheet before you pay for either answer.</p>
+
+<p>On the example below, the engineered repair uses 10 piers and costs $8,500. The complete foundation bill is $16,130, and the most you can pay for the house falls by $24,465.19. All prices in the example are assumptions to replace with your own quotes. The engineering criteria, lending rules and warranty terms come from published documents named where they are used.</p>
+
+<h2>3.9 inches out of level is not a diagnosis</h2>
+
+<p>Engineers in Texas, where expansive clay makes this a routine argument, work from a published reference: the Texas Section of the American Society of Civil Engineers' Guidelines for the Evaluation and Repair of Residential Foundations, Version 3, adopted in April 2022. It separates two kinds of movement.</p>
+
+<p>Deflection is bending. The guidelines define the deflection ratio as "the maximum deviation of a third point from a straight line between two points divided by the distance (L) between the two points," and borrow the residential code's floor limit of L/360 as the benchmark. On a 60 foot wall, that allows 2.0 inches of bend. Tilt is the whole slab leaning without bending. The guidelines say "a tilt greater than 1 percent is usually noticeable," which over 60 feet is 7.2 inches from end to end.</p>
+
+<p>A sales visit often reports a third figure, the difference between the highest and lowest reading. Here is the same 3.9 inch difference on the rear wall of two 60 by 28 foot houses. Readings are in inches relative to the front left corner.</p>
+
+<table>
+<thead><tr><th>Point on rear wall</th><th>House A reading</th><th>House A bend</th><th>House B reading</th><th>House B bend</th></tr></thead>
+<tbody>
+<tr><td>0 ft</td><td>-0.2</td><td>0.000</td><td>-0.2</td><td>0.000</td></tr>
+<tr><td>15 ft</td><td>-0.2</td><td>0.925</td><td>-1.0</td><td>0.125</td></tr>
+<tr><td>30 ft</td><td>-0.3</td><td>1.750</td><td>-2.0</td><td>0.050</td></tr>
+<tr><td>45 ft</td><td>-0.9</td><td>2.075</td><td>-3.0</td><td>0.025</td></tr>
+<tr><td>60 ft</td><td>-3.9</td><td>0.000</td><td>-3.9</td><td>0.000</td></tr>
+<tr><td>Deflection ratio</td><td></td><td>L/347</td><td></td><td>L/5,760</td></tr>
+<tr><td>End to end slope</td><td></td><td>0.51 percent</td><td></td><td>0.51 percent</td></tr>
+</tbody>
+</table>
+
+<p>House A bends 2.075 inches at the 45 foot mark, just past the 2.0 inch allowance. Of its 3.7 inches of drop, 3.0 are in the last 15 feet. House B leans evenly and bends an eighth of an inch. Both would draw the same sentence from a salesperson. House A needs an engineer to explain one corner, and House B may need a letter and better gutters.</p>
+
+<p>The benchmarks are a screen, and the guidelines are careful about that. A floor elevation survey "should not be the only basis" for the evaluation, the engineer also looks for door, brick and drywall symptoms, and deviations measured over less than about 20 feet can be mostly built-in unevenness. Below L/360, material deflection is "unlikely" unless visible signs say otherwise. Above it with enough symptoms, the engineer is "generally" justified in calling the movement excessive. Outside Texas, ask which criteria your engineer applies. A bowing basement wall is a different failure with different tests, so do not run it through this sheet.</p>
+
+<h2>Put the survey in Excel</h2>
+
+<p>Order what the guidelines call a Level B evaluation. It includes relative floor elevations, a scaled drawing with the lines used for the math, and a written comparison of deflection and tilt with acceptable tolerances. Ask whether the readings were corrected for tile, wood and carpet thickness, because half an inch of uncorrected flooring is a quarter of the allowance on a 60 foot wall.</p>
+
+<p>On a Survey tab, type one wall at a time: distance in feet in B5:B9, reading in inches in C5:C9. Column D draws the straight line between the two ends, and column E measures how far the floor sits from it:</p>
+
+<ul>
+<li><code>=$C$5+($C$9-$C$5)&#42;(B5-$B$5)/($B$9-$B$5)</code> in D5, filled down to D9.</li>
+<li><code>=ABS(C5-D5)</code> in E5, filled down to E9.</li>
+<li><code>=($B$9-$B$5)&#42;12/360</code> in B11 is the bend allowed on this wall, in inches.</li>
+<li><code>=($B$9-$B$5)&#42;12/MAX(E5:E9,0.01)</code> in B12 is the ratio. A bigger number means a flatter wall.</li>
+<li><code>=ABS(C9-C5)/(($B$9-$B$5)&#42;12)</code> in B13 is the end to end slope.</li>
+<li><code>=IF(OR(B12&lt;360,B13&gt;0.01),"ASK ENGINEER ABOUT THIS WALL","WITHIN BENCHMARKS")</code> in B14.</li>
+</ul>
+
+<p>Copy the block for each wall and for any interior line the engineer drew. House A returns this:</p>
+
+<table>
+<thead><tr><th>Wall</th><th>Length</th><th>Bend allowed</th><th>Bend measured</th><th>Ratio</th><th>Slope</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Front</td><td>60 ft</td><td>2.00 in</td><td>0.30 in</td><td>L/2,400</td><td>0.17 percent</td><td>Within</td></tr>
+<tr><td>Rear</td><td>60 ft</td><td>2.00 in</td><td>2.08 in</td><td>L/347</td><td>0.51 percent</td><td>Ask engineer</td></tr>
+<tr><td>Left side</td><td>28 ft</td><td>0.93 in</td><td>0.10 in</td><td>L/3,360</td><td>0.06 percent</td><td>Within</td></tr>
+<tr><td>Right side</td><td>28 ft</td><td>0.93 in</td><td>0.25 in</td><td>L/1,344</td><td>0.80 percent</td><td>Within</td></tr>
+</tbody>
+</table>
+
+<p>One wall of four is past the benchmark, and most of the drop is at one corner. That pattern is what gives you standing to ask why the quote puts piers along all four walls.</p>
+
+<h2>Who decides how many piers</h2>
+
+<p>A company that sells piers by the unit should not be the only party counting them. The Texas guidelines allow underpinning part of a house when "calculations, tests, or experience show that the unsupported structure can support its design loads," and they require the plans to say that partial underpinning "will not improve the performance of the foundation in non-underpinned areas." Partial repair is a legitimate design with a stated limit, and an engineer has to sign for it.</p>
+
+<p>Some Texas cities require that step for the permit. Haltom City, next to Fort Worth, requires a permit, "an original engineer's sealed letter of required repairs" that describes pier locations, and an engineer's final report before the final inspection. Taylor, northeast of Austin, wants a stamped engineer plan of the whole foundation for slab work. Call your city before you schedule, then add the review days to the <a href="/blog/house-flip-permit-cost-and-timeline-tracker-excel">permit cost and timeline tracker</a>.</p>
+
+<p>For House A, assume the engineer designs 10 piers around the rear right corner. The Scope tab puts every line of the job next to the pier count, one column per option:</p>
+
+<table>
+<thead><tr><th>Line</th><th>Letter only</th><th>Partial, before finishes</th><th>Full perimeter, before finishes</th><th>Partial, after finishes</th></tr></thead>
+<tbody>
+<tr><td>Piers at $850</td><td>0</td><td>10 = $8,500</td><td>26 = $22,100</td><td>10 = $8,500</td></tr>
+<tr><td>Level B evaluation</td><td>$750</td><td>$750</td><td>$750</td><td>$750</td></tr>
+<tr><td>Sealed repair plan</td><td>$0</td><td>$650</td><td>$650</td><td>$650</td></tr>
+<tr><td>Permit</td><td>$0</td><td>$200</td><td>$200</td><td>$200</td></tr>
+<tr><td>Plumbing tests, before and after</td><td>$0</td><td>$700</td><td>$700</td><td>$700</td></tr>
+<tr><td>Leak allowance, 25 percent of $6,000</td><td>$0</td><td>$1,500</td><td>$1,500</td><td>$1,500</td></tr>
+<tr><td>Final survey and engineer's letter</td><td>$0</td><td>$500</td><td>$500</td><td>$500</td></tr>
+<tr><td>Gutters and grading</td><td>$1,800</td><td>$1,800</td><td>$1,800</td><td>$1,800</td></tr>
+<tr><td>Warranty transfer fee</td><td>$0</td><td>$200</td><td>$200</td><td>$200</td></tr>
+<tr><td>Finishes to redo</td><td>$0</td><td>$0</td><td>$0</td><td>$7,400</td></tr>
+<tr><td>Added days at $95</td><td>0</td><td>14 = $1,330</td><td>18 = $1,710</td><td>35 = $3,325</td></tr>
+<tr><td>Foundation total</td><td>$2,550</td><td>$16,130</td><td>$30,110</td><td>$25,525</td></tr>
+</tbody>
+</table>
+
+<p>The options sit in columns B to E in the order above, with dollar amounts in rows 6 to 16 and <code>=SUM(C6:C16)</code> in C17. Pier cost in C6 is <code>=C4&#42;C5</code>, from a pier count in C4 and a unit price in C5. The leak allowance in C11 is <code>=C20&#42;C21</code>, a probability times a repair price, and the added days in C16 are <code>=C22&#42;C23</code>, days times your daily carrying cost. Fill C23 from the <a href="/blog/house-flipping-holding-costs-calculator">holding costs calculator</a>. The lines other than piers come to $7,630 on the 10 pier repair, almost as much as the piers themselves, and a pier company's quote may show none of them.</p>
+
+<h2>The plumbing test decides whether the warranty exists</h2>
+
+<p>The plumbing test is the easiest line to cut. The Texas guidelines say water supply and drain lines "should be tested for leaks if jacking or lifting is included." Lifting a slab moves the drain pipes buried under it, and a drain leaking into clay can start the movement again.</p>
+
+<p>The warranty forms are stricter. One Austin contractor's slab warranty runs for the life of the foundation, but says a passed hydrostatic plumbing test "is required to validate warranty and must be completed within 60 days" of the repair. The same page says that if plumbing leaks occur "the warranty will not be honored," that coverage stops at the piers the company installed, and that it responds to settling greater than 3/4 inch. A new owner has 30 days from closing to transfer it, in writing, with a $200 fee. A second Texas contractor's form also sets 30 days and $200, and otherwise declares the warranty "null and void."</p>
+
+<p>Skip the test to save a few hundred dollars and the lifetime warranty in your listing can be worthless on the day your buyer's agent reads it. Test before the lift too. A leak found then may explain the movement, and it can still be used in your price negotiation.</p>
+
+<h2>What your buyer's lender will ask for</h2>
+
+<p>Foundation paperwork is written for the resale loan. Fannie Mae's Selling Guide (B4-1.3-06) says that when an appraisal shows abnormal settlement, the lender must either provide satisfactory evidence that the condition was corrected or submit a professionally prepared report "indicating, based on an inspection of the property, that the condition does not pose any threat of structural damage to the improvements." A repair with an engineer's final letter answers the first half. A clean Level B report on a house like House B gives the lender the second, with no piers at all.</p>
+
+<p>FHA goes further. Handbook 4000.1 makes the lender confirm that foundations "will be serviceable for the life of the Mortgage and adequate to withstand all normal loads imposed," and lists settlement and a bulging foundation wall as evidence of possible structural failure that calls for an inspection by a qualified individual or entity. An FHA buyer cannot fold the problem into a Limited 203(k) loan either, because foundation repair is on that program's excluded list. Only the Standard 203(k) covers it.</p>
+
+<p>The report also changes what you must disclose. The Texas seller's notice (Property Code 5.008) asks about known defects in the foundation or slab, about settling or soil movement, and about previous structural repair. Once you hold the report, you know. The same point helps you as a buyer: a seller who receives your engineer's findings has to answer that form honestly for whoever comes next. The statute exempts foreclosure sales and fiduciaries administering an estate, so on an inherited house you may get no notice and the survey has to do all the work. The <a href="/blog/probate-property-offer-calculator-excel">probate property offer calculator</a> covers how those sales are priced.</p>
+
+<h2>Turn the repair into a maximum price</h2>
+
+<p>House A would sell for $318,000 renovated, with 7.5 percent selling costs, $46,000 of rehab, 130 days of carrying at $95, a $32,000 profit target and buyer closing costs of 2 percent. One input is left: the discount your buyer applies to a house with a repaired foundation. I found no independent study that measures it. The percentages in circulation come from repair companies, agents and cash buyers, and they run from zero to 40 percent. The example assumes 3 percent after a documented repair and 1 percent after a clean letter. Ask a local agent for two or three closed sales with a disclosed repair and replace both.</p>
+
+<p>On the Offer tab, B3 holds the resale price, B4 selling costs, B5 rehab, B6 and B7 base days and daily cost, B8 the profit target, B9 buyer closing costs, B10 the discount and B11 the foundation total. B12 is the most you can pay:</p>
+
+<p><code>=(B3&#42;(1-B10)&#42;(1-B4)-B5-B6&#42;B7-B8-B11)/(1+B9)</code></p>
+
+<table>
+<thead><tr><th>Scenario</th><th>Foundation total</th><th>Buyer discount</th><th>Maximum price</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>No foundation finding</td><td>$0</td><td>0 percent</td><td>$199,803.92</td><td>-</td></tr>
+<tr><td>Letter only</td><td>$2,550</td><td>1 percent</td><td>$194,420.10</td><td>-$5,383.82</td></tr>
+<tr><td>Partial, before finishes</td><td>$16,130</td><td>3 percent</td><td>$175,338.73</td><td>-$24,465.19</td></tr>
+<tr><td>Partial, after finishes</td><td>$25,525</td><td>3 percent</td><td>$166,127.94</td><td>-$33,675.98</td></tr>
+<tr><td>Full perimeter, before finishes</td><td>$30,110</td><td>3 percent</td><td>$161,632.84</td><td>-$38,171.08</td></tr>
+</tbody>
+</table>
+
+<p>The seller wants $189,000. With a clean letter you can pay it. With the 10 pier repair you are $13,661.27 too high, and asking for a credit equal to the $8,500 pier quote recovers about 35 percent of what the finding costs you. If the seller stops at $179,000, the projected profit is $28,265.50 instead of $32,000, before any surprise under the slab.</p>
+
+<p>The full perimeter job costs $13,980 more than the partial one. To earn that back it would have to raise your resale price by 4.75 percent, from <code>=(Scope!D17-Scope!C17)/(B3&#42;(1-B4))</code>. The whole assumed discount is 3 percent, so the extra 16 piers cannot pay for themselves as a sales argument. Buy them only if the engineer says the structure needs them.</p>
+
+<p>The same 10 piers installed after the kitchen and tile are in cost $25,525, which is $9,395 more, because the lift can crack new finishes and the carrying clock runs while your buyer waits. One of the warranty forms above makes the owner sign away sheetrock cracks, tile separation and sticking doors as cosmetic damage. If the appraisal comes back "subject to" a foundation inspection at that stage, the <a href="/blog/house-flip-resale-appraisal-gap-calculator-excel">resale appraisal gap calculator</a> shows what each way out is worth.</p>
+
+<h2>When to repair, renegotiate or walk</h2>
+
+<ol>
+<li>Before your right to terminate expires, order the Level B evaluation and a plumbing test. In the example, the two cost $1,100, plus a $250 option fee if you walk: $1,350 to avoid overpaying by $24,465.19.</li>
+<li>If every wall is within the benchmarks and the engineer sees no telling symptoms, get that conclusion in a signed letter, fix the gutters and grading, and buy at your normal price less the letter scenario.</li>
+<li>If one area fails, ask the engineer for a sealed partial plan and have at least two contractors bid that plan. Counter at your Offer tab maximum, here $175,000, with the report attached.</li>
+<li>If the failure runs across the slab, or the drains fail the first test, price the full scope and the leak at 100 percent instead of 25. Walk when the seller will not meet that number.</li>
+<li>Once you own it, lift first, test the plumbing, get the final elevation survey and the engineer's letter, then start drywall and tile. Put the permit, letter, test result and warranty transfer form in the listing file.</li>
+</ol>
+
+<p>My recommendation on House A is to offer $175,000 and walk above $175,339. In Texas, a seller who refuses still has to disclose the known settlement to the next buyer, and your $1,350 is the cheapest loss available. If the house is already yours and the numbers have turned, compare finishing with selling unrepaired in the <a href="/blog/house-flip-as-is-sale-vs-rehab-comparison-excel">as is sale vs rehab comparison</a>.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> already carries the parts of the deal this finding disturbs: a line-item rehab budget, a holding cost calculator for the rehab phase and the all-in cost. Enter the foundation lines as their own rehab item, leave out the added days line, put those days in the holding period instead so they are not counted twice, and see what the corner does to your capital before you send the counter. It does not read a floor survey for you, so keep the Survey tab beside it.</p>`,
+  },
+  {
     slug: 'contractor-general-liability-premium-audit-calculator-excel',
     title: 'Contractor General Liability Premium Audit Calculator in Excel: Price the Bill Before the Auditor Does',
     metaTitle: 'General Liability Premium Audit Calculator | SheetCraft',
