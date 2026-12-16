@@ -16,6 +16,159 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-termite-damage-repair-cost-calculator-excel',
+    title: 'House Flip Termite Damage Repair Cost Calculator Excel: The Treatment Is the Small Bill',
+    metaTitle: 'Termite Damage Repair Cost Calculator Excel | SheetCraft',
+    metaDescription: 'House flip termite damage repair cost calculator in Excel: price the hidden framing in three cases, the $850 look behind the wall and the 90 day report.',
+    targetKeyword: 'house flip termite damage repair cost calculator Excel',
+    secondaryKeywords: ['hidden termite damage repair cost', 'wood destroying insect report', 'NPMA-33 90 days', 'termite inspection FHA VA loan', 'termite treatment transfer house flip'],
+    excerpt: 'The pest company quotes $1,450 to treat the termites. The framing behind the wall runs from $4,394 to $26,254 in this example. Price the three cases, decide whether to open the wall before your deadline, and keep the paperwork your buyer\'s lender will want.',
+    publishedAt: '2026-12-16',
+    readTime: 12,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-termite-damage-repair-cost-calculator-excel.png',
+    imageAlt: 'Opened wall of an old house with termite mud tubes on hollowed studs and sill plate, new lumber fastened beside them, an awl and pry bar on the floor',
+    content: `<p>The pest company finds mud tubes on the rear foundation wall of a 1956 crawl space ranch and quotes $1,450 to treat it. Your agent asks the seller for $1,450 and everyone moves on. A house flip termite damage repair cost calculator in Excel exists for the bill nobody quoted: the sill, joists and studs behind that wall. In the example below, the smallest plausible framing repair costs $4,394, three times the treatment, and the largest costs $26,254.</p>
+
+<p>The example is a house near Evansville, Indiana, under contract at $140,000, with a resale value of $239,000. Its prices, quantities and probabilities are my assumptions, so replace them with your bids. The inspection, lending and contract rules come from published documents, named where they are used.</p>
+
+<h2>The termite report does not price the damage</h2>
+
+<p>The inspection often arrives on Form NPMA-33, the National Pest Management Association's Wood Destroying Insect Inspection Report. Some states require their own version. The NPMA form says, above the recommendations, "This is not a structural damage report." It adds that once visible evidence is checked, "some degree of damage, including hidden damage, may be present," and it sends you to "a qualified structural professional."</p>
+
+<p>The association's instructions to inspectors are blunter: "The inspector is not a damage expert," and the inspector "should not distinguish between structural and cosmetic damage." So a line reading "visible damage, rear sill" could mean a scarred surface or a sill you can push a screwdriver through. The report will not tell you which.</p>
+
+<p>Read Section IV first. It lists what the inspector could not see. Under the form's own terms, a crawl space with less than 24 inches between the joists and the soil may be deemed inaccessible, and nothing behind wall coverings, floor coverings or insulation is opened. On the example house, Section IV lists the rear third of the crawl space, which is where the tubes are. The damage estimate has to start there.</p>
+
+<h2>Price the hidden framing as three cases</h2>
+
+<p>You cannot write one honest number for a wall you have not opened. A flat contingency hides the problem: 10 percent of this $41,000 rehab is $4,100, which does not cover even the smallest case. Price three physical outcomes instead. Local means one 8 foot section of sill. One wall means 24 feet of the rear wall. Two walls means the damage turned the corner and reached the kitchen floor.</p>
+
+<table>
+<thead><tr><th>Line</th><th>Unit price</th><th>Local</th><th>One wall</th><th>Two walls</th></tr></thead>
+<tbody>
+<tr><td>Shoring, per ft of wall</td><td>$45</td><td>10 = $450</td><td>28 = $1,260</td><td>56 = $2,520</td></tr>
+<tr><td>Sill and rim replaced, per ft</td><td>$110</td><td>8 = $880</td><td>24 = $2,640</td><td>52 = $5,720</td></tr>
+<tr><td>Joists sistered, each</td><td>$240</td><td>3 = $720</td><td>9 = $2,160</td><td>20 = $4,800</td></tr>
+<tr><td>Studs replaced or sistered, each</td><td>$75</td><td>4 = $300</td><td>12 = $900</td><td>26 = $1,950</td></tr>
+<tr><td>Subfloor, per sq ft</td><td>$11</td><td>24 = $264</td><td>96 = $1,056</td><td>260 = $2,860</td></tr>
+<tr><td>Siding and sheathing opened and closed, per ft</td><td>$48</td><td>8 = $384</td><td>24 = $1,152</td><td>52 = $2,496</td></tr>
+<tr><td>Interior finish beyond the planned rehab, per sq ft</td><td>$8</td><td>40 = $320</td><td>160 = $1,280</td><td>420 = $3,360</td></tr>
+<tr><td>Engineer's site visit and letter</td><td>$600</td><td>1 = $600</td><td>1 = $600</td><td>1 = $600</td></tr>
+<tr><td>Permit</td><td>$200</td><td>1 = $200</td><td>1 = $200</td><td>1 = $200</td></tr>
+<tr><td>Added days</td><td>$92</td><td>3 = $276</td><td>9 = $828</td><td>19 = $1,748</td></tr>
+<tr><td>Framing repair total</td><td></td><td>$4,394</td><td>$12,076</td><td>$26,254</td></tr>
+<tr><td>Probability</td><td></td><td>50 percent</td><td>35 percent</td><td>15 percent</td></tr>
+</tbody>
+</table>
+
+<p>On a Scope tab, put the unit prices in B5:B14, only the quantities in C5:E14 and the probabilities in C16:E16. The table above prints each quantity with its dollar result so you can check your sheet. Then add:</p>
+
+<ul>
+<li><code>=SUMPRODUCT($B$5:$B$14,C5:C14)</code> in C15, filled across to E15, totals each case.</li>
+<li><code>=IF(ROUND(SUM(C16:E16),4)=1,"OK","CHECK ODDS")</code> in F16 stops you from using probabilities that do not add to 100 percent.</li>
+<li><code>=SUMPRODUCT(C15:E15,C16:E16)</code> in B18 gives the weighted framing cost, $10,361.70 here.</li>
+</ul>
+
+<p>The weighted cost is about seven times the treatment quote. The most likely case, at $4,394, is also the least useful one for planning, because the two walls case carries 38 percent of the weighted cost on 15 percent odds. If you budget for what will probably happen, you are short $7,682 or $21,860 half the time.</p>
+
+<p>The larger cases are not exotic. The Journal of Light Construction published a Maryland job where a disintegrating book on a living room shelf was the first sign. Once the drywall came off, the contractor compared the rim joist, top plates, sill plates and window headers to papier-mâché, and about 20 feet of first floor wall had to be replaced.</p>
+
+<h2>Pay to open the wall before your deadline</h2>
+
+<p>For an assumed $850, a framing contractor and an engineer can spend half a day in the crawl space, probe the sill and joist ends with an awl, and open two small sections of wall. You need the seller's written permission, and you should offer to patch. The reason to spend the money is easy to get wrong, so put both choices on a Decision tab.</p>
+
+<p>The inputs sit in column B: $26,235 in B3 is the profit on this deal with no termite finding. B4 holds $1,725 for treatment, transfer of the pest agreement and a new report at resale. B5 is the $850 visit, B6 is the most this seller will credit ($9,000), B7 is the lowest profit you accept ($15,000), and B8 is the treatment quote. Cases run across C to E, in the same order as the Scope tab.</p>
+
+<ul>
+<li><code>=$B$3-$B$4+$B$8-Scope!C15</code> in C10 is your profit if you take the treatment credit and open nothing.</li>
+<li><code>=$B$3-$B$4-$B$5+MIN($B$6,$B$8+Scope!C15)-Scope!C15</code> in C11 is your profit if you open first and get a credit for what you can document, up to the seller's limit.</li>
+<li><code>=IF(C11&lt;$B$7,-$B$5,C11)</code> in C12 walks away when that profit is too thin, at the cost of the visit.</li>
+<li><code>=SUMPRODUCT(C12:E12,Scope!C16:E16)</code> in B12 weighs the result. Use the same formula on rows 10 and 11 for B10 and B11.</li>
+</ul>
+
+<table>
+<thead><tr><th>Outcome</th><th>Local</th><th>One wall</th><th>Two walls</th><th>Weighted</th></tr></thead>
+<tbody>
+<tr><td>Treatment credit only</td><td>$21,566</td><td>$13,884</td><td>-$294</td><td>$15,598</td></tr>
+<tr><td>Open first, buy in every case</td><td>$25,110</td><td>$20,584</td><td>$6,406</td><td>$20,720</td></tr>
+<tr><td>Open first, walk below $15,000</td><td>$25,110</td><td>$20,584</td><td>-$850</td><td>$19,632</td></tr>
+</tbody>
+</table>
+
+<p>The visit is worth about $4,034 after its own cost. Look at where that comes from. In the worst case you lose $850 by walking, against $294 by buying blind, so avoiding the disaster does not pay for the visit by itself. The gain comes from the two ordinary cases, where photos and an engineer's letter turn a $1,450 credit into $5,844 or $9,000.</p>
+
+<p>The table also shows that walking lowers the weighted figure by $1,088, since a $6,406 profit beats an $850 loss. I would still walk. That profit has to cover four months of work and every later surprise in a house whose framing has already surprised you once, and the same cash can go into the next deal.</p>
+
+<p>With these numbers the visit pays unless you are more than 82 percent sure there is nothing behind the wall, which is a hard position to hold when the report already says visible damage. It stops paying if the seller refuses any credit beyond the treatment, so ask your agent that question before you schedule it. The same logic applies to a buried drain, covered in the <a href="/blog/house-flip-sewer-scope-repair-contingency-calculator-excel">sewer scope repair contingency calculator</a>. If the probe finds settlement as well as insects, run the <a href="/blog/house-flip-foundation-repair-cost-calculator-excel">foundation repair cost calculator</a> before you send one combined counter.</p>
+
+<h2>What each buyer's loan requires at resale</h2>
+
+<p>You will often hear that every buyer's loan needs a clear termite letter. The rules are narrower than that, and they differ by loan:</p>
+
+<table>
+<thead><tr><th>Buyer's loan</th><th>What triggers the pest inspection</th><th>What has to be shown</th></tr></thead>
+<tbody>
+<tr><td>FHA (Handbook 4000.1)</td><td>The appraiser sees evidence of infestation or is notified of it, "including a prior treatment"</td><td>The lender must confirm the property is free of wood destroying insects and organisms, with evidence of any required treatment</td></tr>
+<tr><td>VA</td><td>The location. VA lists whole states, Indiana among them, and selected counties in others. Elsewhere, only issues noted in the appraisal</td><td>Wood destroying insect information, considered before VA issues its notice of value</td></tr>
+<tr><td>Conventional (Fannie Mae B4-1.3-06)</td><td>The appraisal indicates evidence of infestation</td><td>Evidence that the condition was corrected, or a professional report that it "does not pose any threat of structural damage"</td></tr>
+</tbody>
+</table>
+
+<p>The FHA row surprises flippers. Disclosing that you treated the house can count as that notification, so plan on an inspection for any FHA buyer even when the work was perfect. Hiding it is not an option. Seller disclosure forms ask: the statutory Texas notice, for example, has separate lines for active termites, damage needing repair, previous damage and previous treatment.</p>
+
+<p>A fully repaired house may also never get the clean checkbox again. The association's instructions say the "no visible evidence" box should not be checked if there is any evidence, "past or present." An old scar on a sound joist counts. What changes the recommendation is paper. If old evidence is visible and nobody can document a treatment by a licensed company, the inspector is told to recommend treating. If treatment is documented and the house is under a current service agreement, that push to treat again goes away. Keep the treatment invoice, the diagram and the agreement together, because they are what the next inspector will ask for.</p>
+
+<h2>The purchase report will be too old to use</h2>
+
+<p>Form NPMA-33 also says the report is invalid for securing a mortgage or settling a transfer "if not used within ninety (90) days from the date of inspection." On a Dates tab, put the inspection date in B3 and the buyer's expected closing date in B6:</p>
+
+<ul>
+<li><code>=B3+90</code> in B4 is the last day the report can be used.</li>
+<li><code>=IF(B6&gt;B4,"ORDER NEW REPORT","STILL USABLE")</code> in B7 tells you whether to budget another one.</li>
+<li><code>=B6-90</code> in B8 is the earliest date to have the new inspection done.</li>
+</ul>
+
+<p>For the example, an inspection on January 8, 2027 expires on April 8. You buy on January 28 and hold for 120 days, so your buyer closes on May 28, when the report is 140 days old. The new one cannot be dated before February 27. Order it after the framing repair and the treatment are finished, so it describes the house you are selling. If the sale is likely to drag, wait until you have a buyer under contract.</p>
+
+<h2>Do the work in the order the paperwork needs</h2>
+
+<p>Four sequencing mistakes cost money after the repair itself is done correctly. The amounts use the one wall case and $92 per day of holding cost:</p>
+
+<table>
+<thead><tr><th>Mistake</th><th>What you pay again</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Soil treated, then trenched or regraded</td><td>Partial retreatment where the soil was disturbed</td><td>$550</td></tr>
+<tr><td>Wall closed before the pest company, inspector and engineer see it</td><td>Interior finish, siding and 5 days</td><td>$2,892</td></tr>
+<tr><td>Pest agreement lapsed before the sale</td><td>New treatment and 7 days</td><td>$2,094</td></tr>
+<tr><td>Purchase report offered to the buyer's lender</td><td>New report and 5 days</td><td>$585</td></tr>
+</tbody>
+</table>
+
+<p>The soil line comes from the product label. The federal label for Termidor SC, one such termiticide, allows retreatment only where there is clear evidence of termites returning, of the product breaking down, or of "disruption of the treated zone(s) because of construction, excavation, or landscaping." Your new sewer line and rear yard grading are exactly that disruption. If live termites are active now, ask the company whether it wants to treat at once and return after the digging, and get the second visit priced in the first contract.</p>
+
+<p>The wall line comes from the pest agreement. One Florida company's published terms require the customer to let it inspect termite activity and related damage "before the affected area is altered, destroyed or repaired." They also exclude damage from activity that existed before the first treatment, charge $150 to transfer the agreement to a new owner, and require written approval of the transfer. Georgia makes every contract state at the top whether it covers retreatment only or damage repair as well. Find that sentence before you put "termite warranty" in a listing. Under either type, expect the damage already in your walls to stay your bill.</p>
+
+<p>A workable order for this house is:</p>
+
+<ol>
+<li>Pest company inspects and photographs the damage before demolition, and signs off on the plan.</li>
+<li>Shore the wall, open it until you reach sound wood on both sides, and fix the moisture or soil contact that brought the insects in. If the cavity is wet, check the <a href="/blog/house-flip-mold-remediation-cost-calculator-excel">mold remediation cost calculator</a> before you close it.</li>
+<li>Engineer writes the repair detail, the framing goes in, and the city inspects it open. Add the review days to the <a href="/blog/house-flip-permit-cost-and-timeline-tracker-excel">permit timeline tracker</a>.</li>
+<li>Finish trenching, plumbing and grading.</li>
+<li>Soil treatment, with an invoice and a diagram of the treated areas.</li>
+<li>Insulation, drywall, siding, then the new report inside the 90 day window.</li>
+</ol>
+
+<h2>What to do with the $1,450 quote</h2>
+
+<p>Treat it as a deposit on information. On this house I would spend the $850, with the seller's permission, before the inspection deadline. If the damage is local, ask for $5,844, which is the treatment plus the documented repair. If it is the whole wall, ask for the seller's $9,000 and buy, because $20,584 of projected profit still clears the $15,000 floor. If it has turned the corner, walk: the full credit would leave $6,406 for four months of work, before anything else goes wrong.</p>
+
+<p>If the seller will not let you open anything, price the house as if the weighted case were certain. That is $10,362 of framing plus $1,725 of treatment and paperwork, or $12,087. A seller who wants to pay less than that can allow two small holes in the wall. If you already own the house and your own buyer's inspector finds the tubes, the <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">buyer inspection repair credit calculator</a> compares fixing with crediting.</p>
+
+<p>Then put the case you documented into the rest of the deal. The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> has a line-item rehab budget, a holding cost calculator for the rehab phase and a comparison of up to three deals. Enter shoring, sill, joists and finishes as their own rehab lines, and load the Local, One wall and Two walls versions as three deals to see what each does to your capital. Leave out the added days line and extend the holding period instead, so those days are counted once. It does not read a termite report or weigh the odds for you, so keep the Scope and Decision tabs next to it.</p>`,
+  },
+  {
     slug: 'house-flip-foundation-repair-cost-calculator-excel',
     title: 'House Flip Foundation Repair Cost Calculator in Excel: Test the Survey Before You Price the Piers',
     metaTitle: 'House Flip Foundation Repair Calculator | SheetCraft',
