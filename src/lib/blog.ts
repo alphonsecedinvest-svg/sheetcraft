@@ -16,6 +16,183 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-radon-mitigation-cost-calculator-excel',
+    title: 'House Flip Radon Mitigation Cost Calculator Excel: Test First',
+    metaTitle: 'House Flip Radon Mitigation Cost Calculator | SheetCraft',
+    metaDescription: 'House flip radon mitigation cost calculator in Excel: compare testing before demo with a buyer finding it, and decide whether to fix or give a credit.',
+    targetKeyword: 'house flip radon mitigation cost calculator Excel',
+    secondaryKeywords: ['radon mitigation cost house flip', 'radon test before selling a house', 'radon credit to buyer at closing', 'radon system cost during renovation', 'post-mitigation radon test timing'],
+    excerpt: 'A radon system costs $1,350 with the walls open and $2,245 once the basement is finished. This sheet compares testing before demo with waiting for the buyer, then counts the days to closing to decide between a repair and a credit.',
+    publishedAt: '2026-12-17',
+    readTime: 13,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-radon-mitigation-cost-calculator-excel.png',
+    imageAlt: 'Two contractors setting a white vent pipe through a basement slab between open stud walls during a renovation',
+    content: `<p>Your buyer's inspector leaves a radon monitor in the basement you finished six weeks ago, and it reads 6.8. Closing is 26 days out. The repair that would have cost $1,350 with the walls open now costs $2,245 with patching and a retest, and the buyer has a reason to leave. A house flip radon mitigation cost calculator in Excel should answer one question before demo day: is it cheaper to test now, or to let the buyer find it?</p>
+
+<p>The example is a 1964 ranch with a full basement in Peoria, Illinois. I picked Illinois because its radon rules are written down in detail. Prices, days and odds are my assumptions unless a source is named, so replace them with your bids. The Illinois statutes and rules quoted here come from archived 2023 and 2024 copies of the state's own pages. Check the current text, or your own state's, before you rely on them.</p>
+
+<h2>You cannot test during the rehab</h2>
+
+<p>Most flippers who think about radon at all plan to test "at some point during the job." The Illinois measurement rule, 32 Ill. Adm. Code 422.130, says radon measurements of any duration "shall not be made during renovation of a building," and names structural and HVAC work in particular. The agency's note gives the alternative: measure before the renovation, and again immediately after it is complete.</p>
+
+<p>The reason is practical. A short test runs at least 48 hours, with windows and outside doors closed from 12 hours before the start until the end. A house with a dumpster crew walking through it cannot meet that. An empty house can, but the same rule wants the heating or cooling running in the normal range, around 72 degrees, so the utilities have to be on.</p>
+
+<p>That leaves two openings: between contract and demo day, and between the last trade and the listing. EPA's guide for home buyers and sellers favors the first one if you are finishing a basement. It says to test before and after the project, and that a system is generally less expensive to install before or during renovations than afterwards.</p>
+
+<p>The second test is not a formality. New windows, air sealing and a new furnace change how the house breathes. An Oak Ridge National Laboratory study of homes weatherized in 2010 and 2011 found radon up 22 percent on average at the lowest living level. The 2020 follow-up, where crews added ventilation, ground covers and sealed sump lids, found no significant change there, but it warned that basements have more potential to rise than first floors. If you tighten the house and finish the basement, seal the sump and cover bare soil in the same scope.</p>
+
+<h2>Price the same system twice</h2>
+
+<p>The usual fix is a pipe through the slab and a fan that pulls soil gas out from under the house. What changes the price is the route. Illinois does not allow the fan in the basement or in any heated space. It has to sit in the attic, in a garage with no living space above, or outside, and the pipe must discharge above the highest eave. While the walls are open, that is a straight run up through a closet. After the drywall and paint, it is either a visible pipe on the siding or a repair bill indoors.</p>
+
+<table>
+<thead><tr><th>Cost line</th><th>Walls open</th><th>House finished</th></tr></thead>
+<tbody>
+<tr><td>System installed by a licensed contractor</td><td>$1,350</td><td>$1,650</td></tr>
+<tr><td>Drywall, paint and flooring repair in the basement</td><td>$0</td><td>$420</td></tr>
+<tr><td>Test after the work</td><td>$175</td><td>$175</td></tr>
+<tr><td>Total</td><td>$1,525</td><td>$2,245</td></tr>
+</tbody>
+</table>
+
+<p>The gap is $720 before anyone counts a day. The state's own mitigation guide still prints a range of $800 to $1,200, but that document is dated May 2009, so get two current bids.</p>
+
+<p>Do not plan on saving the money by doing it yourself. The Illinois licensing rule exempts a person working on "a dwelling in which the person resides." You do not live in the flip. The licensing act allows a civil penalty of up to $5,000 for each offense, and a compliant system carries a state tag with the installer's name and license number, which the next inspector will look for. Other states differ, so call your state radon office before you assume either way.</p>
+
+<h2>Put four policies on one tab</h2>
+
+<p>On a tab named Radon, enter these inputs in column B:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Test before demo</td><td>$175</td></tr>
+<tr><td>B4</td><td>System with walls open</td><td>$1,350</td></tr>
+<tr><td>B5</td><td>System in a finished house</td><td>$1,650</td></tr>
+<tr><td>B6</td><td>Interior repair after the system</td><td>$420</td></tr>
+<tr><td>B7</td><td>Test after the work</td><td>$175</td></tr>
+<tr><td>B8</td><td>Holding cost per day</td><td>$84</td></tr>
+<tr><td>B9</td><td>Days waiting if you fix before listing</td><td>19</td></tr>
+<tr><td>B10</td><td>Chance the buyer leaves over radon</td><td>15%</td></tr>
+<tr><td>B11</td><td>Cost of losing a buyer</td><td>$4,810</td></tr>
+<tr><td>B12</td><td>Odds the house tests high before work</td><td>41%</td></tr>
+<tr><td>B13</td><td>Odds the rehab pushes a low house over 4</td><td>5%</td></tr>
+<tr><td>B14</td><td>Share of buyers who will test</td><td>75%</td></tr>
+<tr><td>B15</td><td>Odds your seller credits the open wall price</td><td>40%</td></tr>
+</tbody>
+</table>
+
+<p>Three inputs need explaining. The 41 percent is the share of tested Illinois homes above the 4.0 action level, a figure the state health department publishes from an Illinois Emergency Management Agency study. Those are homes somebody chose to test, so it is not a random sample. EPA's national estimate is about 1 home in 15. The 19 waiting days are 14 for the contractor to start, then 5 to install, wait, retest and get the report. The cost of losing a buyer is 30 more days at $84, or $2,520, plus a 1 percent price cut on a $229,000 house, or $2,290.</p>
+
+<p>Then build the costs:</p>
+
+<ul>
+<li><code>=B5+B6+B7</code> in B17 is the repair on a finished house, $2,245.</li>
+<li><code>=B17+B8&#42;B9</code> in B18 adds the wait if you find the problem after the rehab and hold the listing until it is fixed, $3,841.</li>
+<li><code>=B17+B10&#42;B11</code> in B19 adds the risk of losing the buyer if their test finds it, $2,966.50.</li>
+<li><code>=B12+(1-B12)&#42;B13</code> in B20 is the chance the finished house is high, 44 percent.</li>
+<li><code>=B14&#42;B20&#42;B19</code> in B22 is the expected cost of saying nothing and waiting for the buyer's test.</li>
+<li><code>=B7+B20&#42;B18</code> in B23 is the cost of testing only when the rehab is done.</li>
+<li><code>=B3+B7+B12&#42;B4+(1-B12)&#42;B13&#42;B18</code> in B24 is the cost of testing before demo and again at the end.</li>
+<li><code>=B24-B12&#42;B15&#42;B4</code> in B25 is the same plan, with the first test done inside your own purchase inspection period.</li>
+</ul>
+
+<table>
+<thead><tr><th>Policy</th><th>House tests low</th><th>House tests high</th><th>Expected cost</th></tr></thead>
+<tbody>
+<tr><td>Wait for the buyer's test</td><td>$0</td><td>$2,245, or $7,055 if the buyer leaves</td><td>$978</td></tr>
+<tr><td>Test only after the rehab</td><td>$175</td><td>$4,016</td><td>$1,863</td></tr>
+<tr><td>Test before demo and after</td><td>$350</td><td>$1,700</td><td>$1,017</td></tr>
+<tr><td>Same, during your purchase inspection</td><td>$350</td><td>$350 to $1,700</td><td>$795</td></tr>
+</tbody>
+</table>
+
+<p>The third row's expected cost includes the rare case where the first test is low and the last one is high, which costs $4,191. Even so, it beats the second row by $846. Testing only at the end is the worst plan on the sheet. You learn about the problem when the repair is at its most expensive, and you pay to wait for the contractor while the house is empty. Listing at once, with the result disclosed and the contractor booked, removes the wait and brings the expected cost down to $1,162. That is still above the third row.</p>
+
+<p>The first row is the uncomfortable one. Waiting for the buyer costs $978 on average against $1,017 for testing twice. On money alone that is a tie. What separates them is the share of buyers who test:</p>
+
+<ul>
+<li><code>=B24/(B20&#42;B19)</code> in B27 returns 78 percent. Above that share, testing before demo is cheaper than waiting.</li>
+<li><code>=B25/(B20&#42;B19)</code> in B28 returns 61 percent. That is the break-even if you test while your own seller can still pay for the result.</li>
+</ul>
+
+<p>My 75 percent is a guess that falls between the two. In Illinois I would lean higher, because the Radon Awareness Act makes the seller hand over a state pamphlet before the buyer is obligated under a contract, and the pamphlet tells the buyer to test. In a state with no such rule and few high readings, the sheet can say the opposite. With the national odds of 1 in 15 in B12, waiting costs $252 and testing twice costs $619.</p>
+
+<p>I would still test there, and not because of the spreadsheet. EPA estimates that radon causes about 21,000 lung cancer deaths a year. The waiting policy looks cheap partly because it includes the 25 percent of buyers who never test, and those families move in without knowing.</p>
+
+<h2>A high result follows the house, not the buyer</h2>
+
+<p>Suppose the buyer's monitor reads 6.8 and they walk. You now hold the report. The Illinois form requires the seller to give the next buyer any test results in the seller's possession that show elevated levels. The seller initials the lines that apply:</p>
+
+<table>
+<thead><tr><th>Your situation</th><th>What the Illinois form says</th></tr></thead>
+<tbody>
+<tr><td>High result, no system</td><td>Line (a): elevated concentrations "are known to be present within the dwelling"</td></tr>
+<tr><td>High result, then a system</td><td>Line (c): "prior elevated radon concentrations have been mitigated or remediated"</td></tr>
+<tr><td>Never tested</td><td>Line (c): "no knowledge of elevated radon concentrations", and line (d): no records</td></tr>
+</tbody>
+</table>
+
+<p>The middle row is the one to aim for. It turns the finding into a solved item with a dated retest behind it. Keep the first result, the contract, the tag number and the retest in one folder, and hand over all of it. The act does not require you to test or to mitigate. It requires you to say what you know.</p>
+
+<p>A high result can also reach the loan. Fannie Mae's Selling Guide, section B4-1.4-08, lists radon gas among the hazards an appraiser must report when they know about them, with the appraisal then made subject to a professional inspection. FHA is different. I searched the Update 18 redline of Handbook 4000.1, last revised in August 2026, and the word radon does not appear in it. An FHA lender may never raise the subject, but the buyer's own inspector still can.</p>
+
+<h2>If the buyer finds it first, count days before dollars</h2>
+
+<p>Once you are under contract, a repair has fixed steps that money does not shorten. EPA says to retest no sooner than 24 hours after the fan starts and within 30 days. The retest itself takes 48 hours, and I allow one day for the report. The 12 hours of closed windows fit inside the 24 hour wait.</p>
+
+<p>Use a Clock tab. Put the closing date in B4 and the date you received the result in B5. Then list the days: 4 to agree on terms in B6, 14 of contractor lead time in B7, and 1, 1, 2 and 1 in B8 to B11 for the install, the wait, the retest and the report.</p>
+
+<ul>
+<li><code>=B5+SUM(B6:B11)</code> in B12 is the day you hold a passing retest.</li>
+<li><code>=B4-B12</code> in B13 is your slack. A negative number is days late.</li>
+<li><code>=B4-B5-B6-SUM(B8:B11)</code> in B14 is the longest contractor lead time that still closes on time.</li>
+<li><code>=Radon!B17+MAX(0,-B13)&#42;Radon!B8</code> in B17 is what fixing costs you, late days included.</li>
+<li><code>=IF(B17&lt;B16,"FIX","CREDIT")</code> in B18 compares that with the credit the buyer wants, which goes in B16.</li>
+</ul>
+
+<p>With a result on March 10, 2027 and closing on April 5, the retest is done on April 2. You have 3 days to spare, and the longest lead time you can accept is 17 days. Against a $2,900 credit request, the answer changes with the contractor's calendar:</p>
+
+<table>
+<thead><tr><th>Contractor lead time</th><th>Closing</th><th>Cost to fix</th><th>Against a $2,900 credit</th></tr></thead>
+<tbody>
+<tr><td>14 days</td><td>3 to spare</td><td>$2,245</td><td>Fix</td></tr>
+<tr><td>17 days</td><td>On the day</td><td>$2,245</td><td>Fix</td></tr>
+<tr><td>21 days</td><td>4 late</td><td>$2,581</td><td>Fix</td></tr>
+<tr><td>25 days</td><td>8 late</td><td>$2,917</td><td>Credit</td></tr>
+<tr><td>28 days</td><td>11 late</td><td>$3,169</td><td>Credit</td></tr>
+</tbody>
+</table>
+
+<p>The credit only wins once you are 8 days late, and that assumes the buyer agrees to extend at all. Before that, fix it, because the repair also leaves you with a clean record if this buyer leaves for some other reason. Call two contractors for dates before you answer the addendum. If the request is part of a longer list, the <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">buyer inspection repair credit calculator</a> shows how much credit the buyer's loan can absorb, and the <a href="/blog/house-flip-resale-appraisal-gap-calculator-excel">resale appraisal gap calculator</a> covers a low value landing in the same week.</p>
+
+<p>A result just over the line is not worth a fight. EPA says that if two short tests average 4.1, there is about a 50 percent chance the true yearly average is below 4. It still tells buyers to fix at 4 or higher, and to consider it between 2 and 4. You can ask whether the house stayed closed and the heat stayed on. If it did, price the system.</p>
+
+<h2>What to put in the mitigation contract</h2>
+
+<p>A low bid may turn out to be a pipe on the sump lid with a fan beside it in the basement. In Illinois, that fails twice. These items come from the state's mitigation standard and its inspection checklist, and they make a good scope in any state:</p>
+
+<ul>
+<li>A suction point through the slab. The sump pit is generally not allowed as the main one, and it needs a sealed cover with a view port.</li>
+<li>Pipe at least 3 inches in diameter, with the fan in the attic, an eligible garage or outside.</li>
+<li>Discharge above the highest eave, at least 10 feet from any window or door that is less than 2 feet below it.</li>
+<li>A pressure gauge on the pipe, with the starting reading marked.</li>
+<li>A written guarantee below 4.0, or a written statement of why there is none. The state standard asks for one or the other.</li>
+<li>A retest by someone other than the installer, 24 hours to 30 days after the fan starts.</li>
+</ul>
+
+<p>If you are opening the slab anyway, bring the radon contractor in before the concrete goes back. The same trench you price in the <a href="/blog/house-flip-sewer-scope-repair-contingency-calculator-excel">sewer scope repair contingency calculator</a> can hold the suction point, and cracks you find while pricing <a href="/blog/house-flip-foundation-repair-cost-calculator-excel">foundation repair</a> need sealing for the system to pull well. Sealing alone is not a fix. EPA says it has not been shown to lower radon significantly or consistently.</p>
+
+<h2>My recommendation</h2>
+
+<p>Test during your purchase inspection, while the house is closed up and your seller can still share the bill. If it reads 4.0 or higher, ask for $1,350 off the price and put the system in with the walls open. Test again when the last trade leaves, while you clean and take photos, so the 48 hours cost you no extra days. Book the first test with the <a href="/blog/house-flip-termite-damage-repair-cost-calculator-excel">termite inspection</a>, since both findings are cheapest to fix before the walls close. Your worst likely bill is $1,700, and you know it before demo starts. If you wait, the same house can hand you $7,055 in the last month of the project.</p>
+
+<p>If you are past demo already, call the radon contractor this week, while a closet wall is still open, and get a price for the interior route.</p>
+
+<p>Then carry the number into the deal. The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> has a line-item rehab budget, purchase and financing inputs, and holding costs during the renovation. Enter the system, the interior repair and both tests as their own rehab lines, and the seller's credit as a lower purchase price. If you are late, extend the holding period and leave the late days out of the rehab lines, so they are counted once. It will not weigh the odds of a high result, so keep the Radon and Clock tabs beside it.</p>`,
+  },
+  {
     slug: 'house-flip-termite-damage-repair-cost-calculator-excel',
     title: 'House Flip Termite Damage Repair Cost Calculator Excel: The Treatment Is the Small Bill',
     metaTitle: 'Termite Damage Repair Cost Calculator Excel | SheetCraft',
