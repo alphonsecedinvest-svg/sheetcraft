@@ -16,6 +16,173 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'contractor-s-corp-reasonable-salary-calculator-excel',
+    title: 'Contractor S Corp Reasonable Salary Calculator Excel: Set the Floor From Your Hours',
+    metaTitle: 'Contractor S Corp Reasonable Salary Calculator | SheetCraft',
+    metaDescription: 'Set your contractor S corp reasonable salary from your hours and BLS wages, test it against 2027 payroll tax and QBI, and stop pricing your own labor at it.',
+    targetKeyword: 'contractor S corp reasonable salary calculator Excel',
+    secondaryKeywords: ['S corp reasonable compensation construction', 'owner salary vs distributions', 'solo 401k S corp salary', 'QBI W-2 wage limit', 'owner labor rate in estimates'],
+    excerpt: 'A low S corp salary saves a remodeler $6,152 a year in 2027 federal tax. Pricing your own field hours at that salary leaves $35,565 out of your bids. Build the floor from your hours and BLS wages, then test it against payroll tax and the QBI deduction.',
+    publishedAt: '2026-12-19',
+    readTime: 14,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/contractor-s-corp-reasonable-salary-calculator-excel.png',
+    imageAlt: 'Hard hat, leather tool belt, carpenter square, thermos, notebook and two coin stacks of different heights on a sawhorse bench in a framed house',
+    content: `<p>Most contractors who run an S corporation picked their salary the same way: a round number low enough to keep payroll tax down, with everything else taken as distributions. A contractor S corp reasonable salary calculator in Excel should not start from that number. It should start from your hours, because the IRS sets the floor from what it would cost to hire someone to do your work, and that same figure is the labor rate your bids should carry for the hours you spend on the job.</p>
+
+<p>The example is a remodeling contractor with two crews, organized as an S corporation with one owner who files jointly with a spouse who has no wages. The company earns $245,000 in 2027 before paying the owner anything. The profit, the hours, and the 25 percent burden rate are my assumptions, so replace them with your own. The tax figures are the 2027 federal amounts published by the IRS and the Social Security Administration. State income tax, state unemployment tax, and workers comp on the owner are left out, because they vary by state and some states let corporate officers opt out of coverage.</p>
+
+<h2>What the low salary actually saves</h2>
+
+<p>The usual argument is 15.3 percent. Every dollar paid as salary carries 7.65 percent of employer payroll tax and 7.65 percent withheld from the employee, up to the 2027 Social Security wage base of $192,300 (SSA). A dollar taken as a distribution carries none of it. Moving $38,000 from salary to distributions saves $5,814 of payroll tax.</p>
+
+<p>The real number is larger, and the reason is the qualified business income deduction. Section 199A(c)(4)(A) excludes reasonable compensation paid to the owner from qualified business income, so every dollar you pay yourself as salary is a dollar that cannot earn the 20 percent deduction. The deduction is now permanent: Public Law 119-21 (July 2025) replaced the 2025 sunset with a minimum deduction rule. Run both effects together, hold the retirement contribution equal at $35,500 a year, and the $40,000 salary costs $25,728 of federal tax against $31,879 at $78,000. The low salary saves $6,152 a year, not $5,814.</p>
+
+<p>So the savings are real. On the tax line alone, and below the income threshold covered further down, the low salary wins. Its costs sit in two other places: what the IRS can do with it, and what it does to your estimates.</p>
+
+<h3>The retirement argument is weaker than it sounds</h3>
+
+<p>You will read that a low salary caps your retirement contributions. That depends on the plan. In a one-participant 401(k), the IRS lets the owner defer up to 100 percent of compensation up to the annual limit, which is $25,500 for 2027 (Notice 2026-66), plus an employer contribution of up to 25 percent of compensation. At a $40,000 salary that is $25,500 plus $10,000, or $35,500 a year. The low salary only bites if you want to save more than that.</p>
+
+<p>A SEP-IRA is different. It allows no elective deferrals, only the employer's 25 percent. At $40,000 of salary your SEP tops out at $10,000. At $78,000 it is $19,500. If your accountant set you up with a SEP years ago and you want to put away $30,000 a year, the salary is what blocks you, and switching to a solo 401(k) fixes it without touching payroll.</p>
+
+<table>
+<thead><tr><th>2027 federal, profit before owner pay $245,000, target savings $45,000</th><th>Salary $40,000</th><th>Salary $78,000</th><th>Salary $120,000</th></tr></thead>
+<tbody>
+<tr><td>Employer payroll tax (incl. $42 FUTA)</td><td>$3,102</td><td>$6,009</td><td>$9,222</td></tr>
+<tr><td>Employee payroll tax</td><td>$3,060</td><td>$5,967</td><td>$9,180</td></tr>
+<tr><td>Into the solo 401(k)</td><td>$35,500</td><td>$45,000</td><td>$45,000</td></tr>
+<tr><td>S corp income on the K-1</td><td>$191,898</td><td>$141,491</td><td>$96,278</td></tr>
+<tr><td>QBI deduction</td><td>$34,640</td><td>$28,298</td><td>$19,256</td></tr>
+<tr><td>Federal income tax</td><td>$19,566</td><td>$18,231</td><td>$19,514</td></tr>
+<tr><td>Total federal tax</td><td>$25,728</td><td>$30,207</td><td>$37,916</td></tr>
+<tr><td>Against the replacement floor ($77,992)</td><td>BELOW FLOOR</td><td>OK</td><td>OK</td></tr>
+</tbody>
+</table>
+
+<p>With the $45,000 savings target, the $40,000 salary can only reach $35,500, so the middle column shelters $9,500 more and the tax gap narrows to $4,480. The $120,000 column shows the other side: past the floor, every extra salary dollar costs payroll tax and QBI deduction and buys nothing.</p>
+
+<h2>Where the IRS gets its number</h2>
+
+<p>The IRS states the rule plainly on its page on S corporation compensation: an S corporation must pay reasonable compensation to a shareholder-employee for services before it makes non-wage distributions, and the IRS can reclassify distributions as wages. The test it describes looks at the source of gross receipts. Receipts produced by your crews and your equipment can come out as distributions. Receipts produced by your own work, including the management work that keeps the crews producing, are wages.</p>
+
+<p>The case the IRS cites for how the amount is set is <em>David E. Watson, P.C. v. United States</em>, 668 F.3d 1008 (8th Cir. 2012). Watson, a CPA, paid himself $24,000 a year through his S corporation in 2002 and 2003 and took $203,651 and $175,470 in distributions. The government's expert started from what a non-owner director at a firm that size earned, about $70,000, raised it by 33 percent because Watson billed at owner rates, and arrived at $91,044. The district court adopted that figure and entered a judgment of $23,431.23 in unpaid employment taxes, penalties, and interest. The Eighth Circuit affirmed.</p>
+
+<p>Nobody asked what Watson wanted to earn or what his partners had agreed to. The expert priced the job at what it would cost to buy, and you can run the same calculation on your own work before an examiner does.</p>
+
+<h2>Build the floor from your hours</h2>
+
+<p>The Owner Hours tab lists what you actually do, how many hours a year you spend on each, and the market wage for each role. The wages below are national medians from the Bureau of Labor Statistics Occupational Employment and Wage Statistics survey for May 2025, pulled from the BLS data service. If you work in a high-cost metro, use the state or metro figure from the same survey instead.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Role (BLS occupation)</th><th>Hours (B)</th><th>Median hourly (C)</th><th>Replacement cost (D)</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>Run jobs in the field (first-line supervisors of construction trades, 47-1011)</td><td>1,250</td><td>$38.42</td><td>$48,025</td></tr>
+<tr><td>6</td><td>Estimate and sell (cost estimators, 13-1051)</td><td>550</td><td>$37.86</td><td>$20,823</td></tr>
+<tr><td>7</td><td>Office and books (secretaries and administrative assistants, 43-6014)</td><td>400</td><td>$22.86</td><td>$9,144</td></tr>
+<tr><td>8</td><td>Total</td><td>2,200</td><td></td><td>$77,992</td></tr>
+</tbody>
+</table>
+
+<p>Each row is <code>=B5&#42;C5</code> in D5, copied down, and the floor is <code>=SUM(D5:D7)</code> in D8. For this owner the floor is $77,992. It is the lowest salary you can explain line by line with published data, which is what the IRS factor list asks about: duties, time devoted, and what comparable businesses pay for similar services.</p>
+
+<p>Three things make the table hold up:</p>
+<ul>
+<li>Count hours from your calendar and your job logs. A week of logged time per quarter is enough to split the year, and the split matters because field supervision carries the higher wage.</li>
+<li>Pick the occupation that matches the work. Running a crew is supervision. Swinging a hammer next to the crew is the carpenter wage, $29.12 median in the same survey.</li>
+<li>Write the table down in January, sign it as a board resolution, and keep it with the payroll records. The IRS list includes compensation agreements and the use of a formula. You will have both.</li>
+</ul>
+
+<h2>Wire the salary test</h2>
+
+<p>The Salary Test tab puts three or four candidate salaries side by side in row 11, columns C through F, and computes everything below them. Inputs sit in column B: profit before owner pay in B3, other W-2 payroll in B4, your retirement savings target in B5, the 2027 wage base of $192,300 in B6, the 2027 joint QBI threshold of $416,600 in B7, the 2027 joint standard deduction of $33,200 in B8, and FUTA of $42 in B9. FUTA is 6.0 percent on the first $7,000 of wages, less a credit of up to 5.4 percent for state unemployment tax paid in full, which leaves 0.6 percent.</p>
+
+<p>Employer payroll tax in C12: <code>=0.062&#42;MIN(C11,$B$6)+0.0145&#42;C11+$B$9</code>. The MIN caps the Social Security piece at the wage base. Medicare has no cap.</p>
+
+<p>Your 401(k) deferral in C13: <code>=MIN(25500,C11,$B$5)</code>. The deferral cannot exceed your salary or the $25,500 limit.</p>
+
+<p>The employer contribution in C14: <code>=MAX(0,MIN(0.25&#42;C11,$B$5-C13))</code>. This is the row where a low salary shows up as a ceiling.</p>
+
+<p>The K-1 income in C15: <code>=$B$3-C11-C12-C14</code>. Salary, the employer's payroll tax, and the employer's 401(k) contribution are all deductible to the S corporation. What is left passes through.</p>
+
+<p>Taxable income before the QBI deduction in C16: <code>=C11-C13+C15-$B$8</code>.</p>
+
+<p>The QBI deduction in C17 is the one long formula in the sheet, because it has to handle the threshold and the phase-in:</p>
+
+<p><code>=MIN(0.2&#42;C16,IF(C16&lt;=$B$7,0.2&#42;C15,IF(C16&gt;=$B$7+150000,MIN(0.2&#42;C15,0.5&#42;(C11+$B$4)),0.2&#42;C15-MAX(0,0.2&#42;C15-0.5&#42;(C11+$B$4))&#42;(C16-$B$7)/150000)))</code></p>
+
+<p>Below the threshold you get 20 percent of the K-1 income. Above the threshold plus the $150,000 joint phase-in range, the deduction is capped at 50 percent of W-2 wages under section 199A(b)(2). In between, the cap phases in. The outer MIN applies the overall limit of 20 percent of taxable income. If your company owns a lot of equipment, section 199A(b)(2) also offers 25 percent of W-2 wages plus 2.5 percent of the unadjusted basis of qualified property; add that branch if it gives you more.</p>
+
+<p>Federal income tax in C18 reads the 2027 joint brackets from Rev. Proc. 2026-35, stored in H3:J9 as the bottom of each bracket, its rate, and the tax on income below it: <code>=VLOOKUP(C16-C17,$H$3:$J$9,3,TRUE)+(C16-C17-VLOOKUP(C16-C17,$H$3:$H$9,1,TRUE))&#42;VLOOKUP(C16-C17,$H$3:$I$9,2,TRUE)</code>.</p>
+
+<p>Employee payroll tax in C19 is <code>=0.062&#42;MIN(C11,$B$6)+0.0145&#42;C11</code>, total federal tax in C20 is <code>=C12+C18+C19</code>, and the money going into the 401(k) in C21 is <code>=C13+C14</code>. The last row is the one that matters before you file anything. In C22: <code>=IF(C11&lt;'Owner Hours'!$D$8,"BELOW FLOOR","OK")</code>.</p>
+
+<h2>The cost that never shows on a tax return</h2>
+
+<p>If your estimates take labor rates from payroll, your own hours go in at your salary: $40,000 over 2,200 hours is $18.18 an hour, $19.57 with the employer's 7.65 percent, which is <code>=B12/B8&#42;1.0765</code> in B13 of the Owner Hours tab, with the salary in B12.</p>
+
+<p>The supervisor you would hire to replace yourself in the field costs the $38.42 median plus burden. At an assumed 25 percent for payroll tax, workers comp, and benefits, the loaded rate in E5 is <code>=C5&#42;(1+$C$10)</code>, with the burden in C10, which gives $48.03. Work out your own burden with the <a href="/blog/construction-labor-burden-rate-calculator-excel">labor burden rate calculator</a> instead of using mine.</p>
+
+<table>
+<thead><tr><th>Owner field labor in estimates</th><th>At the $40,000 salary rate</th><th>At the market replacement rate</th><th>Missing from the bid</th></tr></thead>
+<tbody>
+<tr><td>Loaded hourly rate</td><td>$19.57</td><td>$48.03</td><td>$28.45</td></tr>
+<tr><td>One bathroom remodel, 80 owner field hours</td><td>$1,566</td><td>$3,842</td><td>$2,276</td></tr>
+<tr><td>A year of field work, 1,250 hours</td><td>$24,466</td><td>$60,031</td><td>$35,565</td></tr>
+</tbody>
+</table>
+
+<p>The yearly gap in B14 is <code>=(E5-B13)&#42;B5</code>, or $35,565. Compare it with the tax result. The low salary saves $6,152 a year in federal tax. Pricing your own field hours at that salary leaves $35,565 a year out of your bids before markup, almost six times as much.</p>
+
+<p>That money does not vanish, which is why owners miss it. It comes back as profit, so the company looks like it earns a healthy margin. But part of that margin is your supervision wage, paid to you as a distribution. Two things follow. You win some jobs at prices that would lose money if you hired a supervisor to run them, which is exactly the move you need to make to grow. And your bid results are distorted: if you track <a href="/blog/contractor-bid-hit-rate-tracker-excel">your bid hit rate</a> by category, the categories where you win cheaply are the ones that depend most on your own unpaid hours.</p>
+
+<p>Keep the two numbers separate on purpose. The estimate carries your field hours at the market loaded rate, $48.03 here, whatever you pay yourself. Your estimating and office hours belong in overhead, spread over jobs the way the <a href="/blog/construction-overhead-allocation-by-job-excel">overhead allocation by job</a> article sets it up. Your salary on payroll is a tax decision, bounded below by the floor. Both come out of the same Owner Hours tab.</p>
+
+<h2>Above the threshold, the minimum salary loses money</h2>
+
+<p>Everything above assumes taxable income under the 2027 joint threshold of $416,600, where the QBI deduction ignores wages. Past $566,600 (the threshold plus the $150,000 phase-in range), the deduction for a business like yours cannot exceed 50 percent of the W-2 wages the business paid. Construction is not a specified service trade, so you keep the deduction, but only up to that cap.</p>
+
+<p>The cap counts all W-2 wages, the crew's included, under section 199A(b)(4)(A). A contractor who self-performs with a $600,000 payroll has a $300,000 cap and will rarely hit it. The owner who gets caught is the general contractor who subs out the work: big profit, small payroll.</p>
+
+<p>Take a GC that earns $900,000 before owner pay, subs out all field work, and pays one project coordinator $85,000. The owner works 2,200 hours as a construction manager, a $55.28 median in the same BLS survey, so the floor is $121,616. No retirement contributions, to keep the effect visible.</p>
+
+<table>
+<thead><tr><th>2027 federal, profit before owner pay $900,000, other W-2 $85,000</th><th>Salary $90,000</th><th>Salary $121,616 (floor)</th><th>Salary $192,200</th><th>Salary $250,000</th></tr></thead>
+<tbody>
+<tr><td>Payroll tax, both halves, plus FUTA</td><td>$13,812</td><td>$18,649</td><td>$29,449</td><td>$31,137</td></tr>
+<tr><td>20 percent of K-1 income</td><td>$160,615</td><td>$153,808</td><td>$138,611</td><td>$126,882</td></tr>
+<tr><td>50 percent of all W-2 wages</td><td>$87,500</td><td>$103,308</td><td>$138,600</td><td>$167,500</td></tr>
+<tr><td>QBI deduction allowed</td><td>$87,500</td><td>$103,308</td><td>$138,600</td><td>$126,882</td></tr>
+<tr><td>Federal income tax</td><td>$205,844</td><td>$199,464</td><td>$185,222</td><td>$189,028</td></tr>
+<tr><td>Total federal tax</td><td>$219,656</td><td>$218,113</td><td>$214,671</td><td>$220,165</td></tr>
+</tbody>
+</table>
+
+<p>At $90,000 the wage cap throws away $73,115 of deduction. Raising the salary to $192,200, where the two caps meet, costs $15,637 more in payroll tax and saves $20,621 in income tax, a net $4,985 a year. Past that point, each salary dollar lowers the 20 percent side again and the tax climbs back. The <a href="/blog/qbi-deduction-calculator-real-estate">QBI deduction calculator</a> article covers the same deduction for rental owners, where the wage cap works differently because most landlords have no payroll at all.</p>
+
+<p>So for this owner the right salary sits above the floor. Run C17 for a column of salaries in steps of $5,000 and read off where total tax bottoms out. Check it again whenever profit moves, because the best salary moves with it.</p>
+
+<h2>Checklist before the first payroll of the year</h2>
+
+<ol>
+<li>Pull last year's hours by role from your calendar and job logs, and enter them on the Owner Hours tab with the BLS wages for your state.</li>
+<li>Read the floor in D8. That is the lowest salary you will defend.</li>
+<li>Enter next year's expected profit and run three salaries: the floor, your current salary, and one higher.</li>
+<li>If C16 lands above $416,600, add a column at each $5,000 step and find the minimum of row 20.</li>
+<li>Check your plan type. If it is a SEP-IRA and the floor salary will not shelter what you want to save, move to a solo 401(k) before you raise the salary.</li>
+<li>Set the salary at the higher of the floor and the tax minimum, write it into a board resolution with the Owner Hours table attached, and pay it through payroll every pay period.</li>
+<li>Put your field hours into every estimate at the market loaded rate in E5, whatever the payroll number is.</li>
+</ol>
+
+<p>The <a href="/blog/house-flipping-dealer-status-tax-calculator-excel">dealer status article</a> runs the same salary trade-off for a flipper, where the S corporation's job is to take flip profits out of self-employment tax. The logic is the same, and so is the floor: what the work would cost to buy.</p>
+
+<h2>What I would do with this contractor</h2>
+
+<p>Pay $78,000. It costs $4,480 a year more than the $40,000 salary with the savings target, or $6,152 at equal savings, and it ends the argument with the IRS before it starts, because every dollar of it traces to a published wage and a counted hour. Then reprice the bids. Moving 1,250 field hours from $19.57 to $48.03 adds $35,565 a year back into the estimates, which is the real money in this decision.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> is where that second step lives. Add your own field hours to each job's budget as a labor line at the $48.03 loaded rate, log the hours you actually spend as actuals, and the variance column shows the jobs where your time ran over the estimate. The margin tracker then reports profit after your labor is paid at market, which tells you whether the job would still make money with a hired supervisor running it. The template does not compute payroll tax or the QBI deduction; the Salary Test tab above does that part, and it fits on one sheet next to it.</p>`,
+  },
+  {
     slug: 'house-flip-septic-system-replacement-cost-calculator-excel',
     title: 'House Flip Septic System Replacement Cost Calculator Excel: Test the Soil',
     metaTitle: 'House Flip Septic Replacement Cost Calculator | SheetCraft',
