@@ -16,6 +16,181 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-dewatering-cost-calculator-excel',
+    title: 'Construction Dewatering Cost Calculator in Excel: The Pumps Run Until the Deck Is Placed',
+    metaTitle: 'Construction Dewatering Cost Calculator Excel | SheetCraft',
+    metaDescription: 'Construction dewatering cost calculator in Excel: pumps run until the slab resists uplift, 54 calendar days and $69,637, not the 14 days most bids carry.',
+    targetKeyword: 'construction dewatering cost calculator Excel',
+    secondaryKeywords: ['dewatering pump rental cost', 'excavation groundwater control', 'construction general permit dewatering', 'basement uplift buoyancy', 'turbidity monitoring dewatering'],
+    excerpt: 'A basement 4 feet below the water table needs pumps until the first-floor deck is placed, not until the digging ends. Priced in calendar days, the dewatering line is $69,636.80 against $22,868.80 for a 14-day rental quote, and a late steel delivery adds $16,368.80.',
+    publishedAt: '2026-12-20',
+    readTime: 14,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-dewatering-cost-calculator-excel.png',
+    imageAlt: 'Basement excavation with new concrete foundation walls, a submersible pump in a groundwater sump and a hose running to a filter bag on gravel',
+    content: `<p>Most dewatering lines in a bid are priced from the pump rental quote: two pumps, a standby, two weeks, done. A construction dewatering cost calculator in Excel should start somewhere else, from the day the pumps are allowed to stop. On a basement below the water table, that day is not the day the digging ends. It is the day the structure is heavy enough to stay down when the water comes back, and on a typical job that is weeks later.</p>
+
+<p>The example is a three-story mixed-use building in Manchester, New Hampshire, with an 80 by 60 foot full basement. The site disturbs 1.3 acres. The borings show groundwater 7 feet below grade and the bottom of the basement slab sits at 11 feet. The excavation is scheduled to reach the water table on Monday, April 5, 2027. Every price, duration and crew rate below is my assumption for this example, so replace them with your quotes. The rules come from the OSHA excavation standard and the EPA Construction General Permit, cited by part number.</p>
+
+<h2>The pumps stop when the building can hold itself down</h2>
+
+<p>An empty basement is a boat. Once the pumps shut off, the groundwater rises back to its natural level and pushes up on the slab with 62.4 pounds per cubic foot of water above the slab bottom. With the water table at 7 feet and the slab bottom at 11, that is 4 feet of head over 4,800 square feet:</p>
+
+<p><code>=62.4&#42;B3&#42;B4&#42;(B6-B5)</code> returns 1,198,080 pounds of uplift. B3 and B4 hold the footprint, B5 the groundwater depth, B6 the depth of the slab bottom.</p>
+
+<p>Against that, the only thing holding the building down is its own dead weight. Stack the pieces in the order they are built and divide the running total by the uplift. In C11, <code>=SUM($B$11:B11)/$B$8</code>, copied down, gives the safety factor after each step:</p>
+
+<table>
+<thead><tr><th>Row</th><th>Element in place</th><th>Weight (lb)</th><th>Cumulative safety factor</th></tr></thead>
+<tbody>
+<tr><td>11</td><td>8-inch slab, 100 psf</td><td>480,000</td><td>0.40</td></tr>
+<tr><td>12</td><td>12-inch walls, 10 ft high, 280 ft of perimeter</td><td>420,000</td><td>0.75</td></tr>
+<tr><td>13</td><td>Wall footings, 3 ft by 1 ft</td><td>126,000</td><td>0.86</td></tr>
+<tr><td>14</td><td>First-floor deck, 75 psf</td><td>360,000</td><td>1.16</td></tr>
+</tbody>
+</table>
+
+<p>With the slab, walls and footings complete and backfilled, the basement weighs 1,026,000 pounds against 1,198,080 pounds of water pushing up. Shut the pumps off at that point and the structure is at 0.86, lighter than the water it displaces. This simple check ignores friction on the walls and any soil sitting on the footings, which your engineer may count. It also uses a required factor of 1.10 in B7, which is my placeholder. Your structural engineer sets the real one, and the drawings or the specification should say when dewatering may stop. If they do not, ask for it in writing before you price the job, because that sentence sets the length of your pump rental.</p>
+
+<p>The first-floor deck brings the factor to 1.16, so in this example the pumps run until the deck is placed. One more check on the input: the groundwater level in B5 should be the design level from the geotechnical report. A boring taken during a dry fall can read lower, an April excavation in New England often sees higher water than the boring log, and every extra foot of head adds 299,520 pounds of uplift on this footprint.</p>
+
+<h2>Count calendar days, because the pumps do</h2>
+
+<p>The schedule runs in working days. The pumps run 24 hours a day, 7 days a week, and a pump that stops on Saturday floods the hole by Monday. Put the start date in B16 and the phase durations in B18:B23, then let Excel convert:</p>
+
+<ul>
+<li>C18, copied down: <code>=SUM($B$18:B18)</code>, the cumulative working day at the end of each phase.</li>
+<li>D18, copied down: <code>=WORKDAY($B$16-1,C18)</code>, the calendar date that phase finishes. Add a holiday range as the third argument if a holiday falls inside the window.</li>
+<li>B25: <code>=IF(C13>=B7,C22,MAX(C22,C23))</code>, the pump-off working day. If the structure is heavy enough once backfill is complete, the pumps stop at backfill. If not, they run until the deck is placed.</li>
+<li>B26: <code>=WORKDAY(B16-1,B25)</code>, the pump-off date.</li>
+<li>B27: <code>=B26-B16+1</code>, the calendar days of pumping. Format this cell as a number, or the spreadsheet may display it as a date in early 1900.</li>
+</ul>
+
+<table>
+<thead><tr><th>Row</th><th>Phase</th><th>Working days</th><th>Cumulative</th><th>Finishes</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>Excavate below the water table</td><td>5</td><td>5</td><td>Fri Apr 9</td></tr>
+<tr><td>19</td><td>Footings</td><td>6</td><td>11</td><td>Mon Apr 19</td></tr>
+<tr><td>20</td><td>Foundation walls</td><td>10</td><td>21</td><td>Mon May 3</td></tr>
+<tr><td>21</td><td>Slab on grade</td><td>5</td><td>26</td><td>Mon May 10</td></tr>
+<tr><td>22</td><td>Waterproofing, backfill above the water table</td><td>6</td><td>32</td><td>Tue May 18</td></tr>
+<tr><td>23</td><td>Columns and first-floor deck</td><td>8</td><td>40</td><td>Fri May 28</td></tr>
+</tbody>
+</table>
+
+<p>Pump-off lands on working day 40, Friday, May 28, which is 54 calendar days of pumping. The digging was finished on day 5.</p>
+
+<h2>What a pumping day costs</h2>
+
+<p>The daily rate is more than the rental. Two diesel trash pumps run in sumps at the low corners with a third on standby, and the discharge goes through filter bags before it leaves the site. Each line goes in its own cell so you can swap your quotes in:</p>
+
+<table>
+<thead><tr><th>Row</th><th>Daily cost line</th><th>Formula or input</th><th>Per day</th></tr></thead>
+<tbody>
+<tr><td>30</td><td>Pump rental, 2 duty plus 1 standby</td><td>Quote</td><td>$410.00</td></tr>
+<tr><td>31</td><td>Fuel, 2 pumps at 1.35 gal/hr, 24 hours, $4.00/gal</td><td><code>=2&#42;1.35&#42;24&#42;4</code></td><td>$259.20</td></tr>
+<tr><td>32</td><td>Filter bags and stone at the discharge</td><td>Estimate</td><td>$140.00</td></tr>
+<tr><td>33</td><td>Off-hours pump checks, 3 hours at $96</td><td><code>=3&#42;96</code></td><td>$288.00</td></tr>
+<tr><td>34</td><td>Permit inspection and report, 1 hour at $72</td><td><code>=1&#42;72</code></td><td>$72.00</td></tr>
+<tr><td>35</td><td>Daily total</td><td><code>=SUM(B30:B34)</code></td><td>$1,169.20</td></tr>
+</tbody>
+</table>
+
+<p>Two of those lines are required by rule, and both are usually missing from the rental quote.</p>
+
+<p>The off-hours checks come from OSHA. Under 29 CFR 1926.651(h)(1), employees may not work in an excavation where water is accumulating unless adequate precautions are taken, and under (h)(2), when water is controlled by water removal equipment, "the water removal equipment and operations shall be monitored by a competent person to ensure proper operation." The rule sets no frequency. A pump that runs dry at 2 a.m. still leaves a flooded hole and a softened subgrade at 7 a.m., so someone checks it nights and weekends, either a paid person or an alarm with a phone dialer and a person who answers it. If your foreman does it without pay, that is still about 21 hours a week of work the estimate does not show.</p>
+
+<p>The inspection line comes from the stormwater permit. New Hampshire is one of the places where EPA itself issues construction stormwater coverage, along with Massachusetts, New Mexico, the District of Columbia, Puerto Rico and Indian country (Appendix B of the 2022 Construction General Permit). Elsewhere your state permit governs, and many follow the same pattern. A site that disturbs one acre or more needs coverage (Part 1.1.2), and uncontaminated construction dewatering water is an allowed discharge only if handled under Part 2.4: routed through a sediment control such as a filter bag or sediment trap, with no floating solids, foam or sheen, and filter media replaced when the pressure differential reaches the manufacturer's limit. Part 4.3.2 requires an inspection once per day on every day the dewatering discharge occurs, and Part 4.6.3 requires a written report within 24 hours with the start and stop times, the estimated gallons per day, and photos of the water before and after treatment and of the discharge point. For a continuous discharge that is an inspection every one of the 54 days, weekends included. The <a href="/blog/construction-swppp-stormwater-compliance-cost-calculator-excel">SWPPP compliance cost calculator</a> covers the rest of the permit budget.</p>
+
+<p>Fixed costs sit in B37: $5,200 to set the sumps, pumps, hoses and discharge controls, and $1,300 to pull them, so <code>=5200+1300</code> returns $6,500.</p>
+
+<h2>Four ways to count the same job</h2>
+
+<p>Here is the same dewatering line carried four ways. In C40, copied down, <code>=$B$37+B40&#42;$B$35</code> prices each duration, and D40, <code>=IF(B40<$B$27,"UNDER-CARRIED","OK")</code>, flags any line that stops before the pumps can.</p>
+
+<table>
+<thead><tr><th>Row</th><th>How the duration was counted</th><th>Days carried</th><th>Dewatering cost</th><th>Short of the real cost</th></tr></thead>
+<tbody>
+<tr><td>40</td><td>Rental quote: excavation plus a week of cushion</td><td>14</td><td>$22,868.80</td><td>$46,768.00</td></tr>
+<tr><td>41</td><td>Through backfill, working days counted as days</td><td>32</td><td>$43,914.40</td><td>$25,722.40</td></tr>
+<tr><td>42</td><td>Through backfill, calendar days</td><td>44</td><td>$57,944.80</td><td>$11,692.00</td></tr>
+<tr><td>43</td><td>Through the first-floor deck, calendar days</td><td>54</td><td>$69,636.80</td><td>$0.00</td></tr>
+</tbody>
+</table>
+
+<p>The rental-quote line is short by $46,768, which is 40 extra days at $1,169.20. The two middle lines show where that gap comes from. Counting working days as pumping days costs $14,030.40 (row 42 minus row 41), and stopping at backfill instead of at the deck costs another $11,692.00 (row 43 minus row 42). On a $3 million building that is roughly a point and a half of margin lost on a line most estimators consider a minor item.</p>
+
+<p>B41 should read <code>=C22</code> and B42 <code>=D22-B16+1</code>, so all four lines stay tied to the schedule. Change any phase duration in B18:B23 and rows 40 to 43 reprice.</p>
+
+<h2>A rain day is worth $1,636.88 while the hole is open</h2>
+
+<p>Most dewatering estimates are already priced per day. The useful question is which days. A delay only costs dewatering if it pushes the pump-off date, so put the delay in working days in B46 and let Excel find the calendar effect:</p>
+
+<p>B47: <code>=WORKDAY(B16-1,B25+B46)-B26</code> returns the calendar days added to pumping. B48: <code>=B47&#42;B35</code> prices them.</p>
+
+<table>
+<thead><tr><th>Event</th><th>Working days lost</th><th>Pumping days added</th><th>Dewatering cost</th></tr></thead>
+<tbody>
+<tr><td>A week of rain during the wall pours</td><td>5</td><td>7</td><td>$8,184.40</td></tr>
+<tr><td>Steel for the first-floor deck arrives two weeks late</td><td>10</td><td>14</td><td>$16,368.80</td></tr>
+<tr><td>Site paving slips a week after the deck is placed</td><td>5</td><td>0</td><td>$0.00</td></tr>
+</tbody>
+</table>
+
+<p>Averaged over weekends, each working day of delay before pump-off costs <code>=B35&#42;7/5</code>, or $1,636.88, in dewatering alone, before the crew and equipment standing by. The second row is the one estimators miss. A late steel delivery has nothing to do with the excavation, yet in this example it adds $16,368.80 to the dewatering line, because the deck is what lets the pumps stop. If the delay is the owner's or another prime contractor's, you can only recover that money if your records show the daily rate and the pump-off condition. Log the days as they happen in a <a href="/blog/construction-weather-delay-log-excel">weather delay log</a>, and track fuel by job with the <a href="/blog/construction-diesel-fuel-cost-tracker-by-job-excel">diesel fuel cost tracker</a>, since fuel is the line that drifts most.</p>
+
+<h2>The discharge decides the rest</h2>
+
+<p>Where the water goes can add more than the pumps. Three cases matter in this example, and each should be checked before bid day.</p>
+
+<h3>Sensitive receiving water</h3>
+
+<p>If the discharge reaches a water listed as impaired for sediment, or designated Tier 2, 2.5 or 3 for antidegradation, Part 3.3 of the permit adds turbidity monitoring: at least one sample per day from each discharge point on every day of discharge, measured with a turbidity meter calibrated before each day's use. The weekly average is compared to a 50 NTU benchmark and reported quarterly through EPA's NeT-CGP system within 30 days after the quarter ends. EPA states that an exceedance alone is not a permit violation. It triggers corrective action under Part 5.2.2, and failing to take that action is a violation. EPA's discharge mapping tool tells you whether your outfall reaches an impaired water.</p>
+
+<h3>Turbidity that does not settle in a bag</h3>
+
+<p>Fine silts can pass through filter bags. If the weekly average runs over 50 NTU, a common fix is a settling tank in line before the bag. That tank becomes a daily cost that runs until pump-off.</p>
+
+<h3>Groundwater that may be contaminated</h3>
+
+<p>New Hampshire's section of the permit (Part 9.1.1) treats excavation dewatering water as uncontaminated only if there is no groundwater contamination within 1,000 feet of the dewatering location, and directs sites near a remediation or waste site to EPA's Remediation General Permit instead. That is a separate permit with its own sampling and timeline, and it cannot be priced from a pump quote. Search the state's contamination map before you bid. If a hit turns up, carry it as an exclusion or a separate allowance, never inside the daily rate.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Scenario</th><th>Formula</th><th>Dewatering total</th><th>Added</th></tr></thead>
+<tbody>
+<tr><td>51</td><td>Base case, no sensitive water</td><td><code>=C43</code></td><td>$69,636.80</td><td>-</td></tr>
+<tr><td>52</td><td>Sensitive water: $1,150 meter plus 30 minutes a day at $72</td><td><code>=B51+1150+B27&#42;0.5&#42;72</code></td><td>$72,730.80</td><td>$3,094.00</td></tr>
+<tr><td>53</td><td>Plus a settling tank from day 15: $185/day, $1,400 delivery and cleanout</td><td><code>=B52+(B27-14)&#42;185+1400</code></td><td>$81,530.80</td><td>$8,800.00</td></tr>
+</tbody>
+</table>
+
+<p>The tank adds $8,800 in this example because it runs for 40 days. A week of slippage on the deck adds another $1,295 of tank rental (7 days at $185) on top of the $8,184.40 of base pumping, so the two lines compound.</p>
+
+<h3>The permit changes on February 16, 2027</h3>
+
+<p>The 2022 permit and its coverage expire at 11:59 p.m. on February 16, 2027. An April 2027 excavation will most likely file under its replacement. In the August 3, 2026 Federal Register notice for the proposed 2027 permit, EPA asked for comment on letting sites that discharge continuously for more than three days sample weekly if the average of the first three days does not exceed the benchmark. If that survives into the final permit, this job's samples drop from 54 to <code>=3+ROUNDUP((B27-3)/7,0)</code>, or 11, a saving of $1,548 at 30 minutes per sample. Carry daily sampling in the bid until the final permit is published, and keep the sampling frequency in its own cell so the change is a single edit.</p>
+
+<h2>How to put dewatering in the bid</h2>
+
+<p>The worst way to carry dewatering is as a lump sum based on the excavation duration. It is short on day one and it cannot recover a single day of someone else's delay. A better format has three parts, and the spreadsheet already produces all of them:</p>
+
+<ol>
+<li><strong>A fixed amount</strong> for installation and removal, $6,500 here.</li>
+<li><strong>A unit price per calendar day</strong> of pumping, $1,169.20 here, with 54 days carried, for a total of $69,636.80.</li>
+<li><strong>A written pump-off condition</strong>: dewatering continues until backfill is above the design groundwater level and the first-floor deck is placed, or until the engineer of record confirms in writing that uplift is resisted. Days beyond the 54 carried, caused by others, are billed at the unit price.</li>
+</ol>
+
+<p>That structure does two things. It makes your number comparable when the owner levels bids, because a competitor's 14-day lump sum is visibly short when your sheet shows where the 54 days come from. And it turns every delay into a priced, documented extra. If the contract is already unit-price, track the days like any other quantity in the <a href="/blog/construction-unit-price-contract-tracker-excel">unit price contract tracker</a>. If the water you find is materially different from the borings, deeper, higher or contaminated, that is a different claim, priced against the bid documents as in the <a href="/blog/construction-differing-site-conditions-claim-calculator-excel">differing site conditions claim calculator</a>.</p>
+
+<p>Before you submit, check four cells: B5 holds the design groundwater level from the geotechnical report, B7 holds the engineer's required safety factor, B27 is formatted as a number, and every row in D40:D43 that you carry reads OK.</p>
+
+<h2>Recommendation</h2>
+
+<p>Price dewatering from the pump-off condition backward, never from the excavation forward. On this basement that is the difference between $22,868.80 and $69,636.80. Ask the engineer of record for the shutoff condition before bid day, convert the schedule to calendar days with <code>WORKDAY</code>, and bid a fixed amount plus a daily unit price so that late steel and wet weeks become billable days.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> already has the structure this needs: a budget line per cost code, actuals posted as the invoices arrive, and a change order log. Set up dewatering as a budget line priced at the 54-day figure, post the pump rental, fuel and tank invoices against it weekly, and log each day past the carried duration as a change order at $1,169.20. By week four you can see whether the job is on track to stop on May 28 or whether the deck date has slipped and the dewatering line is growing with it.</p>`,
+  },
+  {
     slug: 'contractor-s-corp-reasonable-salary-calculator-excel',
     title: 'Contractor S Corp Reasonable Salary Calculator Excel: Set the Floor From Your Hours',
     metaTitle: 'Contractor S Corp Reasonable Salary Calculator | SheetCraft',
