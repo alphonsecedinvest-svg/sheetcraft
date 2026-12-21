@@ -16,6 +16,213 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-scaffolding-rental-cost-calculator-excel',
+    title: 'Construction Scaffolding Rental Cost Calculator in Excel: Price Each Face by the Days It Stands',
+    metaTitle: 'Construction Scaffold Rental Cost Calculator | SheetCraft',
+    metaDescription: 'Construction scaffolding rental cost calculator in Excel: count days on rent per face, price extra crew trips, and see how one job costs $71,472 or $83,474.',
+    targetKeyword: 'construction scaffolding rental cost calculator Excel',
+    secondaryKeywords: ['scaffold rental cost per square foot', 'scaffold erection and dismantling cost', 'masonry scaffold schedule', 'scaffold inspection requirements', '28-day scaffold rental'],
+    excerpt: 'Same building, same scaffold, same erection price: $83,474 if the washdown waits for the last brick, $71,472 if each face is delivered and struck on its own dates. This construction scaffolding rental cost calculator in Excel counts the days each face stands, reads the extra crew trips off the calendar and prices a late brick delivery.',
+    publishedAt: '2026-12-21',
+    readTime: 13,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-scaffolding-rental-cost-calculator-excel.png',
+    imageAlt: 'Brick building with frame scaffolding on one side only, the adjacent face finished and clear, and stacked scaffold frames and planks waiting on the ground',
+    content: `<p>A scaffold quote usually arrives as one lump sum: put it up, rent it for 28 days, take it down. A construction scaffolding rental cost calculator in Excel has to answer a different question, which is how many days each face of the building stays wrapped. On the four-story job below, the same scaffold on the same wall costs $83,474.29 or $71,472.00 before other lines, depending only on when the washdown crew starts and when each face comes down. The erection price never changes.</p>
+
+<p>The example is a brick veneer apartment building, 140 by 60 feet, with 44 feet of wall to scaffold. That is 17,600 square feet of face. The scaffold is delivered on Monday, May 3, 2027. Every price, duration and crew rate is my assumption for this example, so replace them with your quotes. The rules come from the OSHA scaffold standard (29 CFR 1926 Subpart L), the masonry timing from the Brick Industry Association, and the billing terms from two published scaffold rental agreements.</p>
+
+<h2>The rental clock runs whether or not anyone is on the planks</h2>
+
+<p>Sunbelt Rentals publishes its scaffold terms. The rental period "begins at the time Customer takes possession of the equipment and continues until possession of the equipment is returned to Sunbelt, whether the equipment is in actual use one hour, one week, one month, or longer." The minimum is 28 days, then 1/28th of that rate for each extra day. Mondello Scaffolding, a Louisiana company, writes the same idea in its master agreement: "Rental charges accrue based on the time the equipment is out; not the time of usage," with the same 28-day minimum and daily proration after it.</p>
+
+<p>Two consequences go straight into the spreadsheet. Rent is counted in calendar days, weekends and holidays included, and a face that is needed for 20 days is billed for 28. Put the inputs at the top of the sheet:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Rent per square foot of face, per 28 days</td><td>$0.60</td></tr>
+<tr><td>B4</td><td>Minimum billing period, days</td><td>28</td></tr>
+<tr><td>B5</td><td>Erect and dismantle, per square foot of face</td><td>$3.20</td></tr>
+<tr><td>B6</td><td>Each extra trip by the scaffold crew</td><td>$1,900</td></tr>
+<tr><td>B7</td><td>Calendar days between last brick and washdown</td><td>7</td></tr>
+<tr><td>B8</td><td>Delivery date</td><td>5/3/2027</td></tr>
+<tr><td>B9:B10</td><td>Holidays: Memorial Day, July 4 observed</td><td>5/31/2027, 7/5/2027</td></tr>
+<tr><td>B11</td><td>Working days the South brick slips</td><td>0</td></tr>
+</tbody>
+</table>
+
+<p>At these rates the whole wrap costs <code>=SUM(B13:B16)&#42;B3/B4</code>, or $377.14 per calendar day, about $2,640 a week. The erection and dismantling, at $56,320, is more than five times the first 28 days of rent. The rent is the smaller number, and it is the only one of the two that keeps growing after the contract is signed.</p>
+
+<h2>The last trade on the scaffold is the washdown crew</h2>
+
+<p>The masons do not release the scaffold. After the last brick, someone still has to clean the wall, seal the joints, finish around the windows and get the face signed off. The cleaning has its own wait. The Brick Industry Association's Technical Note 20 says it is "generally best to schedule cleaning at least seven days after brickwork is completed." The same paragraph sets the other limit: after one month, mortar smears and splatters become increasingly difficult to remove. Each face therefore has a washdown window, from about day 7 to about day 30.</p>
+
+<p>Lay the job out by face. Columns B to F are inputs in square feet and working days:</p>
+
+<table>
+<thead><tr><th>Row</th><th>A: Face</th><th>B: Area (sq ft)</th><th>C: Erect</th><th>D: Brick</th><th>E: Washdown, sealant, sign-off</th><th>F: Strike</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>North</td><td>6,160</td><td>3</td><td>8</td><td>4</td><td>2</td></tr>
+<tr><td>14</td><td>East</td><td>2,640</td><td>2</td><td>4</td><td>2</td><td>1</td></tr>
+<tr><td>15</td><td>South</td><td>6,160</td><td>3</td><td>8</td><td>4</td><td>2</td></tr>
+<tr><td>16</td><td>West</td><td>2,640</td><td>2</td><td>4</td><td>2</td><td>1</td></tr>
+</tbody>
+</table>
+
+<p>Columns G to L turn those durations into dates:</p>
+
+<ul>
+<li>G13, brick starts: <code>=WORKDAY(B8-1,C13+1,$B$9:$B$10)</code>. The masons start the day after the North scaffold is up.</li>
+<li>G14 and G16: <code>=WORKDAY(H13,1,$B$9:$B$10)</code>, adjusted to the row above. The crew moves to the next face the next working day. G15 carries the slip: <code>=WORKDAY(H14,1+$B$11,$B$9:$B$10)</code>.</li>
+<li>H13, brick done, copied down: <code>=WORKDAY(G13-1,D13,$B$9:$B$10)</code>.</li>
+<li>I13, washdown starts: <code>=WORKDAY(H13+$B$7,1,$B$9:$B$10)</code>, the first working day after seven full days. From I14 down, the crew also has to be free: <code>=MAX(WORKDAY(H14+$B$7,1,$B$9:$B$10),WORKDAY(J13,1,$B$9:$B$10))</code>.</li>
+<li>J13, face signed off, copied down: <code>=WORKDAY(I13-1,E13,$B$9:$B$10)</code>.</li>
+<li>K13, scaffold gone, copied down: <code>=WORKDAY(J13,F13,$B$9:$B$10)</code>.</li>
+<li>L13, latest delivery date for that face, copied down: <code>=WORKDAY(G13,-C13,$B$9:$B$10)</code>.</li>
+</ul>
+
+<table>
+<thead><tr><th>Row</th><th>Face</th><th>L: Deliver by</th><th>G: Brick starts</th><th>H: Brick done</th><th>I: Washdown starts</th><th>J: Signed off</th><th>K: Scaffold gone</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>North</td><td>May 3</td><td>May 6</td><td>May 17</td><td>May 25</td><td>May 28</td><td>Jun 2</td></tr>
+<tr><td>14</td><td>East</td><td>May 14</td><td>May 18</td><td>May 21</td><td>Jun 1</td><td>Jun 2</td><td>Jun 3</td></tr>
+<tr><td>15</td><td>South</td><td>May 19</td><td>May 24</td><td>Jun 3</td><td>Jun 11</td><td>Jun 16</td><td>Jun 18</td></tr>
+<tr><td>16</td><td>West</td><td>Jun 2</td><td>Jun 4</td><td>Jun 9</td><td>Jun 17</td><td>Jun 18</td><td>Jun 21</td></tr>
+</tbody>
+</table>
+
+<p>Look at the West row. If the whole building is wrapped on May 3, the West scaffold stands for a month before a mason touches it.</p>
+
+<h2>Four ways to run the same scaffold</h2>
+
+<p>Here are four plans for the same wall, from the loosest to the tightest:</p>
+
+<ul>
+<li><strong>Finishes last.</strong> Wrap the building, lay all the brick, wait seven days, then send one washdown crew around all four faces and strike everything at the end.</li>
+<li><strong>Finishes follow.</strong> Same wrap, but washdown and sealant start on each face as soon as its seven days are up. Strike everything at the end.</li>
+<li><strong>Strike by face.</strong> Same wrap, and each face comes down once it is signed off.</li>
+<li><strong>Face by face.</strong> Each face is delivered just before its brick starts and removed once it is signed off.</li>
+</ul>
+
+<p>Rows 20 to 23 hold the days on rent for each face. In B20:B23, <code>=WORKDAY($H$16+$B$7,SUM($E$13:$F$16),$B$9:$B$10)-$B$8+1</code>. In C20:C23, <code>=WORKDAY($J$16,SUM($F$13:$F$16),$B$9:$B$10)-$B$8+1</code>. In D20, copied down, <code>=K13-$B$8+1</code>. In E20, copied down, <code>=K13-L13+1</code>. Format them as numbers, since Excel may show a date.</p>
+
+<p>B24 prices the rent with the 28-day minimum applied to each face, and copies across: <code>=SUMPRODUCT($B$13:$B$16,B20:B23+(B20:B23&lt;$B$4)&#42;($B$4-B20:B23))&#42;$B$3/$B$4</code>.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Line</th><th>B: Finishes last</th><th>C: Finishes follow</th><th>D: Strike by face</th><th>E: Face by face</th></tr></thead>
+<tbody>
+<tr><td>20</td><td>North, days on rent</td><td>72</td><td>57</td><td>31</td><td>31</td></tr>
+<tr><td>21</td><td>East, days on rent</td><td>72</td><td>57</td><td>32</td><td>21</td></tr>
+<tr><td>22</td><td>South, days on rent</td><td>72</td><td>57</td><td>47</td><td>31</td></tr>
+<tr><td>23</td><td>West, days on rent</td><td>72</td><td>57</td><td>50</td><td>20</td></tr>
+<tr><td>24</td><td>Rent</td><td>$27,154.29</td><td>$21,497.14</td><td>$14,934.86</td><td>$11,352.00</td></tr>
+<tr><td>25</td><td>Extra scaffold crew trips</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td>26</td><td>Erect and dismantle</td><td>$56,320.00</td><td>$56,320.00</td><td>$56,320.00</td><td>$56,320.00</td></tr>
+<tr><td>27</td><td>Total</td><td>$83,474.29</td><td>$77,817.14</td><td>$73,154.86</td><td>$71,472.00</td></tr>
+</tbody>
+</table>
+
+<p>Row 27 is <code>=B24+B25&#42;$B$6+B26</code>, copied across. The largest single step is the first one, and it involves no scaffold decision at all. Letting washdown follow the brick saves $5,657.14 of rent, less whatever your washdown and sealant subs charge to come back a second time, since the schedule gives them two visits (North and East, then South and West). It also protects the wall. In the finishes-last plan, washdown on the North face cannot start before June 17, which is 31 days after its last brick and past the one-month mark in Technical Note 20.</p>
+
+<h2>Read the extra trips off the calendar</h2>
+
+<p>The first objection to striking by face is mobilization. Four faces sound like four erections and four strikes. The dates in columns K and L say otherwise.</p>
+
+<ul>
+<li><strong>Strike by face:</strong> the crew sets everything in May, strikes North and East from June 1 to 3, then South and West from June 17 to 21. That is three visits against two for a full wrap, so one extra trip.</li>
+<li><strong>Face by face:</strong> North on May 3, East and South from May 14 to 21, then North and East down while West goes up from June 1 to 3, and the last two down from June 17 to 21. That is four visits, so two extra trips.</li>
+</ul>
+
+<p>The June 1 to 3 visit is the fragile one, because it asks one crew to strike and erect in the same three days. If your scaffold company needs a separate visit for that, face by face rises by $1,900 to $73,372.00 and loses to strike by face by $217.14.</p>
+
+<p>So the choice depends on the trip price in your quote. Going from a full wrap to strike by face saves $6,562 of rent for one trip, so it pays at any trip price below that. Going from there to face by face saves another $3,583 of rent for one more trip. Below $3,583 per trip, face by face wins. Between the two figures, strike by face does. On a smaller building, both thresholds shrink in proportion to the area, and a full wrap can be the right answer.</p>
+
+<p>Get the plan into the quote before you sign. Sunbelt's terms state in capitals that the scaffolding "will be erected and dismantled one time only, unless specified herein," and that alterations beyond the quote are billed at time and material rates. A strike by face that is written into the quote has a price. One requested in June has an hourly rate. The logic is the same as pricing <a href="/blog/construction-crane-rental-cost-calculator-excel">crane rental by the call</a>: the number of trips has to be settled on paper first.</p>
+
+<h2>What two weeks of late brick costs under each plan</h2>
+
+<p>Suppose the brick for the South face arrives late and the masons lose 10 working days between East and South. Type 10 in B11 and every South and West date moves. The South and West erections no longer line up with other visits, so face by face needs a third extra trip: change E25 to 3.</p>
+
+<table>
+<thead><tr><th>Plan</th><th>On schedule</th><th>South brick 10 days late</th><th>Cost of the delay</th></tr></thead>
+<tbody>
+<tr><td>Finishes last</td><td>$83,474.29</td><td>$88,754.29</td><td>$5,280.00</td></tr>
+<tr><td>Finishes follow</td><td>$77,817.14</td><td>$83,474.29</td><td>$5,657.14</td></tr>
+<tr><td>Strike by face</td><td>$73,154.86</td><td>$75,851.43</td><td>$2,696.57</td></tr>
+<tr><td>Face by face</td><td>$71,472.00</td><td>$73,240.00</td><td>$1,768.00</td></tr>
+</tbody>
+</table>
+
+<p>Face by face only keeps that advantage if you call before the South scaffold is delivered on May 19. After delivery, the South face costs <code>=B15&#42;$B$3/$B$4</code>, or $132.00, for every day it waits, idle or not. Put the brick delivery date next to the scaffold delivery date in your look-ahead and hold the second until the first is confirmed.</p>
+
+<p>If the late brick is the owner's selection or another contractor's fault, the standing scaffold is a daily cost you can document, with a rate and a start date. The notice period may already be running, and the <a href="/blog/construction-delay-notice-deadline-tracker-excel">delay notice deadline tracker</a> shows how short it can be for a sub.</p>
+
+<h3>One late window: hold the scaffold or rent a lift</h3>
+
+<p>The same daily rate settles a common argument at the end of a face. A single window unit is three weeks out and somebody wants to keep the scaffold for it. Price a boom lift for a week, $1,730 with delivery in my example, and divide by the daily rent of what you would be holding:</p>
+
+<ul>
+<li>Holding the North face alone: <code>=1730/(B13&#42;$B$3/$B$4)</code> returns 13.1 days.</li>
+<li>Holding the full wrap: <code>=1730/(SUM(B13:B16)&#42;$B$3/$B$4)</code> returns 4.6 days.</li>
+</ul>
+
+<p>For a three-week wait, strike the face and bring in the lift for the one window, provided the ground allows it and the reach covers the opening. If the whole building is still wrapped because of that window, the lift pays for itself before the end of the first week.</p>
+
+<h2>The lines the scaffold quote leaves with you</h2>
+
+<p>The quote in this example is <code>=SUM(B13:B16)&#42;(B3+B5)</code>, or $66,880: erection, dismantling and one 28-day period. Here is what the cheapest plan costs once the lines on your side of the contract are added.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Line</th><th>Formula</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>31</td><td>Erect and dismantle</td><td><code>=E26</code></td><td>$56,320.00</td></tr>
+<tr><td>32</td><td>Rent, face by face</td><td><code>=E24</code></td><td>$11,352.00</td></tr>
+<tr><td>33</td><td>Two extra trips</td><td><code>=E25&#42;B6</code></td><td>$3,800.00</td></tr>
+<tr><td>34</td><td>Forklift and operator, 3 hours per erect or strike day at $92</td><td><code>=(SUM(C13:C16)+SUM(F13:F16))&#42;3&#42;92</code></td><td>$4,416.00</td></tr>
+<tr><td>35</td><td>Pre-shift inspections, 30 minutes at $68</td><td><code>=NETWORKDAYS(G13,J16,B9:B10)&#42;0.5&#42;68</code></td><td>$1,054.00</td></tr>
+<tr><td>36</td><td>Patching 36 tie holes at $45</td><td><code>=36&#42;45</code></td><td>$1,620.00</td></tr>
+<tr><td>37</td><td>Three alterations at $720</td><td><code>=3&#42;720</code></td><td>$2,160.00</td></tr>
+<tr><td>38</td><td>Total</td><td><code>=SUM(B31:B37)</code></td><td>$80,722.00</td></tr>
+</tbody>
+</table>
+
+<p>That is $13,842 above the quote, on the best of the four plans. Four of those lines have a source you can point to.</p>
+
+<h3>Forklift</h3>
+
+<p>Sunbelt's terms have the customer provide "suitable crane and forklift support" at no cost to Sunbelt, along with firm and level grade, permits and a laydown yard. Three hours per day over 16 erect and strike days is my estimate.</p>
+
+<h3>Inspections</h3>
+
+<p>Under 1926.451(f)(3), a competent person must inspect scaffolds and components for visible defects "before each work shift, and after any occurrence which could affect a scaffold's structural integrity." The rental agreement leaves maintenance, control and proper use with the customer, so this is your labor. A 1997 OSHA interpretation letter said that on large frame systems the inspection is only required for the areas to be used on the next shift. OSHA now marks that letter as archived and warns that it may no longer represent its policy, so ask your safety manager before relying on it.</p>
+
+<h3>Tie holes</h3>
+
+<p>For frames more than 3 feet wide, 1926.451(c)(1) calls for ties at the 4:1 height, then every 26 feet or less, with the top tie no further than the 4:1 height from the top, and horizontally at each end and every 30 feet or less. On 5-foot-wide frames at 44 feet, that gives two levels, and <code>=2&#42;2&#42;((ROUNDUP(140/30,0)+1)+(ROUNDUP(60/30,0)+1))</code> returns 36 ties as a minimum. The manufacturer or an engineer can require more. Every one of them leaves a hole in finished brick, and Sunbelt's terms put the repair on the customer.</p>
+
+<h3>Alterations</h3>
+
+<p>When the window installer wants a brace moved, 1926.451(f)(7) allows the change only under the supervision and direction of a competent person qualified in scaffold alteration, using experienced and trained employees. In practice that means the scaffold crew comes back on time and material. If another trade asks for the change, price it to that trade the same day and record it in the <a href="/blog/construction-change-order-tracking-excel">change order log</a>.</p>
+
+<h2>Before you sign the scaffold quote</h2>
+
+<ol>
+<li>Ask for rent per 28 days and per extra day as separate numbers, and enter them in B3 and B4.</li>
+<li>Ask when the clock starts and stops: delivery, end of erection, the day you call, or the day the last frame leaves the site. The two agreements above run it until the equipment is back.</li>
+<li>Get the price of one extra trip in writing, and the notice the crew needs for a partial strike.</li>
+<li>Have the strike-by-face or face-by-face sequence written into the scope, with the dates from columns K and L.</li>
+<li>Say so before erection if you plan to hang tarps or netting. The added wind load changes the ties and the price. If the enclosure is for cold weather, run the <a href="/blog/construction-winter-conditions-cost-calculator-excel">winter conditions cost calculator</a> first.</li>
+<li>Put the washdown and sealant subs on the same dates as column I, and show those dates on the <a href="/blog/construction-project-gantt-chart-excel">project Gantt chart</a> so they are visible to the masons.</li>
+</ol>
+
+<h2>Recommendation</h2>
+
+<p>On a building this size, contract the scaffold face by face as long as an extra trip costs less than $3,583. Above that price, wrap the building once and strike each face as it is signed off. Above $6,562, keep the full wrap up and let the finishes follow the brick. In all three cases, start washdown on each face as soon as its seven days are up. Saving the cleaning for the end costs $5,657.14 more in rent here and leaves the first face past the one-month mark.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> holds the other half of this work. Enter the seven lines from rows 31 to 37 as separate budget items instead of one scaffold lump sum, then log each rental invoice against row 32 as it arrives. In this example the rent line should stop at $11,352.00 on June 21. If an invoice pushes it past that figure, one face is still standing that should be gone, and the variance column shows it while you can still call for the strike.</p>`,
+  },
+  {
     slug: 'construction-dewatering-cost-calculator-excel',
     title: 'Construction Dewatering Cost Calculator in Excel: The Pumps Run Until the Deck Is Placed',
     metaTitle: 'Construction Dewatering Cost Calculator Excel | SheetCraft',
