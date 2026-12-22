@@ -16,6 +16,169 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-roof-replacement-vs-overlay-calculator-excel',
+    title: 'House Flip Roof Replacement vs Overlay Calculator in Excel: Count the Layers Before You Price the Roof',
+    metaTitle: 'Roof Replacement vs Overlay Calculator Excel | SheetCraft',
+    metaDescription: 'House flip roof replacement vs overlay in Excel: two code gates, expected deck repair, and the buyer credit that would erase a $2,274.50 overlay saving.',
+    targetKeyword: 'house flip roof replacement vs overlay calculator Excel',
+    secondaryKeywords: ['roof overlay vs tear off cost', 'IRC R908 roof recover', 'roofing layers home inspection', 'roof deck repair cost', 'transferable roof warranty'],
+    excerpt: 'Before you compare an overlay bid to a tear-off bid, check whether the overlay is legal: count the layers at the rake and look at the deck from the attic. On a 24-square ranch, a second layer moves the roof line by $4,641.50, about twice what a legal overlay saves.',
+    publishedAt: '2026-12-22',
+    readTime: 12,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-roof-replacement-vs-overlay-calculator-excel.png',
+    imageAlt: 'Ink and watercolor sketch of a brick ranch roof edge with weathered shingles, a pry bar, a hammer, a roll of underlayment and a dumpster in the driveway',
+    content: `<p>The roofer's two numbers look like a simple choice: $10,680 to lay new shingles over the old ones, or $12,525 to strip the roof first. A house flip roof replacement vs overlay calculator in Excel has to settle something before it compares those numbers, which is whether the overlay is legal on this house at all. Two things decide that, and you can check both before you make an offer: how many layers are already on the roof, and what the deck looks like from the attic. On the ranch house below, those two checks move the roof line by up to $4,641.50. The tear-off premium itself is only $2,274.50.</p>
+
+<p>The example is a 1962 brick ranch with an attached garage, bought to flip. The roofer measured 24 squares (one square is 100 square feet of roof surface). The existing roof is one layer of 3-tab shingles. Every price, weight and probability below is my assumption for this example, so replace them with your bids. The rules come from the International Residential Code (2021 and 2024 editions), HUD Handbook 4000.1 and the published Owens Corning Platinum Protection warranty.</p>
+
+<h2>The code decides first: two gates before any price</h2>
+
+<p>The 2021 IRC allows a recover (new shingles over old) in Section R908.3.1 "where the new roof covering is installed in accordance with the roof covering manufacturer's approved instructions." Section R908.3.1.1 then lists the cases where it is not permitted:</p>
+
+<ol>
+<li>"Where the existing roof or roof covering is water soaked or has deteriorated to the point that the existing roof or roof covering is not adequate as a base for additional roofing."</li>
+<li>"Where the existing roof covering is slate, clay, cement or asbestos-cement tile."</li>
+<li>"Where the existing roof has two or more applications of any type of roof covering."</li>
+</ol>
+
+<p>The 2024 IRC moved the same three conditions into the exceptions of Section R908.4, so the rule holds under either edition your city has adopted. A full replacement, under R908.3, "shall include the removal of existing layers of roof coverings down to the roof deck." There is no option between those two.</p>
+
+<p>For an asphalt shingle flip, the third condition is the one that costs money. Count the layers at the rake edge, where the shingle edges are visible from a ladder, before you write the offer. Two edges stacked there means the overlay is off the table, and your rehab budget needs a two-layer tear-off. The first condition is the attic check. Go up with a flashlight and look at the underside of the sheathing: dark water stains, delaminated plywood, or soft spots where a screwdriver sinks in are the "deteriorated" deck the code describes.</p>
+
+<p>The two gates also tell you who has to sign off. A recover is only legal if the manufacturer's instructions allow it, and R905.2.5 requires nails long enough "to penetrate through the roofing materials and not less than 3/4 inch (19.1 mm) into the roof sheathing." Over an old layer, the nail has to pass through both layers of shingles before it reaches the deck, so it must be longer than the one used on a bare deck. Ask the roofer which nail length is on the overlay bid.</p>
+
+<h2>What each case costs on the same 24 squares</h2>
+
+<p>Put the bid inputs at the top of the sheet. The deck table goes beside them in E3:F7, because the deck is the one input you cannot know until the old shingles are off.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Roof area, squares</td><td>24</td></tr>
+<tr><td>B4</td><td>Existing layers, counted at the rake</td><td>1</td></tr>
+<tr><td>B5</td><td>New shingles installed, per square</td><td>$410</td></tr>
+<tr><td>B6</td><td>Overlay prep per square (nail down, cut back edges, new drip edge)</td><td>$35</td></tr>
+<tr><td>B7</td><td>Tear-off and haul, per square per layer</td><td>$90</td></tr>
+<tr><td>B8</td><td>Dumpster, flat price</td><td>$525</td></tr>
+<tr><td>B9</td><td>Tons included in the dumpster price</td><td>3</td></tr>
+<tr><td>B10</td><td>Overage per ton</td><td>$75</td></tr>
+<tr><td>B11</td><td>Old shingle weight, pounds per square per layer</td><td>240</td></tr>
+<tr><td>B12</td><td>Deck sheet replaced, installed</td><td>$95</td></tr>
+<tr><td>B13</td><td>Holding cost per day</td><td>$78</td></tr>
+<tr><td>B14</td><td>Extra days a tear-off adds</td><td>1</td></tr>
+<tr><td>B15</td><td>Attic check result</td><td>clean</td></tr>
+</tbody>
+</table>
+
+<p>Price both bids per square even when the roofer quotes a lump sum. It is the same normalization you would do for any trade, as in the <a href="/blog/construction-project-cost-per-square-foot-spreadsheet">construction cost per square foot spreadsheet</a>, and it is the only way to see the tear-off line on its own. The holding cost in B13 comes from your loan, taxes, insurance and utilities; the <a href="/blog/house-flipping-holding-costs-calculator">house flipping holding costs calculator</a> builds that daily figure.</p>
+
+<p>The output block reads the inputs in this order:</p>
+
+<ul>
+<li>B17, the gate: <code>=IF(OR(B4&gt;=2,B15="stained"),"TEAR-OFF REQUIRED","OVERLAY ALLOWED")</code>. This cell answers the code question before any dollar appears.</li>
+<li>B18, overlay cost: <code>=IF(B17="OVERLAY ALLOWED",B3&#42;(B5+B6),NA())</code>. When the gate is closed, the overlay price shows as an error instead of a tempting number.</li>
+<li>B19, tons of old roofing: <code>=B3&#42;B11&#42;B4/2000</code></li>
+<li>B20, dumpster: <code>=B8+MAX(0,B19-B9)&#42;B10</code>. A second layer doubles the weight, and the weight is what the hauler bills past the included tons.</li>
+<li>B21, tear-off before deck work: <code>=B3&#42;B5+B3&#42;B7&#42;B4+B20</code></li>
+<li>B22, expected deck repair: <code>=SUMPRODUCT(E4:E7,F4:F7)&#42;B12</code></li>
+<li>B23, extra holding: <code>=B13&#42;B14</code></li>
+<li>B24, tear-off expected total: <code>=B21+B22+B23</code></li>
+<li>B25, what the overlay saves: <code>=B24-B18</code></li>
+</ul>
+
+<p>Run the sheet three times, once per house you might be looking at. Case A is the clean single layer. Case B is the same roof with stained sheathing in the attic. Case C has two layers at the rake and a clean attic.</p>
+
+<table>
+<thead><tr><th>Line</th><th>A: 1 layer, clean attic</th><th>B: 1 layer, stained attic</th><th>C: 2 layers, clean attic</th></tr></thead>
+<tbody>
+<tr><td>Gate (B17)</td><td>Overlay allowed</td><td>Tear-off required</td><td>Tear-off required</td></tr>
+<tr><td>Overlay (B18)</td><td>$10,680.00</td><td>#N/A</td><td>#N/A</td></tr>
+<tr><td>Tons hauled (B19)</td><td>2.88</td><td>2.88</td><td>5.76</td></tr>
+<tr><td>Dumpster (B20)</td><td>$525.00</td><td>$525.00</td><td>$732.00</td></tr>
+<tr><td>Tear-off before deck (B21)</td><td>$12,525.00</td><td>$12,525.00</td><td>$14,892.00</td></tr>
+<tr><td>Expected deck sheets</td><td>3.7</td><td>8.9</td><td>3.7</td></tr>
+<tr><td>Expected deck repair (B22)</td><td>$351.50</td><td>$845.50</td><td>$351.50</td></tr>
+<tr><td>Extra holding (B23)</td><td>$78.00</td><td>$78.00</td><td>$78.00</td></tr>
+<tr><td>Tear-off expected total (B24)</td><td>$12,954.50</td><td>$13,448.50</td><td>$15,321.50</td></tr>
+</tbody>
+</table>
+
+<p>Case C is the house where the overlay quote misleads you most. If you budgeted the roof from a phone quote for an overlay, the real roof line is $15,321.50, which is $4,641.50 more than the $10,680.00 you wrote down. That comes off your maximum offer dollar for dollar, the same way any repair does under the <a href="/blog/70-percent-rule-house-flipping-calculator">70 percent rule</a>. The second layer alone accounts for $2,367.00 of it: another $2,160.00 of stripping labor plus $207.00 of dumpster overage for 2.76 tons past the included three.</p>
+
+<h2>The deck contingency belongs to the tear-off only</h2>
+
+<p>The brief most flippers start from says to compare the two bids "with a deck repair contingency." That contingency only exists on one side. A legal overlay sits on a deck that is not deteriorated, so there is nothing to repair under it. A deck that is deteriorated closes the gate, and the overlay is no longer an option you can price. The deck question therefore changes the tear-off figure and the gate. The overlay figure stays where it was.</p>
+
+<p>The deck table puts a probability on what the crew finds when the old shingles come off. These are my assumptions; set yours after you have been in the attic.</p>
+
+<table>
+<thead><tr><th>Sheets of sheathing replaced (E)</th><th>Clean attic, probability (F)</th><th>Stained attic, probability (F)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>45%</td><td>10%</td></tr>
+<tr><td>3</td><td>30%</td><td>30%</td></tr>
+<tr><td>8</td><td>20%</td><td>40%</td></tr>
+<tr><td>24</td><td>5%</td><td>20%</td></tr>
+<tr><td>Expected sheets, <code>=SUMPRODUCT(E4:E7,F4:F7)</code></td><td>3.7</td><td>8.9</td></tr>
+</tbody>
+</table>
+
+<p>Two things follow from the table. In expectation, the deck adds $351.50 to a clean tear-off and $845.50 to a stained one, a gap of $494.00. The worst row is what you hold cash for: 24 sheets at $95 is $2,280, and that bill arrives on tear-off day with the roof open. Get the per-sheet price written into the roofing contract before work starts, so a rotten deck is billed at a unit price you agreed to before the shingles went into the dumpster. This is the same structure as a septic system, where the system's legal status sets the scope before any bid does; the <a href="/blog/house-flip-septic-system-replacement-cost-calculator-excel">house flip septic system replacement cost calculator</a> works through that version.</p>
+
+<h2>Who actually looks at the second layer when you sell</h2>
+
+<p>The common fear is that the buyer's lender will refuse an overlaid roof. For an FHA buyer, the rule is narrower than that. HUD Handbook 4000.1, section II.D.3.g, asks the appraiser to notify the lender if the roof covering "does not prevent entrance of moisture or provide reasonable future utility, durability and economy of maintenance and does not have a remaining physical life of at least two years." The appraiser "must report if the roof has less than two years of remaining life, and make the appraisal subject to inspection by a professional roofer." The appraiser section says nothing about layer count. A new overlay passes it.</p>
+
+<p>The handbook does mention layers in one place. Its 203(k) consultant checklist (section II.A.9.e) tells the consultant writing a renovation scope that "Roofs that already have two layers of shingles should not be roofed again." That is the code's third condition, written for the next owner. A buyer financing renovation work through a 203(k) loan would be told the roof you overlaid cannot be overlaid again.</p>
+
+<p>The person who counts layers is the buyer's home inspector. Expect the report to say the roof has two layers and that the next replacement requires removing both. Expect the buyer's agent to turn that sentence into a credit request. The <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">buyer inspection repair credit calculator</a> covers how to answer those requests. For this decision, the question is narrower: how often, and for how much, would you have to give a credit before the overlay stops paying?</p>
+
+<p>A buyer's roofer will price the extra layer the way Case C does, so $2,400 is a realistic ask on this roof. Put it in B27 and the break-even share of sales in B28:</p>
+
+<p><code>=B25/B27</code></p>
+
+<p>On Case A that returns 94.8%. You would have to concede the full $2,400 on almost every sale before the $2,274.50 saving disappears. The grid shows the overlay's net advantage for other credit sizes and other shares of buyers who get one, with <code>=$B$25-E$31&#42;$D32</code> in E32, filled across and down:</p>
+
+<table>
+<thead><tr><th>Credit conceded (D)</th><th>25% of sales (E)</th><th>50% of sales (F)</th><th>75% of sales (G)</th></tr></thead>
+<tbody>
+<tr><td>$1,500</td><td>$1,899.50</td><td>$1,524.50</td><td>$1,149.50</td></tr>
+<tr><td>$2,400</td><td>$1,674.50</td><td>$1,074.50</td><td>$474.50</td></tr>
+<tr><td>$4,000</td><td>$1,274.50</td><td>$274.50</td><td>-$725.50</td></tr>
+</tbody>
+</table>
+
+<p>The overlay only loses in the bottom right corner, where buyers win a $4,000 credit three times out of four. At a 50% hit rate, the credit would have to exceed $4,549 (<code>=B25/0.5</code>) before the tear-off wins. If you have sold houses in this neighborhood, your own closing statements give you a better hit rate than my assumption. If you have not, the grid tells you how wrong you can be and still come out ahead.</p>
+
+<p>Insurance is the one cost this sheet leaves out. Carriers ask different roof questions by company and by state, so get one homeowner's quote with the overlay disclosed before you commit, and add any surcharge you are quoted to the credit in B27.</p>
+
+<h2>The warranty you can advertise depends on the deck</h2>
+
+<p>The second resale cost is the warranty line in the listing, and it is decided by the same deck. Owens Corning's Platinum Protection limited warranty (the U.S. text the company links from its warranty page is in Spanish; the translation is mine) lists five eligibility requirements. Number 3 says the roofing system must be installed over a clean roof deck that meets Owens Corning's requirements, "without roofing materials or debris, including, among others, felt, ice and water resistant membrane." Number 5 requires new metal flashing and drip edges. An overlay meets neither, so this warranty is only available on a tear-off, installed by an Owens Corning Platinum Preferred contractor who registers it within 60 days.</p>
+
+<p>The transfer terms are the reason a flipper should care. You are the original owner, so the warranty can pass once to your buyer, who has 60 days after closing to submit proof of purchase, the installation date and ownership history, and a $100 fee. If the transfer happens within the first 20 years for lifetime shingles, the buyer keeps the balance of the TRU PROtection period, and the Platinum workmanship coverage runs 25 years from the original installation date. On a house you sell four months after the roof goes on, that is nearly the full term on the listing.</p>
+
+<p>No figure I could find says how much a buyer pays for that line, so the sheet does not price it. Treat it as a tiebreaker: when Case A's saving is small relative to your price point, a transferable 25-year workmanship warranty in the listing is a better use of $2,274.50 than an overlay the inspector will flag. Other manufacturers publish their own eligibility rules; read the one for the shingle your roofer is bidding.</p>
+
+<h2>Checklist before you sign the roofing contract</h2>
+
+<ol>
+<li>Count layers at the rake edge before the offer. Two layers means B4 = 2 and the overlay quote is irrelevant.</li>
+<li>Go into the attic with a flashlight and a screwdriver. Stains, delamination or soft sheathing means B15 = "stained", and the code closes the overlay gate.</li>
+<li>Get both bids broken out per square: install, tear-off per layer, dumpster with included tons and overage rate, and the price per replaced deck sheet.</li>
+<li>For an overlay bid, get the nail length in writing and confirm the shingle manufacturer's instructions allow application over the existing roof.</li>
+<li>Check whether a reroof permit is required in your city and add its fee and inspection days to both cases. The <a href="/blog/house-flip-permit-cost-and-timeline-tracker-excel">house flip permit cost and timeline tracker</a> holds those dates.</li>
+<li>Decide before the roofer orders material whether the listing will carry a system warranty. If it will, the roof is a tear-off and the contractor must hold the manufacturer's certification.</li>
+<li>Hold cash for the worst deck row ($2,280 here) even when the expected figure is $351.50.</li>
+</ol>
+
+<h2>Recommendation</h2>
+
+<p>Put the layer count and the attic check into the acquisition walkthrough. On this house, a second layer is worth $4,641.50 off the price you would have offered from an overlay quote, and you cannot recover that after closing. When the house passes both gates, the overlay saves $2,274.50 on 24 squares and survives any credit up to $4,549 at a 50% hit rate, so take it unless the listing needs a transferable manufacturer warranty. When the attic is stained or the rake shows two layers, budget the tear-off at the full expected figure and hold the worst-case deck cash on top.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> carries this decision into the rest of the deal. Enter the roof in its rehab tab at the figure from B24 or B18, whichever the gate allows, and load the same house three times in the side-by-side comparison with the Case A, B and C roof lines. The holding cost section shows the extra tear-off day, and the deal summary tells you whether the purchase price still works once the second layer is in the budget.</p>`,
+  },
+  {
     slug: 'construction-scaffolding-rental-cost-calculator-excel',
     title: 'Construction Scaffolding Rental Cost Calculator in Excel: Price Each Face by the Days It Stands',
     metaTitle: 'Construction Scaffold Rental Cost Calculator | SheetCraft',
