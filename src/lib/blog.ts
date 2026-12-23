@@ -16,6 +16,182 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-dirt-hauling-cost-per-load-calculator-excel',
+    title: 'Construction Dirt Hauling Cost Per Load Calculator in Excel: Clay Fills the Scale Before the Box',
+    metaTitle: 'Dirt Hauling Cost Per Load Calculator Excel | SheetCraft',
+    metaDescription: 'Construction dirt hauling cost per load calculator in Excel: 3,000 yards of wet clay is 210 loads by weight, 157 by volume. Price the trucks and the gate.',
+    targetKeyword: 'construction dirt hauling cost per load calculator Excel',
+    secondaryKeywords: ['bank to loose cubic yards conversion', 'dump truck cycle time', 'how many truckloads of dirt', 'excavation export cost per yard', 'clean fill dump fees'],
+    excerpt: 'A 3,000 yard clay export is 157 loads if you count by the box and 210 if you count by the legal weight, a $21,602.50 hole in the bid. This construction dirt hauling cost per load calculator in Excel runs both counts, sizes the truck fleet by cost per load and reads the unit hiding in the dump quote.',
+    publishedAt: '2026-12-23',
+    readTime: 11,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-dirt-hauling-cost-per-load-calculator-excel.png',
+    imageAlt: 'Excavator heaping wet clay above the sides of a dump truck beside a rectangular basement excavation, with two more dump trucks waiting in line on a gravel road',
+    content: `<p>Most dirt hauling bids start with a yardage from the takeoff and a truck size, and the careful ones add swell. On the basement export below, the careful version still comes up 53 loads and $21,602.50 short. A construction dirt hauling cost per load calculator in Excel has to work out two load counts, one from the size of the box and one from the legal weight of the truck, and carry the larger. With wet clay the weight decides, and the trailer leaves the site three-quarters full.</p>
+
+<p>The example is a basement dig in Illinois that sends 3,000 bank cubic yards of wet clay to a fill site 28 minutes away. The 3,000 yards is the cut minus the soil that stays for backfill, measured in the ground. Truck rates, crew cost, travel times, empty weights and dump fees are my assumptions, so replace them with your quotes. Soil weights come from Caterpillar's published density table, weight limits from federal and Illinois law, and acceptance rules from the Illinois Administrative Code.</p>
+
+<h2>Swell fills the box, but weight fills the truck</h2>
+
+<p>Soil in the ground is counted in bank cubic yards. Once a bucket breaks it up it takes more room and is counted in loose cubic yards. Caterpillar lists wet clay at 3,500 pounds per bank yard and 2,800 pounds per loose yard, which is 25 percent swell. The Army's earthmoving manual, FM 5-434, puts the swell of wet clay at 40 percent and its bank weight anywhere from 3,360 to 4,200 pounds. Both sources tell you to test your own soil.</p>
+
+<p>The federal limit on the Interstate system is 80,000 pounds gross (23 CFR 658.17), and Illinois sets the same figure for combinations of five or more axles (625 ILCS 5/15-111). Axle limits and the bridge formula can bring it lower. States set some of their own limits off the Interstate, so check the haul route. Put the inputs at the top of the sheet:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Export, bank cubic yards</td><td>3,000</td></tr>
+<tr><td>B4</td><td>Weight in the bank, lb per cubic yard</td><td>3,500</td></tr>
+<tr><td>B5</td><td>Weight loose, lb per cubic yard</td><td>2,800</td></tr>
+<tr><td>B6</td><td>Legal gross weight, lb</td><td>80,000</td></tr>
+<tr><td>B7</td><td>Truck and trailer empty, lb</td><td>30,000</td></tr>
+<tr><td>B8</td><td>Box capacity, loose cubic yards</td><td>24</td></tr>
+<tr><td>B9</td><td>Spot and load, minutes</td><td>8</td></tr>
+<tr><td>B10</td><td>Drive loaded, minutes</td><td>28</td></tr>
+<tr><td>B11</td><td>Gate, inspection and dump, minutes</td><td>14</td></tr>
+<tr><td>B12</td><td>Drive back, minutes</td><td>26</td></tr>
+<tr><td>B13</td><td>First truck under the bucket</td><td>7:00 AM</td></tr>
+<tr><td>B14</td><td>Fill site gate closes</td><td>3:30 PM</td></tr>
+<tr><td>B15</td><td>Truck with driver, per hour</td><td>$135</td></tr>
+<tr><td>B16</td><td>Hours billed per truck per day, yard to yard</td><td>9.5</td></tr>
+<tr><td>B17</td><td>Excavator, operator and laborer, per day</td><td>$2,640</td></tr>
+<tr><td>B18</td><td>Dump fee per load</td><td>$140</td></tr>
+</tbody>
+</table>
+
+<p>Seven formulas turn the takeoff into a load count and a cycle:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it answers</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B21</td><td>Swell</td><td><code>=B4/B5-1</code></td><td>25%</td></tr>
+<tr><td>B22</td><td>Legal payload, lb</td><td><code>=B6-B7</code></td><td>50,000</td></tr>
+<tr><td>B23</td><td>Loads if the box is the limit</td><td><code>=ROUNDUP(B3&#42;B4/B5/B8,0)</code></td><td>157</td></tr>
+<tr><td>B24</td><td>Loads if the scale is the limit</td><td><code>=ROUNDUP(B3&#42;B4/B22,0)</code></td><td>210</td></tr>
+<tr><td>B25</td><td>Loads to bid</td><td><code>=MAX(B23,B24)</code></td><td>210</td></tr>
+<tr><td>B26</td><td>Round trip, minutes</td><td><code>=SUM(B9:B12)</code></td><td>76</td></tr>
+<tr><td>B27</td><td>Minutes from first truck to last departure that makes the gate</td><td><code>=ROUND((B14-B13)&#42;1440-B10,0)</code></td><td>482</td></tr>
+</tbody>
+</table>
+
+<p>Look at B24. The loose weight in B5 does not appear in it, because swell changes the volume of the clay and leaves its weight alone. On this job you can argue about 25 or 40 percent swell all afternoon and the answer stays at 210 loads. The number worth paying a lab for is B4.</p>
+
+<p>A legal load is 50,000 pounds, or 17.86 loose yards in a 24-yard box. With a 2-yard bucket that is eight full passes and a partial ninth. If the operator tops off the box instead, the clay weighs 67,200 pounds and the rig grosses 97,200, which is 17,200 over the limit.</p>
+
+<h2>Which soils weigh out before they cube out</h2>
+
+<p>Divide the payload by the box, <code>=B22/B8</code>, and you get the loose weight where the two limits cross: 2,083 pounds per yard for this trailer. Anything heavier reaches the legal weight first. Here are the same 3,000 bank yards with Caterpillar's weights for five soils:</p>
+
+<table>
+<thead><tr><th>Soil</th><th>Loose lb/yd</th><th>Bank lb/yd</th><th>Loads by box</th><th>Loads by weight</th><th>Loads to bid</th></tr></thead>
+<tbody>
+<tr><td>Topsoil</td><td>1,600</td><td>2,300</td><td>180</td><td>138</td><td>180</td></tr>
+<tr><td>Loam</td><td>2,100</td><td>2,600</td><td>155</td><td>156</td><td>156</td></tr>
+<tr><td>Dry clay</td><td>2,500</td><td>3,100</td><td>155</td><td>186</td><td>186</td></tr>
+<tr><td>Wet clay</td><td>2,800</td><td>3,500</td><td>157</td><td>210</td><td>210</td></tr>
+<tr><td>Wet sand</td><td>3,100</td><td>3,500</td><td>142</td><td>210</td><td>210</td></tr>
+</tbody>
+</table>
+
+<p>Topsoil is the only one of the five that fills this trailer before it reaches the limit. The gap between dry and wet clay is 24 loads, so a wet month before the dig is a cost item. If the hole is below the water table, price the pumping separately with the <a href="/blog/construction-dewatering-cost-calculator-excel">dewatering cost calculator</a> and use the wet weight here.</p>
+
+<p>Smaller trucks make the count worse. A three-axle dump truck with 18 feet between its outer axles is limited to 49,500 pounds in the Illinois table. If it weighs 25,000 empty, it carries 24,500 pounds and this job takes 429 loads. That can still be the right truck for a tight site, but it needs its own column with its own hourly rate and dump fee.</p>
+
+<h2>Count trucks by cost per load</h2>
+
+<p>A truck that would arrive after the gate closes is a lost trip, so each truck makes a whole number of trips per day. Here the last one has to leave the site by 3:02 PM to reach the gate at 3:30. Rows 31 to 36 test fleets of 6 to 11 trucks, with the fleet size in column A:</p>
+
+<ul>
+<li>B31, minutes between trips for one truck: <code>=MAX($B$26,A31&#42;$B$9)</code>. Once the fleet is too big for the excavator, trucks wait in line and the cycle stretches.</li>
+<li>C31, loads per day: <code>=SUMPRODUCT(INT(($B$27-ROW(INDIRECT("1:"&amp;A31))&#42;$B$9)/B31)+1)</code>. It counts the trips each truck finishes, starting one loading slot after the truck ahead of it.</li>
+<li>D31, trucks and crew per day: <code>=A31&#42;$B$15&#42;$B$16+$B$17</code>.</li>
+<li>E31, haul cost per load before the dump fee: <code>=D31/C31</code>.</li>
+<li>F31, days: <code>=ROUNDUP($B$25/C31,0)</code>.</li>
+<li>G31, whole job with dump fees: <code>=F31&#42;D31+$B$25&#42;$B$18</code>.</li>
+</ul>
+
+<table>
+<thead><tr><th>Row</th><th>A: Trucks</th><th>B: Cycle, min</th><th>C: Loads/day</th><th>D: Cost/day</th><th>E: Haul cost/load</th><th>F: Days</th><th>G: Job total</th></tr></thead>
+<tbody>
+<tr><td>31</td><td>6</td><td>76</td><td>39</td><td>$10,335.00</td><td>$265.00</td><td>6</td><td>$91,410.00</td></tr>
+<tr><td>32</td><td>7</td><td>76</td><td>45</td><td>$11,617.50</td><td>$258.17</td><td>5</td><td>$87,487.50</td></tr>
+<tr><td>33</td><td>8</td><td>76</td><td>51</td><td>$12,900.00</td><td>$252.94</td><td>5</td><td>$93,900.00</td></tr>
+<tr><td>34</td><td>9</td><td>76</td><td>57</td><td>$14,182.50</td><td>$248.82</td><td>4</td><td>$86,130.00</td></tr>
+<tr><td>35</td><td>10</td><td>80</td><td>60</td><td>$15,465.00</td><td>$257.75</td><td>4</td><td>$91,260.00</td></tr>
+<tr><td>36</td><td>11</td><td>88</td><td>60</td><td>$16,747.50</td><td>$279.12</td><td>4</td><td>$96,390.00</td></tr>
+</tbody>
+</table>
+
+<p>The Army manual sizes the fleet as truck cycle divided by loader cycle, plus one, so that the excavator never waits. Here that is 76 divided by 8, plus 1, or 10.5 trucks, rounded up to 11. That rule protects production, and it costs $10,260 more than nine trucks on this job. Nine is the largest fleet that does not queue at the bucket.</p>
+
+<p>The last day needs its own dispatch. Nine trucks move 171 loads in three days and leave 39, which is exactly what six trucks haul in a day. Send six on day four and the job drops from $86,130.00 to $82,282.50. Call the trucker the afternoon before, because a truck released at noon may still be billed for a minimum number of hours.</p>
+
+<h2>What the wrong load count does to the bid</h2>
+
+<p>Run three load counts through the same nine-truck fleet. Put the counts in B45:B47: <code>=ROUNDUP(B3/B8,0)</code> for the box with no swell, <code>=B23</code> for the box with swell, and <code>=B25</code> for the larger of box and weight. Days in C45 are <code>=ROUNDUP(B45/$C$34,0)</code> and the cost in D45 is <code>=C45&#42;$D$34+B45&#42;$B$18</code>.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Method</th><th>B: Loads</th><th>C: Days</th><th>D: Cost</th><th>Short by</th></tr></thead>
+<tbody>
+<tr><td>45</td><td>Bank yards divided by box</td><td>125</td><td>3</td><td>$60,047.50</td><td>$26,082.50</td></tr>
+<tr><td>46</td><td>Loose yards divided by box</td><td>157</td><td>3</td><td>$64,527.50</td><td>$21,602.50</td></tr>
+<tr><td>47</td><td>Larger of box and weight</td><td>210</td><td>4</td><td>$86,130.00</td><td>$0.00</td></tr>
+</tbody>
+</table>
+
+<p>Adding swell recovers $4,480 of a $26,082.50 error. The rest only shows up when somebody asks what the load weighs. The full price works out to $28.71 per bank yard, which is the unit to carry in the bid, because a surveyor measures the hole while your trucker counts loads. If the export is a pay item, state the unit in the proposal and log it the way the <a href="/blog/construction-unit-price-contract-tracker-excel">unit price contract tracker</a> does.</p>
+
+<h2>Read the unit on the dump quote and the truck quote</h2>
+
+<p>Fill sites do not all count the same way. For its own state fee, Illinois lets operators measure either tons on a certified scale or cubic yards "based on the known capacity of the hauling vehicle." Commercial quotes can follow either method, or charge a flat price per load. Enter three sample quotes in B50:B52, the billed quantity in C50:C52 and the total in D:</p>
+
+<table>
+<thead><tr><th>Row</th><th>Quoted by</th><th>B: Price</th><th>C: Billed quantity</th><th>Formula in C</th><th>D: Total</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>Load</td><td>$140.00</td><td>210</td><td><code>=B25</code></td><td>$29,400.00</td></tr>
+<tr><td>51</td><td>Ton, by scale</td><td>$5.75</td><td>5,250</td><td><code>=B3&#42;B4/2000</code></td><td>$30,187.50</td></tr>
+<tr><td>52</td><td>Yard, by truck capacity</td><td>$5.90</td><td>5,040</td><td><code>=B25&#42;B8</code></td><td>$29,736.00</td></tr>
+</tbody>
+</table>
+
+<p>The third quote is the one that fools people. You move 3,750 loose yards and pay for 5,040, because each trailer is billed at 24 yards and carries 17.86. The $5.90 price is really $7.93 per yard of clay delivered.</p>
+
+<p>The truck quote has the same question in it. Nine trucks by the hour for four days cost $46,170. A hauler who offers $215 per load would charge $45,150 for the same work, and the two look equal until the fill site gets busy. Change B11 from 14 minutes to 34. The nine trucks now make 45 loads a day, the job takes a fifth day, and the total goes from $86,130.00 to $100,312.50. By the hour, you pay for that wait. By the load, the hauler does, unless the quote has a waiting time clause. Ask for the free minutes and the rate after them, and check fuel surcharges against your <a href="/blog/construction-diesel-fuel-cost-tracker-by-job-excel">diesel cost tracker</a>.</p>
+
+<h2>The fill site can refuse the load</h2>
+
+<p>Every price above assumes the gate accepts the soil. Illinois shows how strict that can be. Under 35 Ill. Adm. Code 1100.205, a clean construction or demolition debris fill operation must have this in hand for the soil it takes:</p>
+
+<ul>
+<li>A certification from the owner or operator of the source site that it is not a potentially impacted property, or one from a licensed professional engineer or geologist, backed by lab results, that the soil is uncontaminated.</li>
+<li>Test results showing soil pH between 6.25 and 9.0, in both cases.</li>
+<li>An inspection of every load with a photoionization detector or similar instrument. Any reading above background means the load must be rejected.</li>
+</ul>
+
+<p>Other states have their own rules, so ask the fill site for its acceptance package before you bid. A rejected trailer costs at least one wasted round trip, 76 minutes at $135 an hour, or $171, and the clay still needs somewhere to go. Suppose ten loads, 250 tons, end up at a landfill that charges $48 a ton. That is $12,000 against the $1,400 you carried. Write the bid as clean soil only, with a unit price per ton for anything the fill site refuses, and read the <a href="/blog/construction-differing-site-conditions-claim-calculator-excel">differing site conditions claim calculator</a> before you price contaminated soil as a change.</p>
+
+<h2>Check the soil weight after day one</h2>
+
+<p>The scale tickets from the first day will tell you whether B4 was right. Fifty-seven legal loads are 1,425 tons, which should empty 814 bank yards from the hole. Have the crew measure the cut that evening. If only 750 yards are gone, the clay weighs <code>=1425&#42;2000/750</code>, or 3,800 pounds per bank yard. Type that into B4 and the job becomes 228 loads. Nine trucks can still haul them in four days, so the cost is 18 more dump fees, $2,520, and there is no light last day to trim.</p>
+
+<p>Before the bid goes out, confirm these items:</p>
+
+<ol>
+<li>B3 is in bank yards, net of backfill, and comes from the same <a href="/blog/construction-material-takeoff-spreadsheet">material takeoff</a> as the excavation line.</li>
+<li>B4 comes from the geotechnical report: dry unit weight in pounds per cubic foot, times one plus the moisture content, times 27.</li>
+<li>B7 comes from the hauler's own empty scale ticket for the trucks that will show up.</li>
+<li>B11 is what the fill site's regular haulers wait at the hour you will be there.</li>
+<li>Street sweeping, flaggers, soil testing and haul route permits have their own lines. None of them is in the $86,130.</li>
+</ol>
+
+<h2>Recommendation</h2>
+
+<p>Bid the larger of the two load counts, which for clay and wet sand in a highway trailer will be the weight count. Hire the largest fleet that does not queue at the excavator, nine trucks here, and cut it to six on the last day. Take the per-load truck price when it is close to the hourly one, since the wait at the gate is the part you control least. Get the acceptance paperwork signed before the first truck is ordered.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> is where these numbers go once you win the job. Enter three budget lines, $46,170 for trucks, $10,560 for the excavator crew and $29,400 for dump fees, then log each hauler and fill site invoice against its line as it comes in. After day one, dump fees should stand at $7,980 for 57 loads. If the invoice shows more loads than that for the same hole, the soil is heavier than the bid or the trailers are leaving light, and you have three days left to fix it.</p>`,
+  },
+  {
     slug: 'house-flip-roof-replacement-vs-overlay-calculator-excel',
     title: 'House Flip Roof Replacement vs Overlay Calculator in Excel: Count the Layers Before You Price the Roof',
     metaTitle: 'Roof Replacement vs Overlay Calculator Excel | SheetCraft',
