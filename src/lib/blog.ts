@@ -16,6 +16,162 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-traffic-control-flagger-cost-calculator-excel',
+    title: 'Construction Traffic Control Flagger Cost Calculator in Excel: The Permit Hours Set the Price',
+    metaTitle: 'Traffic Control Flagger Cost Calculator Excel | SheetCraft',
+    metaDescription: 'Construction traffic control flagger cost calculator in Excel: a 9 to 4 permit window turns 8 closure days into 12. Price flaggers and crew by the hour.',
+    targetKeyword: 'construction traffic control flagger cost calculator Excel',
+    secondaryKeywords: ['lane closure cost per day', 'flagger cost per day', 'traffic control plan cost', 'automated flagger assistance device cost', 'police detail cost construction'],
+    excerpt: 'A permit that limits a lane closure to 9:00 AM to 4:00 PM turns an eight-day water main into 12 closure days and leaves the bid $28,116 short. This construction traffic control flagger cost calculator in Excel counts the days from the permit hours, then prices flaggers, devices, police details and the crew in the trench.',
+    publishedAt: '2026-12-24',
+    readTime: 10,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-traffic-control-flagger-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a two-lane street with orange cones closing one lane around an open trench with a blue water main, stacked steel road plates and an excavator',
+    content: `<p>A crew that lays 20 feet of water main an hour needs eight days for 1,200 feet, so eight days of flaggers go into the bid. Then the permit arrives with a lane closure window of 9:00 AM to 4:00 PM, and the same crew needs 12 days. A construction traffic control flagger cost calculator in Excel has to start from the hours the lane may be closed, because those hours set the number of closure days for the flaggers and for everyone standing in the trench. On the job below, pricing eight days leaves the bid $28,116 short, and only $8,716 of that is traffic control.</p>
+
+<p>The example is a main in one lane of a two-lane street posted at 35 mph, with traffic alternating past the work. The hours and city fees come from Fresno, California, which publishes both. Production, wages, rental prices and the $700 plan drawing are my assumptions, so replace them with your quotes.</p>
+
+<h2>The permit window sets the crew's day</h2>
+
+<p>Fresno's traffic control policy (210.01, revised November 2022) limits work hours to 9:00 AM to 4:00 PM unless the city approves other hours in writing. Device setup can begin at 8:30 AM, and everything must be out of the right-of-way before 4:30 PM. Trenches have to be backfilled or plated outside working hours. Your city will have its own version of these rules, so read the permit conditions before you fill in the sheet:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Length of main, feet</td><td>1,200</td></tr>
+<tr><td>B4</td><td>Production, feet per working hour</td><td>20</td></tr>
+<tr><td>B5</td><td>Work may start</td><td>9:00 AM</td></tr>
+<tr><td>B6</td><td>Work must stop</td><td>4:00 PM</td></tr>
+<tr><td>B7</td><td>Device setup, and again for pickup, hours</td><td>0.5</td></tr>
+<tr><td>B8</td><td>Pull plates and open the trench, hours</td><td>0.5</td></tr>
+<tr><td>B9</td><td>Backfill or plate before reopening, hours</td><td>1</td></tr>
+<tr><td>B10</td><td>Crew lunch, hours</td><td>0.5</td></tr>
+<tr><td>B11</td><td>Pipe crew and equipment, per day</td><td>$4,850</td></tr>
+<tr><td>B12</td><td>Flagging crew, people</td><td>3</td></tr>
+<tr><td>B13</td><td>Billed rate, first 8 hours</td><td>$62</td></tr>
+<tr><td>B14</td><td>Billed rate after 8 hours</td><td>$93</td></tr>
+<tr><td>B15</td><td>Loading and travel billed per day, hours</td><td>1</td></tr>
+<tr><td>B16</td><td>Signs, cones, truck and trench plates, per day</td><td>$375</td></tr>
+<tr><td>B17</td><td>City field inspection, per day</td><td>$37</td></tr>
+<tr><td>B18</td><td>Plan drawing ($700) and city review ($300)</td><td>$1,000</td></tr>
+</tbody>
+</table>
+
+<p>The $37 inspection and $300 review are Fresno's fees effective July 1, 2026, for a plan that covers a lane closure or flagging. The policy charges inspections by the number of working days shown on the plan. The formulas turn the window into days, and the days into money:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it answers</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B21</td><td>Hours of pipe laying per closure day</td><td><code>=ROUND((B6-B5)&#42;24,2)-B8-B9-B10</code></td><td>5</td></tr>
+<tr><td>B22</td><td>Feet per closure day</td><td><code>=B21&#42;B4</code></td><td>100</td></tr>
+<tr><td>B23</td><td>Closure days</td><td><code>=ROUNDUP(B3/B22,0)</code></td><td>12</td></tr>
+<tr><td>B24</td><td>Hours billed per flagger per day</td><td><code>=ROUND((B6-B5)&#42;24,2)+2&#42;B7+B15</code></td><td>9</td></tr>
+<tr><td>B25</td><td>Flagging labor per day</td><td><code>=B12&#42;(MIN(B24,8)&#42;B13+MAX(B24-8,0)&#42;B14)</code></td><td>$1,767</td></tr>
+<tr><td>B26</td><td>Traffic control per closure day</td><td><code>=B25+B16+B17</code></td><td>$2,179</td></tr>
+<tr><td>B27</td><td>Traffic control line in the bid</td><td><code>=B23&#42;B26+B18</code></td><td>$27,148</td></tr>
+<tr><td>B28</td><td>Pipe crew for the same days</td><td><code>=B23&#42;B11</code></td><td>$58,200</td></tr>
+<tr><td>B29</td><td>Both lines</td><td><code>=B27+B28</code></td><td>$85,348</td></tr>
+</tbody>
+</table>
+
+<p>Keep the <code>ROUND</code> in B21. Excel stores clock times as fractions of a day, and a tiny remainder in the subtraction can push <code>ROUNDUP</code> to a 13th day.</p>
+
+<h2>What the eight-day bid leaves out</h2>
+
+<p>The production sheet divides 1,200 feet by 160 feet a day, <code>=ROUNDUP(B3/(8&#42;B4),0)</code>, and gets eight. Here is that bid next to the one the permit allows:</p>
+
+<table>
+<thead><tr><th>Line</th><th>8 days, from the production sheet</th><th>12 days, from the permit</th><th>Short by</th></tr></thead>
+<tbody>
+<tr><td>Traffic control</td><td>$18,432</td><td>$27,148</td><td>$8,716</td></tr>
+<tr><td>Pipe crew</td><td>$38,800</td><td>$58,200</td><td>$19,400</td></tr>
+<tr><td>Total</td><td>$57,232</td><td>$85,348</td><td>$28,116</td></tr>
+</tbody>
+</table>
+
+<p>Correcting the flagger line alone would recover less than a third of the gap. The pipe crew is paid for eight hours and lays pipe for five, and no traffic control quote will ever show you that cost. If you have your own footage records, use them in B4. The <a href="/blog/construction-crew-productivity-rate-tracker-excel">crew productivity rate tracker</a> gives you feet per hour from past jobs, and you want the rate for hours actually spent laying pipe, with setup and backfill taken out.</p>
+
+<h2>One more hour of closure is worth $11,268</h2>
+
+<p>Set up four windows in rows 34 to 37, with the start in column A and the stop in column B. These formulas go in row 34 and copy down:</p>
+
+<ul>
+<li>C34, laying hours: <code>=ROUND((B34-A34)&#42;24,2)-$B$8-$B$9-$B$10</code></li>
+<li>D34, closure days: <code>=ROUNDUP($B$3/(C34&#42;$B$4),0)</code></li>
+<li>E34, hours billed per flagger: <code>=ROUND((B34-A34)&#42;24,2)+2&#42;$B$7+$B$15</code></li>
+<li>F34, traffic control: <code>=D34&#42;($B$12&#42;(MIN(E34,8)&#42;$B$13+MAX(E34-8,0)&#42;$B$14)+$B$16+$B$17)+$B$18</code></li>
+<li>G34, pipe crew: <code>=D34&#42;$B$11</code></li>
+<li>H34, total: <code>=F34+G34</code></li>
+</ul>
+
+<table>
+<thead><tr><th>Row</th><th>A: Start</th><th>B: Stop</th><th>C: Laying hours</th><th>D: Days</th><th>E: Flagger hours</th><th>F: Traffic control</th><th>G: Pipe crew</th><th>H: Total</th></tr></thead>
+<tbody>
+<tr><td>34</td><td>10:00 AM</td><td>3:00 PM</td><td>3</td><td>20</td><td>7</td><td>$35,280</td><td>$97,000</td><td>$132,280</td></tr>
+<tr><td>35</td><td>9:00 AM</td><td>3:00 PM</td><td>4</td><td>15</td><td>8</td><td>$29,500</td><td>$72,750</td><td>$102,250</td></tr>
+<tr><td>36</td><td>9:00 AM</td><td>4:00 PM</td><td>5</td><td>12</td><td>9</td><td>$27,148</td><td>$58,200</td><td>$85,348</td></tr>
+<tr><td>37</td><td>8:00 AM</td><td>4:00 PM</td><td>6</td><td>10</td><td>10</td><td>$25,580</td><td>$48,500</td><td>$74,080</td></tr>
+</tbody>
+</table>
+
+<p>Between rows 35 and 37 the traffic control line moves by $3,920 and the pipe crew by $24,250. Starting at 8:00 instead of 9:00 adds an hour of overtime for each flagger and still saves $11,268, because two whole days disappear. Find out who can approve different hours. In Fresno it is the City Traffic Engineer or the Construction Manager, in advance and in writing. Ask before you bid, and bid the standard window until the answer is on paper.</p>
+
+<h2>Price the flagging crew by station</h2>
+
+<p>The federal manual on traffic control devices, the MUTCD, says a one-lane, two-way section should have a flagger at each end. When the section is short enough to see from one end to the other, one flagger may control both directions. I carry a third person here, who sets signs, covers breaks and drives the truck. The lane stays closed through lunch, so somebody has to hold each paddle.</p>
+
+<p>An automated flagger assistance device, or AFAD, is a remote-controlled stop and slow sign or a gate with lights. It takes a person out of the road, and it saves labor only under a condition many quotes skip. The MUTCD requires two flaggers for these devices unless a single operator has an unobstructed view of the devices and of approaching traffic in both directions. Put headcount in column B, device rental in column C, and price each crew with <code>=B42&#42;$B$25/$B$12+C42+$B$16+$B$17</code> in D42 and <code>=D42&#42;$B$23+$B$18</code> in E42:</p>
+
+<table>
+<thead><tr><th>Row</th><th>Setup</th><th>B: People</th><th>C: AFAD rental/day</th><th>D: Per day</th><th>E: 12 days with plan</th></tr></thead>
+<tbody>
+<tr><td>42</td><td>Flagger at each end, plus relief</td><td>3</td><td>$0</td><td>$2,179</td><td>$27,148</td></tr>
+<tr><td>43</td><td>Single flagger, plus relief</td><td>2</td><td>$0</td><td>$1,590</td><td>$20,080</td></tr>
+<tr><td>44</td><td>AFAD pair, one operator with clear view, plus relief</td><td>2</td><td>$260</td><td>$1,850</td><td>$23,200</td></tr>
+<tr><td>45</td><td>AFAD pair, view blocked, two operators, plus relief</td><td>3</td><td>$260</td><td>$2,439</td><td>$30,268</td></tr>
+</tbody>
+</table>
+
+<p>A curve or a parked delivery truck moves you from row 44 to row 45 and turns a $3,948 saving into a $3,120 extra. Walk the street before you price the device, and remember that the approved plan decides which row you are in. Side streets and driveways inside the closure can add stations too. On a public job, check the wage determination for the flagger classification and run it through the <a href="/blog/construction-prevailing-wage-fringe-calculator-excel">prevailing wage fringe calculator</a> before you accept $62 an hour.</p>
+
+<h3>Police details follow a different rule</h3>
+
+<p>Whether you need an officer depends on state and local rules. In Massachusetts, 700 CMR 6.05 makes police details the default on public works projects on what it calls high speed roads, and certified road flaggers the default on low speed roads. The awarding authority can depart from either default when its safety plan supports it.</p>
+
+<p>Pay is where estimates go wrong. The same regulation pays details and flaggers only for time spent controlling traffic, except where a municipal contract is covered by a conflicting union agreement or local bylaw. So ask the police department for its minimum shift in writing. At a sample $75 an hour, a 4.5-hour closure costs $337.50 by the clock and $600 under an eight-hour minimum: <code>=75&#42;MAX(4.5,8)</code>.</p>
+
+<h2>When a round-the-clock closure wins</h2>
+
+<p>If the lane can stay closed overnight, temporary signals can run the alternating traffic and the crew stops opening and closing the street every day. Assume seven laying hours out of eight. The job takes <code>=ROUNDUP(B3/(7&#42;B4),0)</code> days in B48, which is nine, with no daily flagging crew. The most you can then pay for everything that replaces the flaggers is <code>=B29-B48&#42;(B11+B17)-B18</code>, or $40,365.</p>
+
+<p>Get one quote for signals, barrier, night lighting, delivery and removal, and compare it with that figure. The MUTCD calls anything over three days in one place long-term stationary work. It requires retroreflective or illuminated devices for it, and advises against AFADs. Some streets will never qualify, so ask the city before you ask the rental company.</p>
+
+<h2>Put the closure on the calendar and in the contract</h2>
+
+<p>Enter the start date in B52. With Monday, May 3, 2027, the last closure day is <code>=WORKDAY(B52,B23-1)</code>, or May 18. The eight-day version would have promised the owner May 12. Add your holiday list as the third argument, since a policy like Fresno's follows the city holiday schedule.</p>
+
+<p>The plan has a deadline of its own. Fresno wants it at least five business days before work starts, and moves the start back a day if a plan sent in less than eight business days ahead needs more than two reviews. Use the longer lead: <code>=WORKDAY(B52,-8)</code> gives April 21. Changes to the approved days must be requested in writing by 10:00 AM at least two business days ahead, so a rained-out morning cannot simply be swapped for Saturday. If your flagging company bills a four-hour minimum for a same-day cancellation, that morning costs <code>=B12&#42;4&#42;B13</code>, or $744, before the pipe crew. Record it in the <a href="/blog/construction-weather-delay-log-excel">weather delay log</a> the same day.</p>
+
+<p>Then write the window into the proposal. Mine would say: "Price includes 12 lane closure days, 9:00 AM to 4:00 PM. Added closure days or shorter hours directed by the city or owner are $7,029 per day." That is B26 plus B11 at cost, so add your markup. On federal-aid highway jobs, 23 CFR 630.1108(f) says traffic control cannot be buried in other pay items, and that lump sum items should include a contingency provision for changes outside the contractor's control. If the bid form gives you a unit price per day, track it like any other quantity in the <a href="/blog/construction-unit-price-contract-tracker-excel">unit price contract tracker</a>.</p>
+
+<h2>What to check before the bid goes out</h2>
+
+<ol>
+<li><strong>Trench protection.</strong> Fresno requires concrete barrier beside any excavation deeper than two feet within 15 feet of the travel lane, unless plates or another barrier protect it. Barrier is not in the $85,348.</li>
+<li><strong>Who may set the devices.</strong> Fresno requires a contractor with a C-31 traffic control license to set up the closure. If your city has a similar rule, your own laborers cannot do it.</li>
+<li><strong>Signals nearby.</strong> In Fresno, a closure within 250 feet of a signalized intersection must extend to both sides of it, which means more signs and possibly more flaggers.</li>
+<li><strong>Truck access.</strong> Dump trucks wait for the same alternating traffic as everyone else. Add that wait to the cycle time in the <a href="/blog/construction-dirt-hauling-cost-per-load-calculator-excel">dirt hauling cost calculator</a>.</li>
+<li><strong>The current manual.</strong> OSHA (29 CFR 1926.201) ties flagging to Part 6 of the 2009 MUTCD, while the Federal Highway Administration has moved to the 11th edition. I read the December 2023 text of that edition. A revision with minor technical corrections took effect on March 5, 2026, and states adopt on their own dates, so confirm which version your permit office uses.</li>
+</ol>
+
+<h2>Recommendation</h2>
+
+<p>Get the closure hours in writing, compute the closure days from them, and carry those days in both the traffic control line and the crew line. Ask for a longer window before you try to trim the flagging crew: on this job one extra hour is worth $11,268, and dropping to a single flagger is worth $7,068. Name the days and hours in the proposal, with a price for each added day.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> keeps the two lines side by side once you start. Enter $27,148 for traffic control and $58,200 for the pipe crew, then log each flagging invoice and crew cost against its line. After three closure days you should have 300 feet in the ground. If you have 255, <code>=ROUNDUP(B3/(255/3),0)</code> says the job will take 15 days, and three added days at $7,029 are $21,087. You will know that on day three, with time to ask the city for an 8:00 AM start.</p>`,
+  },
+  {
     slug: 'construction-dirt-hauling-cost-per-load-calculator-excel',
     title: 'Construction Dirt Hauling Cost Per Load Calculator in Excel: Clay Fills the Scale Before the Box',
     metaTitle: 'Dirt Hauling Cost Per Load Calculator Excel | SheetCraft',
