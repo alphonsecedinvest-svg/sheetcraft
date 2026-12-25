@@ -16,6 +16,154 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-special-inspection-materials-testing-cost-calculator-excel',
+    title: 'Construction Special Inspection and Materials Testing Cost Calculator in Excel: Why $129 an Hour Costs $199',
+    metaTitle: 'Special Inspection Cost Calculator Excel | SheetCraft',
+    metaDescription: 'Construction special inspection and materials testing cost calculator in Excel: 4 and 8 hour minimums turn a $129 inspector into $199 per hour on site.',
+    targetKeyword: 'construction special inspection and materials testing cost calculator Excel',
+    secondaryKeywords: ['special inspection cost per hour', 'materials testing lab rates', 'concrete cylinder testing cost', 'who pays for special inspections', 'special inspection minimum charge'],
+    excerpt: 'A testing lab that bills in four and eight hour blocks turned 111.5 hours on site into 172 billed hours. This calculator prices the visits, splits the cost between owner and contractor, and shows why a $150 lab can beat a $129 lab.',
+    publishedAt: '2026-12-25',
+    readTime: 10,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-special-inspection-materials-testing-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a technician filling a concrete test cylinder beside five finished cylinders and a slump cone, with a four-story steel frame and a concrete pump boom behind',
+    content: `<p>A testing lab quotes $129 an hour for its inspectors, the estimator counts 111.5 hours on site, and the invoices come in $8,116.68 over the budget. Nobody raised the rate. The lab bills in blocks of four and eight hours, so 111.5 hours on site became 172 hours on paper, and the $129 inspector cost $199 for each hour spent looking at the work. A construction special inspection and materials testing cost calculator in Excel has to count visits and the length of each one, because the rate alone tells you very little.</p>
+
+<p>The billing terms below come from a real contract: the fee schedule that the City of La Habra, California, put into effect with Twining, Inc. on July 1, 2026 (the attached rate sheet still carries a 2022-2023 title). The building is my own example, a four-story steel frame with 12,000 square feet per floor. Replace its visits, hours and yardage with yours, and the rates with the ones in your lab's proposal.</p>
+
+<h2>Find out whose budget it belongs in first</h2>
+
+<p>Many contractors carry the whole testing program in the bid. The International Building Code points the other way. Section 1704.2 of the 2024 edition says the owner or the owner's authorized agent, "other than the contractor," shall employ the agency that provides special inspections and tests. The exception is a contractor who is also the owner.</p>
+
+<p>The standard AIA general conditions (A201-2017, section 13.4) follow the same line. The owner arranges and pays for tests that building codes require the owner to buy. The contractor pays for other tests the contract documents already call for, unless they say otherwise. And when a test reveals work that does not comply, section 13.4.3 makes the contractor pay for the repeated procedures and for the architect's extra time.</p>
+
+<p>So there are two budgets. The owner needs the full program. The contractor needs a smaller line for repeats, wasted trips and whatever the specification assigns to the contractor. Read the testing section of the specification before you decide which one you are building.</p>
+
+<h2>The billing terms go in before the schedule</h2>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Inspector or technician, per hour</td><td>$129</td></tr>
+<tr><td>B4</td><td>Hours billed when the inspector arrives and there is no work</td><td>2</td></tr>
+<tr><td>B5</td><td>Hours billed for a visit of 1 to 4 hours</td><td>4</td></tr>
+<tr><td>B6</td><td>Hours billed for a visit over 4 and up to 8 hours</td><td>8</td></tr>
+<tr><td>B7</td><td>Pickup, per cylinder</td><td>$30</td></tr>
+<tr><td>B8</td><td>Compression test, per 4x8 cylinder</td><td>$37</td></tr>
+<tr><td>B9</td><td>Cylinders per set (my assumption)</td><td>5</td></tr>
+<tr><td>B10</td><td>Modified Proctor, one soil type</td><td>$190</td></tr>
+<tr><td>B11</td><td>Administrative fee on every invoice</td><td>4%</td></tr>
+<tr><td>B12</td><td>Saturday pickup, per hour, two-hour minimum</td><td>$165</td></tr>
+</tbody>
+</table>
+
+<p>Five cylinders give you one break at 7 days, three at 28 days and one spare. The three at 28 days are the part you cannot trim: ACI 318-19 counts a strength test as the average of at least three 4x8 cylinders, or two 6x12 cylinders. I left out nuclear gauge rental ($11 an hour on this schedule), mileage and parking.</p>
+
+<h2>Turn the construction schedule into billed hours</h2>
+
+<p>Each row is a type of visit. Hours on site follow the crew, because the code table for concrete lists placement and specimen sampling as continuous inspection, and the soils table does the same for density and lift thickness during fill. The inspector stays as long as the pour or the fill runs. Reinforcement checks are periodic, so they are short.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Work</th><th>Visits (B)</th><th>Hours on site (C)</th><th>Cubic yards (D)</th><th>Square feet (E)</th><th>Billed hours (F)</th><th>Cylinder sets (G)</th><th>Cost (H)</th></tr></thead>
+<tbody>
+<tr><td>16</td><td>Building pad fill</td><td>4</td><td>6</td><td>0</td><td>0</td><td>8</td><td>0</td><td>$4,128</td></tr>
+<tr><td>17</td><td>Footing rebar check</td><td>3</td><td>1.5</td><td>0</td><td>0</td><td>4</td><td>0</td><td>$1,548</td></tr>
+<tr><td>18</td><td>Footing pour</td><td>3</td><td>3.5</td><td>90</td><td>0</td><td>4</td><td>1</td><td>$2,553</td></tr>
+<tr><td>19</td><td>Field welding and bolting</td><td>10</td><td>5</td><td>0</td><td>0</td><td>8</td><td>0</td><td>$10,320</td></tr>
+<tr><td>20</td><td>Deck rebar check</td><td>3</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>$1,548</td></tr>
+<tr><td>21</td><td>Elevated deck pour</td><td>3</td><td>5.5</td><td>160</td><td>12,000</td><td>8</td><td>3</td><td>$6,111</td></tr>
+</tbody>
+</table>
+
+<p>Three formulas fill the last three columns:</p>
+
+<ul>
+<li>F16, the hours the lab will invoice for one visit: <code>=IF(C16=0,$B$4,IF(C16&lt;=$B$5,$B$5,IF(C16&lt;=$B$6,$B$6,$B$6+(C16-$B$6)&#42;1.5)))</code>. The last branch prices time past eight hours at time and a half, which this schedule applies through the twelfth hour on weekdays.</li>
+<li>G16, the cylinder sets for one pour: <code>=IF(D16=0,0,MAX(1,ROUNDUP(D16/150,0),ROUNDUP(E16/5000,0)))</code></li>
+<li>H16, the cost of the row: <code>=B16&#42;(F16&#42;$B$3+G16&#42;$B$9&#42;($B$7+$B$8))</code></li>
+</ul>
+
+<p>The set count uses the ACI 318-19 minimum for each mixture: one test a day, one per 150 cubic yards, and one per 5,000 square feet of slab or wall surface. On the deck pour, 160 yards would need two sets, but 12,000 square feet needs three. An estimator who counts yards alone is a set short on every deck. Your specification can ask for more, and one test per 100 yards is a common version. If your yardage is still rough, settle it first with the <a href="/blog/concrete-estimating-spreadsheet-excel">concrete estimating spreadsheet</a>.</p>
+
+<p>Below the schedule, seven cells give the owner a budget and show what the blocks add to it:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it answers</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B24</td><td>Program before the administrative fee</td><td><code>=SUM(H16:H21)+B10</code></td><td>$26,398.00</td></tr>
+<tr><td>B25</td><td>Total the lab will invoice</td><td><code>=B24&#42;(1+B11)</code></td><td>$27,453.92</td></tr>
+<tr><td>B26</td><td>Hours on site</td><td><code>=SUMPRODUCT(B16:B21,C16:C21)</code></td><td>111.5</td></tr>
+<tr><td>B27</td><td>Hours billed</td><td><code>=SUMPRODUCT(B16:B21,F16:F21)</code></td><td>172</td></tr>
+<tr><td>B28</td><td>Price per hour actually on site</td><td><code>=B27&#42;B3/B26</code></td><td>$199.00</td></tr>
+<tr><td>B29</td><td>Budget built on site hours alone</td><td><code>=(B24-(B27-B26)&#42;B3)&#42;(1+B11)</code></td><td>$19,337.24</td></tr>
+<tr><td>B30</td><td>Shortfall of that budget</td><td><code>=B25-B29</code></td><td>$8,116.68</td></tr>
+</tbody>
+</table>
+
+<p>The steel visits do half of the damage. Ten five-hour visits are billed as ten eight-hour visits, which is 30 paid hours with nobody on site.</p>
+
+<h2>The $150 lab is cheaper than the $129 lab</h2>
+
+<p>Other clients buy on other terms. Utah's state construction division publishes its inspection rates, updated July 8, 2026: $65 an hour for a concrete special inspector and $85 for structural steel, with travel time billed in 15-minute increments, and no minimum visit on the sheet. You cannot order at Utah's rates, but you can ask a lab for that structure.</p>
+
+<p>Suppose a second lab quotes $150 an hour, no minimum, with one hour of travel billed per visit. Put 150 in B33 and 1 in B34:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it answers</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B35</td><td>Inspection labor at the second lab</td><td><code>=(B26+SUM(B16:B21)&#42;B34)&#42;B33</code></td><td>$20,625.00</td></tr>
+<tr><td>B36</td><td>Inspection labor at the first lab</td><td><code>=B27&#42;B3</code></td><td>$22,188.00</td></tr>
+<tr><td>B37</td><td>Hourly rate at which the two are equal</td><td><code>=B36/(B26+SUM(B16:B21)&#42;B34)</code></td><td>$161.37</td></tr>
+</tbody>
+</table>
+
+<p>The lab with the higher rate saves $1,563 in labor. If it also charges mileage, 26 round trips of 40 miles at the 72.5 cents on Utah's sheet add $754, and it still wins by $809. Compare proposals on this row and ask every bidder for its minimum charge in writing.</p>
+
+<h2>Combine visits that share a block</h2>
+
+<p>A five-hour welding visit is already billed at eight, so it has three paid hours left. If the deck rebar on a lower floor is ready the same day, a two-hour check fits inside the block and the separate visit disappears. Doing that for all three decks removes 12 billed hours and saves $1,609.92 with the fee. The invoice total drops to $25,844.00. The lab must send someone qualified for both steel and concrete, so ask for that when you book.</p>
+
+<p>Some combinations save nothing. A 3.5-hour footing pour plus a 1.5-hour rebar check on the next section makes five hours, and the lab bills eight. Two separate visits would also bill eight. The pair only pays off if the whole stay ends within four hours.</p>
+
+<p>The same arithmetic applies to splitting a deck pour. One pour of 160 yards takes 5.5 hours in my example: 1.5 hours of setup and sampling, and 40 yards an hour. Two pours of 80 yards take 3.5 hours each and bill four hours each, so inspection labor does not change. You pay for one extra cylinder set, because each 6,000-square-foot half needs two, and that costs $348.40 with the fee. If each half runs past four hours, the split costs $1,421.68. Check the pump rate before you agree to it, and put each visit on the <a href="/blog/construction-look-ahead-schedule-template-excel">three-week look-ahead schedule</a> so the pairs can be booked. This lab asks for 24 hours' notice.</p>
+
+<h2>The contractor's line: repeats, wasted trips and Friday pours</h2>
+
+<table>
+<thead><tr><th>Cell</th><th>Event</th><th>Formula</th><th>Cost</th><th>Who pays</th></tr></thead>
+<tbody>
+<tr><td>B40</td><td>Failed check, second visit of 4 hours or less</td><td><code>=B5&#42;B3&#42;(1+B11)</code></td><td>$536.64</td><td>Contractor, under A201 section 13.4.3</td></tr>
+<tr><td>B41</td><td>Inspector arrives and the work is not ready</td><td><code>=B4&#42;B3&#42;(1+B11)</code></td><td>$268.32</td><td>Read the specification</td></tr>
+<tr><td>B42</td><td>Friday pour, cylinders picked up on Saturday</td><td><code>=2&#42;B12&#42;(1+B11)</code></td><td>$343.20</td><td>Whoever holds the lab's contract, unless the specification passes it on</td></tr>
+</tbody>
+</table>
+
+<p>Tomball, Texas, shows how a specification handles the second row. Its standard section 01454 deducts a minimum two-hour laboratory charge from the contractor's progress payment when work is canceled without notice, and deducts retesting of failed work as well.</p>
+
+<p>The Friday charge exists because ASTM C31 allows cylinders no more than 48 hours of initial curing on site. I treated the Saturday trip as an addition to the per-cylinder fee; ask your lab how it bills the two, and whether mileage is extra.</p>
+
+<p>During those 48 hours the cylinders have to stay between 60 and 80°F, or 68 to 78°F for mixes of 6,000 psi and up. The La Habra schedule assumes somebody else provides the curing facility and rents a temperature-controlled box for $500 a month. Four months with the fee is $2,080. If the contract leaves the box to the contractor, carry it with the <a href="/blog/construction-general-conditions-cost-estimate-excel">general conditions</a>. In January, add it to your <a href="/blog/construction-winter-conditions-cost-calculator-excel">winter conditions estimate</a>.</p>
+
+<p>With two repeats and one wasted trip as a reserve, <code>=2&#42;B40+B41</code> gives $1,341.60. Add the box and the contractor's line is $3,421.60, against $27,453.92 for the full program. When a subcontractor's work caused the second visit, log the invoice the same week in the <a href="/blog/subcontractor-backcharge-tracking-spreadsheet-excel">backcharge tracker</a>. The lab's fee is only part of the loss, since the crew waiting for the retest is on your payroll.</p>
+
+<h2>Before you order cores or sign the proposal</h2>
+
+<ol>
+<li><strong>Check a low break against the code.</strong> For concrete specified at 5,000 psi or less, a single test may fall up to 500 psi below the specified strength, provided every average of three consecutive tests meets it. A 3,700 psi result on a 4,000 psi mix can be acceptable. Send the numbers to the structural engineer before anyone books a drill rig.</li>
+<li><strong>Price the cores anyway.</strong> When cores are needed, the code calls for three. This schedule charges $80 to test each one and $660 a day for coring equipment, plus the technician's visit.</li>
+<li><strong>Look for exemptions.</strong> The 2024 IBC does not require special inspection of concrete for isolated spread footings in buildings of three stories or less that bear fully on earth or rock, or for nonstructural slabs on the ground. The four-story example does not qualify for the footing exemption. Your specification may still ask for cylinders.</li>
+<li><strong>Ask about the shop.</strong> Steel fabricated by an approved fabricator does not need special inspection in the shop. If yours is not approved, add rows for shop visits.</li>
+<li><strong>Settle who keeps the savings.</strong> On a guaranteed maximum price job, decide whether testing sits inside the GMP before you rearrange visits, then run it through the <a href="/blog/construction-gmp-shared-savings-calculator-excel">shared savings calculator</a>.</li>
+</ol>
+
+<h2>Recommendation</h2>
+
+<p>Build the program from the pour, steel and fill schedule, and put the lab's minimum blocks into the formula before you compare rates. An owner should carry $27,453.92 on this building, then ask the contractor to pair the deck checks with welding visits and bring it to $25,844.00. A contractor should carry the $3,421.60 line and leave the owner's program out of the bid, unless the specification assigns it.</p>
+
+<p>The <a href="/products/construction-budget-tracker">Construction Budget Tracker</a> gives the testing line a budget and a place to log each invoice against it. Enter the total from B25, then post the lab's invoices visit by visit with the hours billed. When a visit planned at four hours comes in at eight, that is $536.64 with the fee, and you can ask for the inspector's arrival and departure times while the superintendent still remembers the day.</p>`,
+  },
+  {
     slug: 'construction-traffic-control-flagger-cost-calculator-excel',
     title: 'Construction Traffic Control Flagger Cost Calculator in Excel: The Permit Hours Set the Price',
     metaTitle: 'Traffic Control Flagger Cost Calculator Excel | SheetCraft',
