@@ -16,6 +16,152 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-hvac-replace-vs-repair-calculator-excel',
+    title: 'House Flip HVAC Replace vs Repair Calculator in Excel: What a New System Must Add to the Price',
+    metaTitle: 'House Flip HVAC Replace vs Repair Calculator | SheetCraft',
+    metaDescription: 'House flip HVAC replace vs repair calculator in Excel: a $10,600 system pays only if it adds $7,336 to the sale price. Formulas for AC and furnace included.',
+    targetKeyword: 'house flip HVAC replace vs repair calculator Excel',
+    secondaryKeywords: ['replace HVAC before selling house', 'old furnace home inspection flip', 'R-410A condenser only replacement', 'FHA appraisal air conditioning', 'HVAC return on investment resale'],
+    excerpt: 'A 14-year-old air conditioner and a 19-year-old furnace both run, and the contractor wants $10,600 to replace them before listing. This sheet prices the buyer request, the failure risk and the new EPA refrigerant rule, then gives the sale price increase that would justify the job.',
+    publishedAt: '2026-12-26',
+    readTime: 10,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-hvac-replace-vs-repair-calculator-excel.png',
+    imageAlt: 'Illustration of a technician brushing the fins of a rusted outdoor air conditioner beside a house, with copper lines running to an old furnace in an open utility closet',
+    content: `<p>The rehab is nearly done, the air conditioner is 14 years old, the furnace is 19, and both of them run. Your HVAC contractor offers to replace everything for $10,600 while the house is empty. If you say no, the buyer's inspector will write down two old machines and the buyer may ask for money. A house flip HVAC replace vs repair calculator in Excel puts both choices in the same unit, dollars at closing, and on this house it returns one number to look for in your comps: the new system has to raise the sale price by $7,336.01, or 69.2% of what it costs.</p>
+
+<p>Below that figure, service the equipment, keep the report and list. The house, a $365,000 resale with a 3-ton air conditioner and a gas furnace, is my own example, and so are the probabilities. Replacement prices sit inside the 2026 national ranges that BuildCrux, an estimating software company, publishes for basic equipment. Use your contractor's quotes instead.</p>
+
+<h2>What the inspector, the appraiser and the warranty company each look at</h2>
+
+<p>Three people will judge the system after you list, and they apply different tests.</p>
+
+<table>
+<thead><tr><th>Who</th><th>What their document says</th><th>What it means for an old system that runs</th></tr></thead>
+<tbody>
+<tr><td>Home inspector</td><td>The ASHI standard, in the revision approved on January 8, 2026 and not yet in force at that date, has the inspector report systems "near, at, or beyond the end of their normal useful lives." It also says that age alone does not make a system "significantly deficient."</td><td>Expect a line in the report and a possible request for money</td></tr>
+<tr><td>FHA appraiser</td><td>HUD Handbook 4000.1 (August 12, 2026) requires permanent heat that brings the living areas to at least 50 degrees automatically. Central air is optional, but if it is installed it must be operational, or the appraiser reports the effect on marketability and the cost to cure.</td><td>Passes if it works on the day of the visit</td></tr>
+<tr><td>Home warranty company</td><td>A 2-10 Home Buyers Warranty sample contract from 2025 excludes breakdowns that existed before the start date and were known or reasonably detectable. It caps air conditioning at $5,000 and refrigerant at $10 a pound.</td><td>I found no age limit in the contract, but a $6,900 replacement exceeds the cap by $1,900</td></tr>
+</tbody>
+</table>
+
+<p>Old and broken are therefore separate cases, and the sheet prices them separately. Age also depends on the address. ServiceTitan's replacement records, which the company says are not nationally representative, put the median air conditioner at 15.3 years when it is replaced: 10.1 years in Florida and 20.7 in Michigan. The median furnace goes at 17.7. A 14-year-old condenser is past its time in Tampa and has years left in Grand Rapids, so set the probabilities below for your market.</p>
+
+<h2>Give each machine its own column</h2>
+
+<p>Contractors quote the system as one job. The buyer's request, the failure risk and the price differ for each machine, so the air conditioner goes in column B and the furnace in column C.</p>
+
+<table>
+<thead><tr><th>Row</th><th>Input</th><th>Air conditioner (B)</th><th>Furnace (C)</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>Age in years</td><td>14</td><td>19</td></tr>
+<tr><td>4</td><td>Replacement before listing (AC price includes the indoor coil)</td><td>$6,900</td><td>$4,400</td></tr>
+<tr><td>5</td><td>Service visit with a written report</td><td>$225</td><td>$225</td></tr>
+<tr><td>6</td><td>Chance the buyer asks for money</td><td>35%</td><td>45%</td></tr>
+<tr><td>7</td><td>Credit you settle at, as a share of row 4</td><td>50%</td><td>50%</td></tr>
+<tr><td>8</td><td>Chance it fails between listing and closing</td><td>5%</td><td>4%</td></tr>
+<tr><td>9</td><td>Premium for a rush replacement</td><td>15%</td><td>15%</td></tr>
+<tr><td>10</td><td>Chance the buyer walks over it</td><td>3%</td><td>3%</td></tr>
+<tr><td>11</td><td>Cost of losing that buyer</td><td>$7,625</td><td>$7,625</td></tr>
+<tr><td>12</td><td>Selling costs, as a share of the price</td><td>6%</td><td>6%</td></tr>
+</tbody>
+</table>
+
+<p>Row 11 is 35 more days at $75 a day plus a $5,000 price cut. If you don't know your daily figure, the <a href="/blog/house-flipping-holding-costs-calculator">holding costs calculator</a> gets you there in a few minutes.</p>
+
+<h2>What it costs to keep a system that runs</h2>
+
+<table>
+<thead><tr><th>Row</th><th>What it answers</th><th>Formula in column B</th><th>Air conditioner</th><th>Furnace</th></tr></thead>
+<tbody>
+<tr><td>15</td><td>Expected cost of servicing and keeping it</td><td><code>=B5+B6&#42;B7&#42;B4+B8&#42;B4&#42;(1+B9)+B10&#42;B11</code></td><td>$2,058.00</td><td>$1,646.15</td></tr>
+<tr><td>16</td><td>Same, if the buyer is certain to ask</td><td><code>=B5+B7&#42;B4+B8&#42;B4&#42;(1+B9)+B10&#42;B11</code></td><td>$4,300.50</td><td>$2,856.15</td></tr>
+<tr><td>17</td><td>Extra cost of replacing it now</td><td><code>=B4-B15</code></td><td>$4,842.00</td><td>$2,753.85</td></tr>
+<tr><td>18</td><td>Price increase that pays for replacing</td><td><code>=B17/(1-B12)</code></td><td>$5,151.06</td><td>$2,929.63</td></tr>
+<tr><td>19</td><td>That increase as a share of the job</td><td><code>=B18/B4</code></td><td>74.7%</td><td>66.6%</td></tr>
+</tbody>
+</table>
+
+<p>Row 15 adds the service visit, the credit you will probably give, the chance of an emergency replacement and the chance of starting over with another buyer. Row 18 divides by 94% because the agents and closing costs take 6 cents of every extra dollar of price.</p>
+
+<p>Look at row 16. Even when the buyer is certain to ask for money on the air conditioner, keeping it costs $4,300.50 against $6,900 for replacing it. Fear of the inspection report does not justify the new unit on this house. Only a higher sale price can.</p>
+
+<p>The furnace is closer to the line, because it costs less and buyers ask about it more often. If you have the budget for one machine, the older furnace needs the smaller price increase.</p>
+
+<h2>Test the full replacement against your comps</h2>
+
+<p>Doing both machines in one visit saves $700 here: the combined quote is $10,600, against $11,300 for two separate jobs. It goes in B22.</p>
+
+<ul>
+<li>B23, extra cost of the full job over keeping both: <code>=B22-B15-C15</code>, which returns $6,895.85.</li>
+<li>B24, price increase that pays for it: <code>=B23/(1-B12)</code>, or $7,336.01.</li>
+<li>B25, share of the job the price must return: <code>=B24/B22</code>, or 69.2%.</li>
+<li>B27, profit or loss at the share you type in B26: <code>=B22&#42;B26&#42;(1-B12)-B23</code>.</li>
+</ul>
+
+<table>
+<thead><tr><th>Share of the job recovered in the price (B26)</th><th>Price increase</th><th>Result against keeping both (B27)</th></tr></thead>
+<tbody>
+<tr><td>50%</td><td>$5,300</td><td>-$1,913.85</td></tr>
+<tr><td>60%</td><td>$6,360</td><td>-$917.45</td></tr>
+<tr><td>75%</td><td>$7,950</td><td>$577.15</td></tr>
+<tr><td>85%</td><td>$9,010</td><td>$1,573.55</td></tr>
+</tbody>
+</table>
+
+<p>The 85% row comes from the National Association of Realtors. Its 2019 Remodeling Impact Report put HVAC replacement at $8,200 of cost and $7,000 of value. That was an estimate by agents, seven years old now, and the interior rankings in the 2022 report no longer list HVAC. I would not commit $10,600 on it.</p>
+
+<p>Your own comps are better evidence. Find two or three renovated sales in the same subdivision with a new system in the listing and two or three without, adjust for size and condition, and compare the prices. The <a href="/blog/arv-comps-spreadsheet-excel">ARV comps spreadsheet</a> has the grid for that. If the gap is under $7,336.01, or too noisy to read, service both machines. Each 10 points of recovery is worth $996.40 on this house, so a rough answer is good enough.</p>
+
+<h2>When the service visit finds a dead compressor</h2>
+
+<p>Order the service visit early in the rehab, because a failed component changes the question. The FHA appraiser has to report a furnace that cannot hold 50 degrees as a deficiency, and an air conditioner that does not run goes into the appraisal with a cost to cure.</p>
+
+<p>Fix small failures and move on. BuildCrux puts a basic condenser fan motor replacement at $385 to $585, and the invoice belongs with the service report. A dead compressor is a larger decision, and two of the quotes you will get look like this:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it holds</th><th>Formula or input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B31</td><td>Outdoor unit only, same refrigerant</td><td>input</td><td>$5,200</td></tr>
+<tr><td>B32</td><td>Chance the buyer still asks about the old coil</td><td>input</td><td>35%</td></tr>
+<tr><td>B33</td><td>Expected cost of the outdoor unit alone</td><td><code>=B31+B32&#42;B7&#42;B4</code></td><td>$6,407.50</td></tr>
+<tr><td>B34</td><td>Chance of a request at which both options cost the same</td><td><code>=(B4-B31)/(B7&#42;B4)</code></td><td>49.3%</td></tr>
+<tr><td>B35</td><td>Extra sale price that favors the matched system</td><td><code>=(B4-B33)/(1-B12)</code></td><td>$523.94</td></tr>
+</tbody>
+</table>
+
+<p>The outdoor unit alone looks $1,700 cheaper. After the likely request, the difference shrinks to $492.50, and $523.94 of extra price erases it. That is 0.14% of a $365,000 sale. I would buy the matched outdoor unit and coil, and put its installation date in the listing.</p>
+
+<h2>The refrigerant rule behind the cheaper quote</h2>
+
+<p>Most systems of this age use R-410A, and the rules on it changed this year. The EPA's final rule of May 26, 2026, in effect since July 27, says three things that affect your quote:</p>
+
+<ul>
+<li><strong>Replacing only the outdoor unit counts as a repair.</strong> R-410A condensing units made since January 1, 2025 may still be sold for that purpose, and their label must read "For servicing existing equipment only."</li>
+<li><strong>Replacing the coil afterward counts as a new system.</strong> The EPA says a new system cannot use a refrigerant above its limit, and R-410A is above it. The order doesn't matter: a new coil first and an outdoor unit later gives the same result.</li>
+<li><strong>Old stock can still go in as a complete system.</strong> The deadline is gone for equipment made in or imported into the United States before January 1, 2025.</li>
+</ul>
+
+<p>So a buyer who gets your new R-410A outdoor unit on a 14-year-old coil may have to replace both when the coil fails. A careful HVAC technician will tell them so during the inspection period, and that is why B32 stays at 35% after you have spent $5,200.</p>
+
+<p>If a contractor offers a discounted complete R-410A system, ask for a photo of the label on both the outdoor unit and the coil. Every major component has to predate January 1, 2025, and equipment made abroad must also have been imported by then. Then ask what the buyer will pay for refrigerant: BuildCrux lists R-410A recharges at $65 to $225 a pound in 2026, and the sample warranty contract above pays $10.</p>
+
+<h2>What to do before you list</h2>
+
+<ol>
+<li>Book the service visit in the first week of the rehab, with a written report per machine: model, serial number, age, refrigerant, measured temperatures and any repair made.</li>
+<li>Get four prices on one quote: outdoor unit only, outdoor unit with coil, furnace, and everything together.</li>
+<li>Enter them in rows 4, B22 and B31, then look for the 69.2% in your comps.</li>
+<li>Disclose the ages and leave the service report on the kitchen counter for showings. A buyer who reads the age before the offer has less reason to reopen it after the inspection.</li>
+<li>Price a home warranty with <code>=B40/(B7&#42;B4+C7&#42;C4)</code>, with the plan price in B40. A $600 plan has to cut the chance of a request by 10.6 points on both machines to pay for itself. Read the cap and the refrigerant line before you offer it.</li>
+<li>When the request arrives anyway, answer it with the same numbers. The <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">buyer inspection repair credit calculator</a> separates items that are old from items that are broken.</li>
+</ol>
+
+<p>On this house I would spend the $450 on service, list with the reports, and hold $3,254.15 in the budget for the credit, the failure and the lost buyer. I would order the full $10,600 job only if the comps show at least $7,336.01 of extra price. If the compressor is dead, I would replace the outdoor unit and the coil together. The same reasoning applies on top of the house, where the <a href="/blog/house-flip-roof-replacement-vs-overlay-calculator-excel">roof replacement vs overlay calculator</a> checks what the code allows before it compares prices.</p>
+
+<p>The <a href="/products/flip-brrrr-calculator">BRRRR Deal Calculator</a> shows what the choice does to the rest of the deal. Load the house twice in its side-by-side comparison: $450 in the rehab tab for the first version, $10,600 for the second, with the after-repair value raised by the gap you found in your comps. The all-in cost of each version is then on one screen before you call the contractor back, and if you decide to keep the house as a rental, the refinance tab works from the same numbers.</p>`,
+  },
+  {
     slug: 'construction-special-inspection-materials-testing-cost-calculator-excel',
     title: 'Construction Special Inspection and Materials Testing Cost Calculator in Excel: Why $129 an Hour Costs $199',
     metaTitle: 'Special Inspection Cost Calculator Excel | SheetCraft',
