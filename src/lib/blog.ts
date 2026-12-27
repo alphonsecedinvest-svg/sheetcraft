@@ -16,6 +16,174 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'landlord-repair-and-deduct-cost-calculator-excel',
+    title: 'Landlord Repair and Deduct Cost Calculator in Excel: The Deducted Rent Is the Repair Bill',
+    metaTitle: 'Landlord Repair and Deduct Cost Calculator | SheetCraft',
+    metaDescription: 'Landlord repair and deduct cost calculator in Excel: the deducted rent is the repair bill. Caps in four states, the $790 cost of a slow reply, and formulas.',
+    targetKeyword: 'landlord repair and deduct cost calculator Excel',
+    secondaryKeywords: ['repair and deduct laws', 'tenant deducts repair from rent', 'landlord repair deadline tracker', 'rent deduction ledger entry', 'emergency repair cost rental property'],
+    excerpt: 'When a tenant hires a plumber and takes $1,150 out of the rent, the deducted rent is the plumber bill, so count it once. On a $1,900 rental the slow reply costs $790. The bigger exposure, $7,040, comes from a repair too expensive to deduct.',
+    publishedAt: '2026-12-27',
+    readTime: 11,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/landlord-repair-and-deduct-cost-calculator-excel.png',
+    imageAlt: 'Illustration of a plumber feeding a drain cable into a cleanout beside a rental house while a tenant holds a key on the porch, next to a balance scale with a pipe wrench and coins',
+    content: `<p>A tenant in your $1,900 rental texts on Wednesday that the main drain is backing up into the shower. Nobody calls back. On Saturday morning a second, written notice arrives: if you do not send someone, the tenant will hire a plumber and take the bill out of January's rent. A landlord repair and deduct cost calculator in Excel should tell you what that costs before you answer, and most versions get it wrong by counting the money twice.</p>
+
+<p>The usual list adds the tenant's plumber to the rent you lost. On this drain that gives $2,680. The deducted rent is the plumber's bill, so the right figure is $1,530, and since you owed a repair anyway, being slow cost you $790. The larger exposure, $7,040 in the second example below, is what you could lose in court over a repair too expensive for the tenant to deduct.</p>
+
+<p>The rental, the prices and the hours are my own example. The legal limits come from the statutes named in each section, read in December 2026. Cities can add their own rules, so have a local attorney confirm the row for your property.</p>
+
+<h2>Four states, four clocks and four caps</h2>
+
+<p>Repair and deduct laws differ on three points that belong in the sheet: what starts the clock, how long you have, and how much rent the tenant can use.</p>
+
+<table>
+<thead><tr><th>State</th><th>What starts the clock</th><th>Time before the tenant can act</th><th>Limit on the deduction</th></tr></thead>
+<tbody>
+<tr><td>Texas, Property Code 92.056 and 92.0561</td><td>Notice to the person or place where rent is paid, then a second written notice after a reasonable time, unless the first went by certified, registered or trackable mail. One of them must say the tenant intends to repair.</td><td>Sewage or flooding indoors: at once after the notice of intent. Loss of agreed potable water: 3 days. Heating or cooling: 3 days, plus a letter from a local official. Other health or safety conditions: 7 days, plus the letter.</td><td>One month's rent or $500, whichever is greater, per month</td></tr>
+<tr><td>California, Civil Code 1942</td><td>Written or oral notice</td><td>A reasonable time. After 30 days it is presumed reasonable, and urgent conditions can shorten it.</td><td>One month's rent, no more than twice in 12 months</td></tr>
+<tr><td>Washington, RCW 59.18.070 and 59.18.100</td><td>Written notice, plus the tenant's cost estimate if a contractor will do the work</td><td>You must start work within 24 hours for no water, heat or electricity or an imminent hazard to life, 72 hours for a refrigerator, range or major plumbing fixture, 10 days for the rest</td><td>Two months' rent per repair and per 12 months with a contractor, one month if the tenant does the work</td></tr>
+<tr><td>Arizona, ARS 33-1363</td><td>Written notice that the tenant intends to fix it at your expense</td><td>10 days, or sooner if an emergency requires it</td><td>The repair must cost less than $300 or half a month's rent, whichever is greater. Licensed contractor and lien waiver required.</td></tr>
+</tbody>
+</table>
+
+<p>In California a phone call counts, so a hallway conversation belongs in your log with a date. In Texas a single text usually does not open the remedy. It does start the reasonable time that the second notice relies on. With the monthly rent in B4, the caps are one formula each:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>State</th><th>Formula</th><th>Cap at $1,900 rent</th></tr></thead>
+<tbody>
+<tr><td>B25</td><td>Texas</td><td><code>=MAX(B4,500)</code></td><td>$1,900</td></tr>
+<tr><td>B26</td><td>California</td><td><code>=B4</code></td><td>$1,900</td></tr>
+<tr><td>B27</td><td>Washington, contractor</td><td><code>=2&#42;B4</code></td><td>$3,800</td></tr>
+<tr><td>B28</td><td>Arizona</td><td><code>=MAX(300,B4/2)</code></td><td>$950</td></tr>
+</tbody>
+</table>
+
+<p>A $1,150 invoice fits in the first three states. In Arizona it is above the line, and the tenant would have to use a different remedy.</p>
+
+<h2>What the slow answer costs on a $1,900 rental</h2>
+
+<p>The example is in Texas, where a sewage backup inside the home needs no letter from the city. A judge could still ask whether Wednesday to Saturday was a reasonable time. The statute presumes seven days, and the severity of the problem can shorten that.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>B4</td><td>Monthly rent</td><td>$1,900</td></tr>
+<tr><td>B5</td><td>Your plumber, weekday price</td><td>$425</td></tr>
+<tr><td>B6</td><td>Your plumber, weekend price</td><td>$690</td></tr>
+<tr><td>B7</td><td>The tenant's plumber, Sunday emergency price</td><td>$1,150</td></tr>
+<tr><td>B8</td><td>Extra cleanup for each day the backup sits</td><td>$180</td></tr>
+<tr><td>B9</td><td>Days until your Monday visit</td><td>2</td></tr>
+<tr><td>B10</td><td>Days until the tenant's plumber comes</td><td>1</td></tr>
+<tr><td>B11</td><td>Your hours if you send your own plumber</td><td>1</td></tr>
+<tr><td>B12</td><td>Your hours if the tenant deducts</td><td>4</td></tr>
+<tr><td>B13</td><td>Value of your hour</td><td>$50</td></tr>
+<tr><td>B14</td><td>Trip charge if the tenant's plumber is canceled</td><td>$95</td></tr>
+</tbody>
+</table>
+
+<p>Row 12 covers checking the notice and the receipt, writing back, and correcting the ledger. The results compare three ways the weekend can go:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Result</th><th>Formula</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>B16</td><td>You send your plumber on Saturday</td><td><code>=B6+B11&#42;B13</code></td><td>$740</td></tr>
+<tr><td>B17</td><td>You wait for Monday and the tenant waits too</td><td><code>=B5+B9&#42;B8+B11&#42;B13</code></td><td>$835</td></tr>
+<tr><td>B18</td><td>The tenant hires on Sunday and deducts</td><td><code>=B7+B10&#42;B8+B12&#42;B13</code></td><td>$1,530</td></tr>
+<tr><td>B19</td><td>Cost of being slow</td><td><code>=B18-B16</code></td><td>$790</td></tr>
+</tbody>
+</table>
+
+<p>Of that $790, $460 is the difference between two weekend plumbers, $180 is one more day of cleanup and $150 is three hours of your time. Do not add a line for lost rent. You receive $750 in cash and a paid $1,150 invoice for a repair you were required to make, which together are the full $1,900.</p>
+
+<h2>When the weekend rate is worth paying</h2>
+
+<p>Your weekend plumber charges $265 more than the weekday visit. On this drain the premium pays for itself even if the tenant never hires anyone, because Monday costs $835 against $740. The break-even in days is <code>=(B6-B5)/B8</code>, which returns 1.47. If the weekday visit is further away than that, pay for the weekend.</p>
+
+<p>A dead water heater that is not leaking does no daily damage, so only the chance of a deduction can justify the premium. This formula, for cell B21, gives the chance you need:</p>
+
+<p><code>=(B6-B5)/((B7+B12&#42;B13)-(B5+B11&#42;B13))</code></p>
+
+<p>With the same prices it returns 30.3%. In Washington, where you have 24 hours to start on a loss of hot water, I would assume the tenant is above 30% by the second day and send someone. In Texas the same failure generally needs an official's letter and a seven-day wait before any deduction, so the Monday visit is reasonable if you tell the tenant in writing when the plumber is coming.</p>
+
+<p>Texas also gives you a late exit. If you make the repair after the tenant has called a plumber but before that plumber starts, you owe the trip charge and nothing else on their invoice. On Sunday morning <code>=B7-(B6+B14)</code> returns $365 saved by sending your own plumber and paying the $95. If a part is on order through no fault of yours, a sworn affidavit under section 92.0562 can delay the tenant's repair for 15 days, or 30 days when a natural disaster has caused a general shortage of labor or materials. It has to reach the tenant before they hire, and it must list the contractors and suppliers you contacted, with dates and phone numbers.</p>
+
+<h2>The expensive repair is the one the tenant cannot deduct</h2>
+
+<p>Suppose the camera shows a collapsed sewer line and the quote is $6,800. The Texas cap is $1,900, and the tenant has no authority to contract for more than the deductible amount. So the drain stays broken and the tenant turns to the other remedies. They can end the lease, and they can go to court under section 92.0563, where a judge can order the repair, reduce the rent back to the first notice, and award a penalty of one month's rent plus $500, actual damages, court costs and attorney's fees.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Item</th><th>Value or formula</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>B31</td><td>Sewer line replacement</td><td>Quote</td><td>$6,800</td></tr>
+<tr><td>B32</td><td>Days from first notice to repair</td><td>Assumption</td><td>45</td></tr>
+<tr><td>B33</td><td>Share of rental value lost</td><td>Assumption</td><td>40%</td></tr>
+<tr><td>B34</td><td>Tenant's attorney's fees</td><td>Assumption</td><td>$3,500</td></tr>
+<tr><td>B35</td><td>Rent reduction</td><td><code>=B4&#42;B33&#42;B32/30</code></td><td>$1,140</td></tr>
+<tr><td>B36</td><td>Civil penalty</td><td><code>=B4+500</code></td><td>$2,400</td></tr>
+<tr><td>B37</td><td>Exposure on top of the repair</td><td><code>=B34+B35+B36</code></td><td>$7,040</td></tr>
+<tr><td>B38</td><td>Loan rate for the repair</td><td>Assumption</td><td>12%</td></tr>
+<tr><td>B39</td><td>Interest if you borrow the $6,800 for 12 months</td><td><code>=-PMT(B38/12,12,B31)&#42;12-B31</code></td><td>$450</td></tr>
+<tr><td>B40</td><td>Chance of losing that makes borrowing worth it</td><td><code>=B39/B37</code></td><td>6.4%</td></tr>
+</tbody>
+</table>
+
+<p>The $6,800 is due in every version. If cash is the reason for waiting, borrowing it costs $450, and it is the cheaper choice once your chance of losing in court is above 6.4%. The $7,040 leaves out the tenant's actual damages, such as ruined belongings, and the vacancy if they leave. The <a href="/blog/rental-property-turnover-cost-calculator-excel">turnover cost calculator</a> prices that vacancy.</p>
+
+<h2>Post the deduction as rent received and a repair paid</h2>
+
+<p>January's bank deposit shows $750, and many owners enter $750 of rent. IRS Publication 527 has an example that matches this case: a furnace fails, the tenant pays for the repair and deducts the bill. The IRS tells the landlord to include both the repair bill and the rent received in rental income, then deduct the repair as an expense.</p>
+
+<table>
+<thead><tr><th>Ledger line</th><th>Entered from the bank deposit</th><th>Entered correctly</th></tr></thead>
+<tbody>
+<tr><td>Rent income</td><td>$750</td><td>$1,900</td></tr>
+<tr><td>Repairs</td><td>$0</td><td>$1,150</td></tr>
+<tr><td>Net</td><td>$750</td><td>$750</td></tr>
+<tr><td>Balance the tenant appears to owe</td><td>$1,150</td><td>$0</td></tr>
+</tbody>
+</table>
+
+<p>The net is the same, so the mistake is easy to miss until the last line triggers a late fee or an eviction notice. Texas bars an eviction filing in retaliation within six months of a tenant using a repair remedy, and section 92.333 sets the penalty at one month's rent plus $500, another $2,400 here, plus damages and attorney's fees. Unpaid rent is a defense to that claim, but a valid deduction leaves no unpaid rent to point to. Keep the invoice and the entry together in your <a href="/blog/landlord-rent-ledger-template-excel">landlord rent ledger</a>, and turn off any automatic charge from the <a href="/blog/rental-property-late-fee-cap-calculator-excel">late fee calculator</a> for that month.</p>
+
+<p>The six-month rule covers rent increases too. If a renewal falls in that window, record the business reason for the raise. In California, also check the amount against the <a href="/blog/statewide-rent-cap-allowable-increase-calculator-excel">statewide rent cap calculator</a>.</p>
+
+<h2>Check the deduction before you accept or refuse it</h2>
+
+<p>Tenants also get this wrong. For Texas, enter Y or N in B43 to B46:</p>
+
+<ul>
+<li><strong>B43:</strong> the notices were given as section 92.056 requires, the rent was current when they were given, and one of them described the repair the tenant intended to make.</li>
+<li><strong>B44:</strong> the condition is one of the types the statute lists, with the official's letter where it asks for one, and the tenant did not cause it.</li>
+<li><strong>B45:</strong> an independent company did the work, licensed if the city requires it. The tenant, their family and their employer do not qualify unless you agreed.</li>
+<li><strong>B46:</strong> the bill and the payment receipt came with the balance of the rent.</li>
+</ul>
+
+<p>The amount to accept is <code>=IF(COUNTIF(B43:B46,"Y")=4,MIN(B7,B25),0)</code>, here $1,150. With that result in B47 and the cash received in B48, <code>=B4-B47-B48</code> gives the rent still owed, here $0. A $2,300 invoice would be accepted up to $1,900.</p>
+
+<p>If the result is zero, write to the tenant before you do anything else. Section 92.058 lets you recover actual damages for an improper deduction. A penalty of one month's rent plus $500 is also possible, but only if you had already warned the tenant in writing that the deduction was illegal and what the penalties are, and you can prove bad faith by clear and convincing evidence. Whoever loses that claim pays the other side's attorney.</p>
+
+<h2>Log the hour the notice arrived</h2>
+
+<p>Dates alone are too coarse for a 24-hour deadline. Give each request a row with the time received, the hours allowed, and the time work started. These three use the Washington limits:</p>
+
+<table>
+<thead><tr><th>Row</th><th>Request</th><th>Received (C)</th><th>Hours allowed (D)</th><th>Start by (E)</th><th>Work started (F)</th><th>Status (G)</th></tr></thead>
+<tbody>
+<tr><td>52</td><td>No heat</td><td>1/9/2027 8:00</td><td>24</td><td>1/10/2027 8:00</td><td>1/9/2027 15:30</td><td>ON TIME</td></tr>
+<tr><td>53</td><td>Refrigerator dead</td><td>1/11/2027 18:00</td><td>72</td><td>1/14/2027 18:00</td><td>1/15/2027 9:00</td><td>LATE</td></tr>
+<tr><td>54</td><td>Dripping faucet</td><td>1/12/2027 10:00</td><td>240</td><td>1/22/2027 10:00</td><td>1/19/2027 13:00</td><td>ON TIME</td></tr>
+</tbody>
+</table>
+
+<p>The deadline in E52 is <code>=C52+D52/24</code>. The status in G52 is <code>=IF(F52="",IF(NOW()&gt;E52,"OVERDUE","OPEN"),IF(F52&lt;=E52,"ON TIME","LATE"))</code>, so an unanswered request turns to OVERDUE by itself. Sort by column E each morning. If you already keep a <a href="/blog/property-maintenance-log-spreadsheet">property maintenance log</a>, add these columns to it.</p>
+
+<p>For the drain, I would pay the $690 on Saturday, text the tenant the arrival time, and save the message with the request. For any quote above your state's cap, I would sign the repair the same week and finance it if necessary. Then set a standing rule with your property manager: any request with a 24-hour or 72-hour limit can be dispatched up to a fixed amount without calling you. On this rental I would set it at $700, enough to cover the weekend plumber.</p>
+
+<p>Those calls also belong in the numbers you buy with. The <a href="/products/rental-property-analyzer">Rental Property Analyzer</a> has an adjustable maintenance reserve and an itemized operating expense tab. Enter the weekend dispatches and the full amount of any deducted repair there, with rent at the full $1,900, and the cash flow and 10-year projection show whether the reserve covers a $690 Saturday or has to go up before the next drain backs up.</p>`,
+  },
+  {
     slug: 'house-flip-hvac-replace-vs-repair-calculator-excel',
     title: 'House Flip HVAC Replace vs Repair Calculator in Excel: What a New System Must Add to the Price',
     metaTitle: 'House Flip HVAC Replace vs Repair Calculator | SheetCraft',
