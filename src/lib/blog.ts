@@ -16,6 +16,166 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'rental-property-insurance-replacement-cost-vs-actual-cash-value-calculator-excel',
+    title: 'Rental Property Insurance Replacement Cost vs Actual Cash Value Calculator in Excel: The 17% Discount That Saves $40',
+    metaTitle: 'Rental Replacement Cost vs Actual Cash Value | SheetCraft',
+    metaDescription: 'The 17% roof discount saves $40 and pays $5,440 less. Rental property insurance replacement cost vs actual cash value calculator for Excel, with real rates.',
+    targetKeyword: 'rental property insurance replacement cost vs actual cash value calculator Excel',
+    secondaryKeywords: ['roof payment schedule', 'ACV roof endorsement', 'DP-3 loss settlement', 'wind and hail deductible', 'landlord insurance depreciation'],
+    excerpt: 'A 17 percent discount for insuring an old rental roof at actual cash value saves $40 a year, not $340, once you compare it with the policy you would really get. The gap when hail takes the roof is $5,440. An Excel sheet prices the roof, the whole building and the clause you already have.',
+    publishedAt: '2026-12-29',
+    readTime: 11,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/rental-property-insurance-replacement-cost-vs-actual-cash-value-calculator-excel.png',
+    imageAlt: 'Two-story rental duplex under falling hail, half its roof with new dark shingles and half with worn, curling shingles, a wooden ladder on the worn side',
+    content: `<p>Your agent offers 17 percent off the premium if the 22-year-old roof on your rental goes to actual cash value. On a $2,000 premium that is $340 a year, and it sounds like easy money on a roof you plan to replace anyway. A <strong>rental property insurance replacement cost vs actual cash value calculator in Excel</strong> is worth ten minutes here, because the discount is measured against a policy you were never going to be sold. Against the policy you would really get, the same roof option saves $40 a year and pays $5,440 less when hail takes the roof.</p>
+
+<p>The duplex in this article is an example: $300,000 to rebuild, a $14,000 asphalt shingle roof, a $2,000 premium. The rating factors, payment schedules, policy wording and lender rules are real, and each one is named where it is used.</p>
+
+<h2>Three different policies get called "ACV"</h2>
+
+<p>Replacement cost pays to repair with new materials. Actual cash value subtracts depreciation first. Before you price the difference, find out which part of the building it applies to, because the three versions have very different gaps.</p>
+
+<table>
+<thead><tr><th>Version</th><th>What gets depreciated</th><th>How you end up with it</th></tr></thead>
+<tbody>
+<tr><td>Roof only</td><td>Roof surfaces, for wind or hail damage</td><td>An endorsement, often with a payment schedule by roof age</td></tr>
+<tr><td>Whole building</td><td>Every building loss, fire included</td><td>An endorsement, or a basic form</td></tr>
+<tr><td>By accident</td><td>Part of any building loss</td><td>A replacement cost policy with a limit that fell too low</td></tr>
+</tbody>
+</table>
+
+<p>Two quotes that both say "ACV" can also be far apart. For a 22-year-old composition shingle roof, the schedule in Auto Club Family Insurance Company's Missouri rental dwelling endorsement (CO 30 62) pays 34 percent. Farm Bureau Financial Services' sample dwelling schedule, effective June 2026, pays 56 percent. On a $14,000 roof that is $4,760 against $7,840 before the deductible. Ask for the schedule page, not the label.</p>
+
+<h2>The roof discount is 2 points, not 17</h2>
+
+<p>Auto Club publishes its Missouri rental dwelling manual, so you can see how the discount is built. Rule 35.7 gives the roof schedule a premium factor of .830 when the roof is 20 years or older. That is the 17 percent.</p>
+
+<p>Rule 35.6 is the one nobody quotes. It puts a separate wind and hail deductible on every policy: 1 percent of the dwelling limit while the roof is under 15 years old, 2 percent from year 15. (It is 2 percent at any age if you do not insure a car with the group; the example assumes you do.) That deductible carries its own discount. With a $240,000 limit and a $1,000 policy deductible, the 2 percent version has a factor of .850. The roof schedule replaces that deductible, and the manual does not allow both. So the choice is .850 with replacement cost and a $4,800 wind and hail deductible, or .830 with the schedule and a $1,000 deductible. The sheet applies both factors to the same starting premium.</p>
+
+<p>Set up a <strong>Roof</strong> tab with labels in column A and values in column B:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input or formula</th><th>Example</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Dwelling limit</td><td>$240,000</td><td>Declarations page</td></tr>
+<tr><td>B4</td><td>Cost of a new roof</td><td>$14,000</td><td>A local bid</td></tr>
+<tr><td>B5</td><td>Roof age, years</td><td>22</td><td>Permit or seller records</td></tr>
+<tr><td>B6</td><td>Premium before either roof option</td><td>$2,000</td><td>Ask the agent</td></tr>
+<tr><td>B7</td><td>Policy deductible</td><td>$1,000</td><td>Declarations page</td></tr>
+<tr><td>B8</td><td><code>=IF(B5&gt;=15,2%,1%)</code></td><td>2%</td><td>Wind and hail deductible with replacement cost</td></tr>
+<tr><td>B9</td><td>Factor with that deductible</td><td>0.85</td><td>Rate manual</td></tr>
+<tr><td>B10</td><td>Factor with the roof schedule</td><td>0.83</td><td>Rate manual</td></tr>
+<tr><td>B11</td><td><code>=MAX(25%,1-3%&#42;B5)</code></td><td>34%</td><td>Share of the roof the schedule pays</td></tr>
+<tr><td>B12</td><td><code>=MAX(0,B4-B3&#42;B8)</code></td><td>$9,200</td><td>Check with replacement cost</td></tr>
+<tr><td>B13</td><td><code>=MAX(0,B4&#42;B11-B7)</code></td><td>$3,760</td><td>Check with the schedule</td></tr>
+<tr><td>B14</td><td><code>=B12-B13</code></td><td>$5,440</td><td>Cash you add with the schedule</td></tr>
+<tr><td>B15</td><td><code>=B6&#42;(B9-B10)</code></td><td>$40</td><td>Premium the schedule saves per year</td></tr>
+<tr><td>B16</td><td><code>=B15/B14</code></td><td>0.74%</td><td>Yearly chance of losing the roof at which the two tie</td></tr>
+<tr><td>B17</td><td><code>=(B3&#42;B8-B7)/(1-B11)</code></td><td>$5,757.58</td><td>Roof loss below which the schedule pays more</td></tr>
+</tbody>
+</table>
+
+<p>B16 decides it. Verisk data published by the Insurance Information Institute shows 2.97 wind and hail claims per 100 insured homes a year over 2020 to 2024. Those are homeowners policies nationwide, excluding Texas and Alaska, and not every claim is a full roof. But only one in four of them has to be a full roof for replacement cost to win at 0.74 percent.</p>
+
+<p>Now run it the way it is usually sold: $340 saved, against a $9,240 gap ($14,000 less $4,760, deductibles ignored). The tie moves to 3.68 percent, above the national claim rate, and the discount looks like a good bet. One wrong baseline reverses the answer.</p>
+
+<p>B17 is the fair point in favor of the schedule. A $3,000 patch pays nothing under a $4,800 deductible. The schedule pays $20 on that patch, and because its deductible is $1,000 for everything else, a $4,000 hail loss to siding pays $3,000 instead of zero.</p>
+
+<h2>The best time to take the roof schedule is when the roof is new</h2>
+
+<p>Most landlords do the opposite: full coverage on the new roof, the discount on the old one. Change B5 and pull the two factors for each age band, and the sheet says this:</p>
+
+<table>
+<thead><tr><th>Roof age</th><th>Check, replacement cost</th><th>Check, schedule</th><th>Schedule saves per year</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>$11,600</td><td>$11,740</td><td>$10</td></tr>
+<tr><td>8</td><td>$11,600</td><td>$9,640</td><td>$40</td></tr>
+<tr><td>12</td><td>$11,600</td><td>$7,960</td><td>$60</td></tr>
+<tr><td>17</td><td>$9,200</td><td>$5,860</td><td>-$20</td></tr>
+<tr><td>22</td><td>$9,200</td><td>$3,760</td><td>$40</td></tr>
+</tbody>
+</table>
+
+<p>At three years old, the schedule costs less and pays more, because losing 9 percent to depreciation is cheaper than a $2,400 deductible. By year four that is over. At 17 years, the schedule costs $20 more and pays $3,340 less, and only a string of small losses would justify that.</p>
+
+<p>These are one carrier's factors, on rule pages dated December 2017 that its online manual still linked in December 2026. Yours will differ. The method holds: price the roof option against the wind and hail deductible it replaces, at the age the roof will be during the policy year. If the roof is close to the end anyway, compare the reroofing bids first with the <a href="/blog/house-flip-roof-replacement-vs-overlay-calculator-excel">roof replacement vs overlay calculator</a>.</p>
+
+<h2>Whole-building ACV is a fair bet with an unpayable bad year</h2>
+
+<p>The North Carolina dwelling manual, included in the 2025 rate filing posted by the state's Department of Insurance, shows what depreciating the whole building buys. Rule 305 offers the endorsement (DP 04 76) only when the limit is under 80 percent of the rebuild cost, and it prices the policy as a percentage of the premium for a building insured at about 80 percent:</p>
+
+<table>
+<thead><tr><th>Limit as % of rebuild cost</th><th>Factor on the 80% premium</th><th>Premium cut</th></tr></thead>
+<tbody>
+<tr><td>70%</td><td>0.78</td><td>22%</td></tr>
+<tr><td>60%</td><td>0.77</td><td>23%</td></tr>
+<tr><td>50%</td><td>0.76</td><td>24%</td></tr>
+</tbody>
+</table>
+
+<p>Dropping from 70 percent to 50 percent gives up $60,000 of limit on a $300,000 rebuild and saves 2 more points. The <strong>Building</strong> tab tests the 60 percent version:</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input or formula</th><th>Example</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Cost to rebuild</td><td>$300,000</td><td>Agent's estimate or a builder</td></tr>
+<tr><td>B4</td><td><code>=80%&#42;B3</code></td><td>$240,000</td><td>Limit with replacement cost</td></tr>
+<tr><td>B5</td><td>Limit with ACV</td><td>$180,000</td><td>60% of rebuild cost</td></tr>
+<tr><td>B6</td><td>Premium at the B4 limit</td><td>$2,000</td><td>Quote</td></tr>
+<tr><td>B7</td><td>ACV factor</td><td>0.77</td><td>Rate manual</td></tr>
+<tr><td>B8</td><td><code>=B6&#42;(1-B7)</code></td><td>$460</td><td>Premium saved per year</td></tr>
+<tr><td>B9</td><td>Depreciation on the damaged parts</td><td>35%</td><td>Your estimate</td></tr>
+<tr><td>B10</td><td><code>=5.48%&#42;18327</code></td><td>$1,004.32</td><td>Average property claims per home per year</td></tr>
+<tr><td>B11</td><td><code>=B10&#42;B9</code></td><td>$351.51</td><td>Average depreciation you absorb per year</td></tr>
+<tr><td>B12</td><td><code>=B8-B11</code></td><td>$108.49</td><td>Average yearly gain from ACV</td></tr>
+<tr><td>B13</td><td><code>=B8/B10</code></td><td>45.8%</td><td>Depreciation at which ACV stops paying</td></tr>
+<tr><td>B14</td><td>Average fire claim</td><td>$101,092</td><td>Insurance Information Institute</td></tr>
+<tr><td>B15</td><td><code>=B14&#42;B9</code></td><td>$35,382.20</td><td>Your check after that fire</td></tr>
+<tr><td>B16</td><td><code>=B15/B8</code></td><td>76.9</td><td>Years of savings that fire uses up</td></tr>
+<tr><td>B17</td><td><code>=MIN(B3,B4)-MIN(B3&#42;(1-B9),B5)</code></td><td>$60,000</td><td>Extra shortfall if the building is a total loss</td></tr>
+</tbody>
+</table>
+
+<p>B12 is positive, and that deserves a straight answer. On averages, ACV comes out $108.49 a year ahead at 35 percent depreciation, and it keeps winning until depreciation passes 45.8 percent. B10 is 5.48 claims per 100 homes at an average of $18,327, from the same homeowners data as before, so treat them as a scale, not a forecast for your building.</p>
+
+<p>Owners do not live on averages. B15 says one average fire asks you for $35,382.20 in cash while the unit earns nothing. Someone with 60 doors and a funded reserve can take that bet. With two doors and $9,000 in the bank, you cannot, whatever B12 says. Compare B15 with the balance in your <a href="/blog/rental-property-capital-reserve-calculator-excel">capital reserve calculator</a> before you look at the premium.</p>
+
+<h2>The ACV clause already inside your replacement cost policy</h2>
+
+<p>The common landlord form, DP 00 03, pays replacement cost only if your limit is at least 80 percent of the full cost to rebuild at the time of the loss. Below that, it pays the greater of actual cash value or a proportional share. Say you set a $200,000 limit years ago and the rebuild cost is now $300,000. A $30,000 kitchen fire with a $1,000 deductible should pay $29,000:</p>
+
+<ul>
+<li>The test needs 80 percent of $300,000, which is $240,000. You carry $200,000.</li>
+<li>With rebuild cost in B3, limit in B4, loss in B5, deductible in B6 and depreciation in B7: <code>=IF(B4&gt;=80%&#42;B3,B5-B6,MAX(B5&#42;(1-B7),(B5-B6)&#42;B4/(80%&#42;B3)))</code></li>
+<li>The check is $24,166.67. You lose $4,833.33 on a policy that says "replacement cost" on the front page.</li>
+</ul>
+
+<p>The same form also pays replacement cost in two steps. Apart from small losses, it owes no more than actual cash value until the repair is complete. At 35 percent depreciation, $10,500 of that $30,000 job waits until the work is done, so you front it. If you settle for actual cash value first, you have 180 days from the loss to notify the carrier that you want the rest. Those terms come from the 12 02 edition of the form. Check the edition number on yours, because the current ISO edition is 07 14 and carriers add their own changes.</p>
+
+<h2>What your lender and your state take off the table</h2>
+
+<p>If Fannie Mae or Freddie Mac owns the loan, half of this decision is made for you. Since March 18, 2026, both have dropped the requirement to insure roofs at replacement cost on one- to four-unit properties. The rest of the building must still be covered on a replacement cost basis. So the roof schedule is allowed and the whole-building version is not. Fannie Mae also caps any deductible at 5 percent of the coverage amount. A private or DSCR loan has its own insurance clause. Read it before you change anything, because the lender can buy coverage for you and bill you for it.</p>
+
+<p>Your state may limit what counts as depreciation. California (10 CCR 2695.9) and Washington (WAC 284-20-010) say the expense of labor to repair or replace covered property is not subject to depreciation. If half of a repair is labor, that cuts the gap in B15 roughly in half. In the Auto Club endorsement the opposite is written into the contract: its percentage applies to tear-off, labor, overhead and profit as well as shingles.</p>
+
+<p>Flood is separate. FEMA's training material on the federal flood policy limits replacement cost settlement to a single-family home that is the owner's principal residence. A rental is settled at actual cash value, so use the same depreciation when you run the <a href="/blog/rental-property-flood-zone-nfip-premium-calculator-excel">flood zone premium calculator for rentals</a>.</p>
+
+<h2>What to buy, by roof age and by cash</h2>
+
+<ol>
+<li><strong>Roof under four years old:</strong> take the schedule if the sheet shows it costs less and pays about the same. Put a renewal reminder on year four and switch back.</li>
+<li><strong>Roof from four to 14:</strong> keep replacement cost unless B15 is at least 3 percent of B14, about the national wind and hail claim rate. In a hail county, ask for more.</li>
+<li><strong>Roof 15 or older:</strong> keep replacement cost if the carrier still offers it, and hold the wind and hail deductible in cash. On this duplex that is $4,800.</li>
+<li><strong>Whole building:</strong> refuse ACV if there is a Fannie Mae or Freddie Mac loan, or if B15 on the Building tab is more than your reserve.</li>
+<li><strong>Every renewal:</strong> divide the dwelling limit by today's rebuild cost. Under 80 percent, raise the limit before you argue about the premium.</li>
+</ol>
+
+<p>Ask your agent for three numbers in writing: the premium with replacement cost on the roof and the wind and hail deductible that comes with it, the premium with the roof schedule, and the schedule page. Log them next to last year's in the <a href="/blog/rental-property-insurance-cost-tracker-excel">insurance cost tracker</a>. If a loss has already happened, the question is whether to file, and the <a href="/blog/rental-property-insurance-claim-vs-deductible-decision-excel">claim vs deductible sheet</a> covers that.</p>
+
+<p>A $40 saving and a $5,440 gap only mean something next to the rent, the mortgage and the cash the property throws off. The <a href="/products/rental-property-analyzer">SheetCraft Rental Property Analyzer</a> is the Excel template for that side: enter the premium from each quote as an operating expense, see what it does to monthly cash flow, and you know how many months of rent it would take to refill the hole an ACV claim leaves.</p>`,
+  },
+  {
     slug: 'landlord-repair-and-deduct-cost-calculator-excel',
     title: 'Landlord Repair and Deduct Cost Calculator in Excel: The Deducted Rent Is the Repair Bill',
     metaTitle: 'Landlord Repair and Deduct Cost Calculator | SheetCraft',
