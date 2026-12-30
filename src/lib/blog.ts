@@ -16,6 +16,181 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-electrical-panel-upgrade-cost-calculator-excel',
+    title: 'House Flip Electrical Panel Upgrade Cost Calculator in Excel: The Panel Is Full at 67 Amps',
+    metaTitle: 'House Flip Electrical Panel Upgrade Cost | SheetCraft',
+    metaDescription: 'House flip electrical panel upgrade cost calculator for Excel: run the load first, then price a $1,850 subpanel against a $9,425 service upgrade.',
+    targetKeyword: 'house flip electrical panel upgrade cost calculator Excel',
+    secondaryKeywords: ['100 amp to 200 amp service upgrade', 'subpanel vs panel upgrade', 'NEC 220.83 load calculation', 'service upgrade timeline', 'Federal Pacific panel replacement'],
+    excerpt: 'A full breaker panel is not an overloaded service. On this example flip the renovated house needs 67 of its 100 amps, so a $1,850 subpanel does the job of a $9,425 service upgrade. An Excel sheet runs the load, prices three fixes and shows what a late utility application costs.',
+    publishedAt: '2026-12-30',
+    readTime: 10,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-electrical-panel-upgrade-cost-calculator-excel.png',
+    imageAlt: 'Open breaker panel full of black breakers in a gutted house wall, wired with yellow cable to a smaller blue subpanel, with a cable coil and pliers on a sawhorse',
+    content: `<p>The electrician opens the panel on your flip, sees twenty breakers in twenty spaces, and writes "needs 200 amp service" on the bid. A <strong>house flip electrical panel upgrade cost calculator in Excel</strong> should start one step earlier, with a load calculation. On the house below, the panel is completely full and the renovated house still needs only 67 of its 100 amps. A subpanel solves that for about $1,850. The service upgrade costs about $7,300, and $9,425 if the utility application goes in at rough-in.</p>
+
+<p>The house is an example: 1,480 square feet, 100 amp service, gas furnace, gas range, gas dryer and gas water heater. The scope is a new kitchen, a new bathroom and central air. The code method, the survey prices and the utility rules are real, and each source is named where it is used.</p>
+
+<h2>A full panel and an overloaded service are two different problems</h2>
+
+<p>Three separate conditions get sold as "you need a panel upgrade." Each one has its own test and its own price.</p>
+
+<table>
+<thead><tr><th>Problem</th><th>How you test it</th><th>Cheapest fix that works</th></tr></thead>
+<tbody>
+<tr><td>No breaker spaces left</td><td>Count new circuits against open spaces</td><td>Subpanel</td></tr>
+<tr><td>Panel is unsafe or damaged</td><td>Brand, corrosion, burned bus, inspector's note</td><td>New panel, same amperage</td></tr>
+<tr><td>Service is too small</td><td>Load calculation above the service rating</td><td>Smaller appliances, then a service upgrade</td></tr>
+</tbody>
+</table>
+
+<p>The example scope adds a second kitchen counter circuit, a dishwasher, a disposal, a microwave and a bathroom circuit at one space each, plus an air conditioner at two. That is seven spaces in a panel that has none. The subpanel's own feeder breaker takes two more, so two old circuits move over with the new ones and the subpanel needs at least nine spaces. Buy a 12-space or larger. None of this says anything about whether 100 amps is enough.</p>
+
+<h2>Run the load calculation before you ask for a price</h2>
+
+<p>The National Electrical Code has an optional method for existing homes, section 220.83 in the 2023 and earlier editions. Many building departments publish it as a one-page form. This load sheet follows the City of Newark, California form. You count 3 volt-amperes (VA) per square foot for lighting and outlets, 1,500 VA for each kitchen counter and laundry circuit, and the nameplate rating of each fixed appliance. The first 8,000 VA counts in full and the rest at 40 percent. The larger of heating or cooling, and any car charger, go on top at 100 percent.</p>
+
+<p>The appliance figures below are the default ratings on the City of Walnut Creek's version of the form, except the refrigerator line and the air conditioner, which are my assumptions. Replace them with your nameplates.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Item</th><th>Input or formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Living area, sq ft</td><td>Input</td><td>1,480</td></tr>
+<tr><td>B4</td><td>Kitchen counter circuits</td><td>Input</td><td>2</td></tr>
+<tr><td>B5</td><td>Laundry circuits</td><td>Input</td><td>1</td></tr>
+<tr><td>B6</td><td>Dishwasher, VA</td><td>Input</td><td>1,200</td></tr>
+<tr><td>B7</td><td>Disposal, VA</td><td>Input</td><td>800</td></tr>
+<tr><td>B8</td><td>Microwave, VA</td><td>Input</td><td>1,600</td></tr>
+<tr><td>B9</td><td>Electric range, VA</td><td>Input</td><td>0</td></tr>
+<tr><td>B10</td><td>Electric dryer, VA</td><td>Input</td><td>0</td></tr>
+<tr><td>B11</td><td>Electric water heater, VA</td><td>Input</td><td>0</td></tr>
+<tr><td>B12</td><td>Furnace blower, VA</td><td>Input</td><td>550</td></tr>
+<tr><td>B13</td><td>Refrigerator and bath fans, VA</td><td>Input</td><td>900</td></tr>
+<tr><td>B14</td><td>Larger of heating or cooling, VA</td><td>Input</td><td>5,760</td></tr>
+<tr><td>B15</td><td>EV charger, VA</td><td>Input</td><td>0</td></tr>
+<tr><td>B16</td><td>Existing service, amps</td><td>Input</td><td>100</td></tr>
+<tr><td>B17</td><td>General load, VA</td><td><code>=B3&#42;3+(B4+B5)&#42;1500+SUM(B6:B13)</code></td><td>13,990</td></tr>
+<tr><td>B18</td><td>Calculated load, VA</td><td><code>=MIN(B17,8000)+MAX(0,B17-8000)&#42;40%+B14+B15</code></td><td>16,156</td></tr>
+<tr><td>B19</td><td>Calculated load, amps</td><td><code>=B18/240</code></td><td>67.3</td></tr>
+<tr><td>B20</td><td>Spare amps</td><td><code>=B16-B19</code></td><td>32.7</td></tr>
+<tr><td>B21</td><td>Appliance VA you can still add</td><td><code>=MAX(0,B20)&#42;240/40%</code></td><td>19,610</td></tr>
+<tr><td>B22</td><td>Heating or cooling VA you can still add</td><td><code>=MAX(0,B20)&#42;240</code></td><td>7,844</td></tr>
+</tbody>
+</table>
+
+<p>B18 is the number the inspector cares about. B21 and B22 are the ones you use while you are still choosing appliances: they tell you how much more this house can take before the service becomes the constraint.</p>
+
+<p>Measured use usually runs lower still. A guide for building officials from Silicon Valley Clean Energy cites meter data from more than 22,000 California homes, where 86 percent peaked below 50 amps. The code also allows a calculation from a year of meter data, but on a flip that data belongs to the seller, or to a vacant house, so I would use the form.</p>
+
+<p>Check which edition your city enforces. The 2026 code moves these rules to Article 120, cuts the lighting figure from 3 to 2 VA per square foot, and rewrites the percentages for existing homes. On this house that lighting line alone falls from 4,440 to 2,960 VA.</p>
+
+<h2>Your appliance list decides the service size</h2>
+
+<p>Here is the same house with six different shopping lists. Only cells B9, B10, B11, B14 and B15 change.</p>
+
+<table>
+<thead><tr><th>Scope</th><th>Calculated VA</th><th>Amps</th><th>Fits 100 amps?</th></tr></thead>
+<tbody>
+<tr><td>1. Gas appliances, new AC</td><td>16,156</td><td>67.3</td><td>Yes</td></tr>
+<tr><td>2. Scope 1 plus a 7,680 VA car charger</td><td>23,836</td><td>99.3</td><td>Barely</td></tr>
+<tr><td>3. Scope 1 plus 12,000 VA range, 5,000 VA dryer</td><td>22,956</td><td>95.7</td><td>Yes</td></tr>
+<tr><td>4. Scope 3 plus 4,500 VA water heater</td><td>24,756</td><td>103.2</td><td>No</td></tr>
+<tr><td>5. Scope 3 plus 900 VA plug-in heat pump water heater</td><td>23,316</td><td>97.2</td><td>Yes</td></tr>
+<tr><td>6. Scope 3 plus 9,600 VA of electric backup heat</td><td>32,556</td><td>135.7</td><td>No</td></tr>
+</tbody>
+</table>
+
+<p>Scope 4 misses by 756 VA. One water heater choice is the difference between a subpanel and a utility project, and nobody at the appliance store will mention it.</p>
+
+<p>The 40 percent rule also tells you where to cut. Take 1,000 VA off the range and you free 1.7 amps. Take 1,000 VA off the air conditioner and you free 4.2 amps, because cooling counts in full. If you are close to the limit, a correctly sized condenser helps more than a smaller range. That is one more reason to settle the equipment in the <a href="/blog/house-flip-hvac-replace-vs-repair-calculator-excel">HVAC replace or repair decision</a> before the electrician prices anything. Backup heat strips are the other trap: scope 6 is the only one on the list that goes far past 100 amps.</p>
+
+<h2>What each fix costs, with the utility's share included</h2>
+
+<p>Lawrence Berkeley National Laboratory surveyed contractors, utilities and building departments in 34 states in summer 2025 and published the results in August 2026. These are its medians for single-family homes, as reported by contractors and engineers.</p>
+
+<table>
+<thead><tr><th>Work</th><th>Median</th><th>Middle half of answers</th></tr></thead>
+<tbody>
+<tr><td>Subpanel replacement</td><td>$1,500</td><td>$775 to $2,500</td></tr>
+<tr><td>Main panel replacement</td><td>$3,500</td><td>$2,100 to $5,000</td></tr>
+<tr><td>Service increase, customer-side equipment</td><td>$2,800</td><td>$2,000 to $5,000</td></tr>
+<tr><td>Service increase, utility cost passed to the customer</td><td>$3,500</td><td>$1,650 to $7,000</td></tr>
+</tbody>
+</table>
+
+<p>The samples are small, 19 to 34 answers per line, and adding two medians gives you a planning figure, not a quote. Use them to see that the utility's share can be larger than the electrician's. It can also be zero: National Grid in upstate New York does not charge for an upgrade that needs no change to its own equipment. The bid in your hand usually covers one side only.</p>
+
+<p>Replacing a service panel can also trigger newer rules. Under the 2023 code, Minnesota's labor department says a replaced service panel brings in the outdoor emergency disconnect, and replaced equipment needs a surge protector. A new subpanel can need its own surge protector too. I carry $650 and $250 for those, my assumptions.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Item</th><th>Input or formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Subpanel, installed</td><td>Input</td><td>$1,500</td></tr>
+<tr><td>B4</td><td>Main panel, same amperage</td><td>Input</td><td>$3,500</td></tr>
+<tr><td>B5</td><td>Service upgrade, your side</td><td>Input</td><td>$2,800</td></tr>
+<tr><td>B6</td><td>Service upgrade, utility side</td><td>Input</td><td>$3,500</td></tr>
+<tr><td>B7</td><td>Permit</td><td>Input</td><td>$100</td></tr>
+<tr><td>B8</td><td>Outdoor disconnect, if not in the bid</td><td>Input</td><td>$650</td></tr>
+<tr><td>B9</td><td>Surge protector, if not in the bid</td><td>Input</td><td>$250</td></tr>
+<tr><td>B10</td><td>Holding cost per day</td><td>Input</td><td>$85</td></tr>
+<tr><td>B11</td><td>Project day the utility application goes in</td><td>Input</td><td>40</td></tr>
+<tr><td>B12</td><td>Utility days, application to power on</td><td>Input</td><td>60</td></tr>
+<tr><td>B13</td><td>Day the house is otherwise ready to list</td><td>Input</td><td>75</td></tr>
+<tr><td>B14</td><td>Selling costs</td><td>Input</td><td>7%</td></tr>
+<tr><td>B15</td><td>Option 1: keep the panel, add a subpanel</td><td><code>=B3+B7+B9</code></td><td>$1,850</td></tr>
+<tr><td>B16</td><td>Option 2: new panel, same amperage</td><td><code>=B4+B7+B8+B9</code></td><td>$4,500</td></tr>
+<tr><td>B17</td><td>Option 3: service upgrade before delay</td><td><code>=B5+B6+B7+B8+B9</code></td><td>$7,300</td></tr>
+<tr><td>B18</td><td>Days the utility holds up the listing</td><td><code>=MAX(0,B11+B12-B13)</code></td><td>25</td></tr>
+<tr><td>B19</td><td>Option 3 with delay</td><td><code>=B17+B18&#42;B10</code></td><td>$9,425</td></tr>
+<tr><td>B20</td><td>Extra sale price needed to pay for option 3</td><td><code>=(B19-B15)/(1-B14)</code></td><td>$8,145</td></tr>
+</tbody>
+</table>
+
+<p>On this cost sheet, B20 is the test for the argument that buyers want 200 amps. If your load is 67 amps, the upgrade has to add $8,145 to the sale price just to break even with the subpanel. Ask your agent for two comparable sales that show it. I found no reliable published figure for that premium, so I would not put one in the budget.</p>
+
+<h2>The application date can cost more than the electrician</h2>
+
+<p>In the same survey, 64 percent of contractors and engineers said a single-family service increase finishes within 30 days, and 15 percent could not say. The slow cases are very slow. A 2022 study funded by PG&amp;E and San Diego Gas &amp; Electric put the usual PG&amp;E job at 10 to 30 days with some reaching eight months, and the San Diego process at 3 to 10 months. PG&amp;E's own guide allows up to 30 days for the load assessment alone and says it may ask for up to $5,000 in advance on a single-family home.</p>
+
+<p>This is what the delay costs on the example, at $85 a day with a 75-day rehab:</p>
+
+<table>
+<thead><tr><th>Utility days</th><th>Applied on day 1</th><th>Applied on day 40</th></tr></thead>
+<tbody>
+<tr><td>30</td><td>$0</td><td>$0</td></tr>
+<tr><td>60</td><td>$0</td><td>$2,125</td></tr>
+<tr><td>120</td><td>$3,910</td><td>$7,225</td></tr>
+<tr><td>240</td><td>$14,110</td><td>$17,425</td></tr>
+</tbody>
+</table>
+
+<p>If the load calculation says you need the service, apply the week you close. Call the utility's service desk during due diligence and ask for its current wait, then type that number in B12. Put the application on your <a href="/blog/house-flip-permit-cost-and-timeline-tracker-excel">permit cost and timeline tracker</a> next to the electrical permit, and take the daily figure from your <a href="/blog/house-flipping-holding-costs-calculator">holding cost calculator</a>.</p>
+
+<p>Keeping the service does not always mean skipping the utility. PG&amp;E asks for an application for any new load. National Grid, on the other hand, does not treat a panel swap at the same amperage as an upgrade at all.</p>
+
+<h2>When the panel goes, whatever the load says</h2>
+
+<p>Some panels should be replaced at 67 amps or at 30. Federal Pacific Stab-Lok is the one you will meet most in houses from the 1960s and 1970s. The Consumer Product Safety Commission confirmed that these breakers failed certain UL calibration tests, then closed its file in 1983 without deciding whether they are safe. Insurer AmTrust recommended replacing all of them in a 2019 bulletin. Your buyer's inspector will write it up, and the credit request will arrive when you have the least room to argue. The <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">inspection repair credit calculator</a> shows what that costs compared with fixing it first.</p>
+
+<p>Corrosion, a scorched bus bar, or breakers that do not belong in that panel lead to the same answer: option 2, $4,500 on this house. You keep the 100 amp service and stay out of the utility's capacity review, though the power still has to be shut off for the swap. If the old branch wiring is failing as well, price it together with the panel using the <a href="/blog/house-flip-knob-and-tube-wiring-replacement-cost-calculator-excel">knob and tube replacement calculator</a>, because the walls only open once.</p>
+
+<h2>What to do on your next flip</h2>
+
+<ol>
+<li>Photograph the panel label, the main breaker and every breaker during the walkthrough.</li>
+<li>Fill in the load sheet with the appliances you plan to install, before you order them.</li>
+<li>If spare amps (B20 on the load sheet) is negative, change the water heater, the backup heat or the condenser size and look again.</li>
+<li>Give the calculation to the electrician and ask for prices on options 1, 2 and 3 separately.</li>
+<li>Ask in writing whether the new panel, the meter base, the outdoor disconnect, the surge protector and the utility's charges are in the price.</li>
+<li>If the service really is too small, file the utility application the week you close.</li>
+</ol>
+
+<p>My recommendation for the example house: keep the 100 amp service, add the subpanel, and hand the buyer a copy of the load calculation. If the panel is a Stab-Lok, replace it at the same amperage. Pay for 200 amps only when the load sheet goes over 100, or when comparable sales show a buyer will pay you back.</p>
+
+<p>The panel is one line of a rehab budget, and its delay lands on another. The <a href="/products/flip-brrrr-calculator">SheetCraft Flip and BRRRR Calculator</a> holds the rehab costs, holding costs and sale price in one workbook, so you can enter $1,850, $4,500 or $9,425 and see what each does to your profit before you sign the electrical bid.</p>`,
+  },
+  {
     slug: 'rental-property-insurance-replacement-cost-vs-actual-cash-value-calculator-excel',
     title: 'Rental Property Insurance Replacement Cost vs Actual Cash Value Calculator in Excel: The 17% Discount That Saves $40',
     metaTitle: 'Rental Replacement Cost vs Actual Cash Value | SheetCraft',
