@@ -16,6 +16,187 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'dscr-loan-prepayment-penalty-calculator-excel',
+    title: 'DSCR Loan Prepayment Penalty Calculator in Excel: Your Exit Month Picks the Loan',
+    metaTitle: 'DSCR Loan Prepayment Penalty Calculator | SheetCraft',
+    metaDescription: 'DSCR loan prepayment penalty calculator for Excel: three offers priced from a real rate sheet. The month you exit decides which one is cheapest.',
+    targetKeyword: 'DSCR loan prepayment penalty calculator Excel',
+    secondaryKeywords: ['DSCR step down prepayment penalty', '5-4-3-2-1 prepayment penalty', 'six months interest prepayment penalty', 'DSCR loan no prepayment penalty', 'prepayment penalty by state investment property'],
+    excerpt: 'Three DSCR loan offers, $51 a month apart. The lowest rate costs $10,315 more if you sell in month 18, and wins from month 61. An Excel sheet prices each penalty at your exit month, using a December 30, 2026 rate sheet.',
+    publishedAt: '2026-12-31',
+    readTime: 9,
+    relatedProduct: 'rental-property-analyzer',
+    image: '/images/blog/dscr-loan-prepayment-penalty-calculator-excel.png',
+    imageAlt: 'Five wooden blocks stepping down toward a small model house with a brass key beside it',
+    content: `<p>You are buying a rental with a $300,000 loan, and the broker sends three offers. The lowest rate, 7.124 percent, carries a five-year penalty. The highest, 7.374 percent, is free to pay off after one year. The payments are only $51 a month apart, so most investors take the low rate. If you sell in month 18, that choice costs you $10,315. A <strong>DSCR loan prepayment penalty calculator in Excel</strong> prices each offer at the month you expect to leave, and on these three offers the cheapest loan changes three times.</p>
+
+<p>The loan is an example: a single-family purchase, 75 percent loan to value, a credit score of 760 or more, and rent at least 1.15 times the full monthly payment (the debt service coverage ratio, or DSCR). The prices are real. They come from the wholesale rate sheet NQM Funding published on December 30, 2026. Your broker's pay and the lender's fees come on top, so your own quotes will be higher. What this article uses is the gap between the offers.</p>
+
+<h2>What the lender pays you to accept a penalty</h2>
+
+<p>Lenders price a loan as a percentage of its amount. A price adjustment of 1.000 is one point, or $3,000 on this loan. Here is what each penalty does to the price when the rate stays the same.</p>
+
+<table>
+<thead><tr><th>Penalty</th><th>Price adjustment</th><th>Extra cost vs 5-year step-down</th></tr></thead>
+<tbody>
+<tr><td>5 years, flat 5%</td><td>+1.000</td><td>-$750</td></tr>
+<tr><td>5 years, step-down 5/4/3/2/1</td><td>+0.750</td><td>$0</td></tr>
+<tr><td>3 years, flat 5%</td><td>+0.250</td><td>$1,500</td></tr>
+<tr><td>3 years, step-down 5/4/3</td><td>-0.250</td><td>$3,000</td></tr>
+<tr><td>1 year, 5%</td><td>-0.875</td><td>$4,875</td></tr>
+<tr><td>6 months</td><td>-2.000</td><td>$8,250</td></tr>
+</tbody>
+</table>
+
+<p>I read the step-down adjustment as added to the base adjustment for the same term, which is what the lender states on another page of the same sheet. A loan with no penalty at all is listed for "state law only," so where a state allows penalties, the shortest one this lender sells is six months. LoanStream's December 23 sheet does offer a loan with no penalty in those states, priced 1.875 points below its own five-year penalty at the same loan to value.</p>
+
+<p>Read the 1-year line again. The lender is offering you $4,875 for a promise not to sell or refinance during years two through five. Breaking the promise in year two costs about $11,800. Whether that is a good trade depends on how likely you are to break it.</p>
+
+<h2>Build the DSCR loan prepayment penalty calculator</h2>
+
+<p>You can take the discount as fewer points or as a lower rate. Most quotes arrive as a rate, so the sheet uses three offers built from the same price list, each with its rate, its points and its penalty schedule. Put one loan in each column.</p>
+
+<table>
+<thead><tr><th>Row and input</th><th>B: 5-year</th><th>C: 3-year</th><th>D: 1-year</th></tr></thead>
+<tbody>
+<tr><td>3. Loan amount</td><td>$300,000</td><td>$300,000</td><td>$300,000</td></tr>
+<tr><td>4. Note rate</td><td>7.124%</td><td>7.249%</td><td>7.374%</td></tr>
+<tr><td>5. Extra points at closing</td><td>$0</td><td>$750</td><td>$375</td></tr>
+<tr><td>6. Penalty, year 1</td><td>5%</td><td>5%</td><td>5%</td></tr>
+<tr><td>7. Penalty, year 2</td><td>4%</td><td>4%</td><td>0%</td></tr>
+<tr><td>8. Penalty, year 3</td><td>3%</td><td>3%</td><td>0%</td></tr>
+<tr><td>9. Penalty, year 4</td><td>2%</td><td>0%</td><td>0%</td></tr>
+<tr><td>10. Penalty, year 5</td><td>1%</td><td>0%</td><td>0%</td></tr>
+<tr><td>11. Exit month</td><td>36</td><td>36</td><td>36</td></tr>
+</tbody>
+</table>
+
+<p>Then add these formulas in column B and copy them across to C and D.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>What it tells you</th><th>Formula</th><th>5-year loan</th></tr></thead>
+<tbody>
+<tr><td>B12</td><td>Monthly principal and interest</td><td><code>=PMT(B4/12,360,-B3)</code></td><td>$2,020.95</td></tr>
+<tr><td>B13</td><td>Balance you owe at exit</td><td><code>=-FV(B4/12,B11,-B12,B3)</code></td><td>$290,401</td></tr>
+<tr><td>B14</td><td>Penalty rate in that month</td><td><code>=IF(B11>60,0,INDEX(B6:B10,ROUNDUP(B11/12,0)))</code></td><td>3%</td></tr>
+<tr><td>B15</td><td>Penalty in dollars</td><td><code>=B13&#42;B14</code></td><td>$8,712</td></tr>
+<tr><td>B16</td><td>Full cost of the loan to exit</td><td><code>=B5+B12&#42;B11+B13-B3+B15</code></td><td>$71,867</td></tr>
+</tbody>
+</table>
+
+<p>B16 is the number to compare. It adds the points, all the interest and the penalty, and it leaves out principal, because principal you repay comes back to you at the sale. At month 36 the 1-year loan costs $65,792, which is $6,075 less than the loan with the lowest rate.</p>
+
+<p>The sheet charges the penalty on the whole balance, the expensive case. Some notes exempt the first 20 percent of the original loan. If yours does, change B15 to <code>=MAX(0,B13-20%&#42;B3)&#42;B14</code>.</p>
+
+<h2>Each offer wins in its own window</h2>
+
+<p>Change the exit month and the winner moves. Bold marks the cheapest loan in each row.</p>
+
+<table>
+<thead><tr><th>Exit month</th><th>5-year, 7.124%</th><th>3-year, 7.249%</th><th>1-year, 7.374%</th></tr></thead>
+<tbody>
+<tr><td>12</td><td><strong>$36,127</strong></td><td>$37,257</td><td>$37,261</td></tr>
+<tr><td>18</td><td>$43,651</td><td>$44,970</td><td><strong>$33,336</strong></td></tr>
+<tr><td>36</td><td>$71,867</td><td>$73,755</td><td><strong>$65,792</strong></td></tr>
+<tr><td>37</td><td>$70,681</td><td><strong>$66,792</strong></td><td>$67,579</td></tr>
+<tr><td>48</td><td>$89,459</td><td><strong>$85,985</strong></td><td>$87,120</td></tr>
+<tr><td>60</td><td>$106,851</td><td><strong>$106,663</strong></td><td>$108,179</td></tr>
+<tr><td>61</td><td><strong>$105,702</strong></td><td>$108,373</td><td>$109,921</td></tr>
+<tr><td>120</td><td><strong>$200,698</strong></td><td>$205,234</td><td>$208,651</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>Exit in months 1 to 12: all three charge 5 percent, so the lowest rate wins.</li>
+<li>Exit in months 13 to 36: the 1-year loan wins, by $10,315 at month 18.</li>
+<li>Exit in months 37 to 60: the 3-year loan wins.</li>
+<li>Exit from month 61: the 5-year loan wins, and its lead over the 1-year loan reaches $7,953 at month 120.</li>
+</ul>
+
+<p>A standard breakeven divides the penalty by the monthly savings. It misses this pattern, because the savings here are small and steady while the penalty falls in steps. By month 18 the 5-year loan has saved $1,503 against the 1-year loan and owes a penalty of $11,818.</p>
+
+<p>The steps also tell you when to close a sale. On the 3-year loan, paying off in month 36 costs $8,719. In month 37 it costs nothing. If your buyer can wait a few weeks, put the later date in the contract, and record the carrying cost next to the penalty in your <a href="/blog/real-estate-seller-net-sheet-excel">seller net sheet</a>.</p>
+
+<h2>If you do not know your exit month, use odds</h2>
+
+<p>Few landlords can name the month they will sell. You can still estimate the chance that you sell or refinance in any given year. Put that annual chance in B18, for example 16 percent. In A20:A28 type the middle month of each of the first nine years (6, 18, 30, up to 102), and type 120 in A29. This formula in B20 repeats the whole calculation for the month in column A:</p>
+
+<p><code>=B$5+B$12&#42;$A20-FV(B$4/12,$A20,-B$12,B$3)&#42;(1+IF($A20>60,0,INDEX(B$6:B$10,ROUNDUP($A20/12,0))))-B$3</code></p>
+
+<p>Copy it across to D and down to row 29. In E20 enter the probability of leaving that year, <code>=$B$18&#42;(1-$B$18)^(ROW()-20)</code>, and copy it to E28. E29 is whatever remains: <code>=1-SUM(E20:E28)</code>. The expected cost in B31 is <code>=SUMPRODUCT(B20:B29,$E20:$E29)</code>. The table shows how much more each loan costs than the best one.</p>
+
+<table>
+<thead><tr><th>Chance of leaving each year</th><th>5-year</th><th>3-year</th><th>1-year</th></tr></thead>
+<tbody>
+<tr><td>5%</td><td>$0</td><td>$3,355</td><td>$4,994</td></tr>
+<tr><td>10%</td><td>$0</td><td>$2,492</td><td>$2,694</td></tr>
+<tr><td>16%</td><td>$0</td><td>$1,778</td><td>$626</td></tr>
+<tr><td>20%</td><td>$413</td><td>$1,864</td><td>$0</td></tr>
+<tr><td>30%</td><td>$2,109</td><td>$3,104</td><td>$0</td></tr>
+</tbody>
+</table>
+
+<p>The switch happens at about 18 percent a year. For comparison, the analytics firm RiskSpan reported in June 2026 that DSCR loans were being paid off at an annual pace of 16 percent, down from 21 percent. Many of those loans still carried penalties, which hold the pace down. The average borrower therefore sits close to the switching point, and your own plan matters more than the market's.</p>
+
+<p>The 3-year loan never wins on odds alone. It is a loan for someone with a specific plan for year four or five, such as a balloon on another property or a child starting college.</p>
+
+<p>If you already have a plan, replace column E with your own numbers. An investor who intends to renovate, raise the rent and refinance within two years should put most of the probability in A21. The <a href="/blog/brrrr-seasoning-period-tracker-excel">BRRRR seasoning tracker</a> gives you the earliest date a new lender will use the higher value.</p>
+
+<h2>Step-down, flat or six months of interest</h2>
+
+<p>Two loans can both say "five-year prepay" and charge very different amounts. This is the penalty on the 7.124 percent loan under the three common formulas.</p>
+
+<table>
+<thead><tr><th>Payoff month</th><th>Step-down 5/4/3/2/1</th><th>Flat 5%</th><th>Six months of interest</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>$14,851</td><td>$14,851</td><td>$8,443</td></tr>
+<tr><td>24</td><td>$11,753</td><td>$14,692</td><td>$8,329</td></tr>
+<tr><td>36</td><td>$8,712</td><td>$14,520</td><td>$8,207</td></tr>
+<tr><td>48</td><td>$5,734</td><td>$14,336</td><td>$8,076</td></tr>
+<tr><td>60</td><td>$2,828</td><td>$14,138</td><td>$7,935</td></tr>
+</tbody>
+</table>
+
+<p>The six-month version charges half a year of interest on the balance above 20 percent of the original loan: <code>=MAX(0,B13-20%&#42;B3)&#42;B4/2</code>.</p>
+
+<p>Choosing flat over step-down puts $750 in your pocket at closing and costs $11,311 more if you leave in month 60. I would pay the $750. Step-down and six months of interest carry the same price on the NQM sheet, so choose by date: six months of interest is cheaper through year three, and the step-down is cheaper in years four and five.</p>
+
+<h2>Your state can change the answer</h2>
+
+<p>On a consumer mortgage, federal rules stop the penalty after three years, cap it at 2 percent and then 1 percent, and make the lender offer an alternative loan without one (12 CFR 1026.43(g)). Loans made mainly for a business purpose are exempt from that regulation (12 CFR 1026.3(a)), and lenders write DSCR loans as business-purpose credit. Nobody has to show you the alternative, so ask for it.</p>
+
+<p>State law still applies, and lenders read it differently. These are two published program guides.</p>
+
+<table>
+<thead><tr><th>State</th><th>Plaza DSCR 4 (March 2026)</th><th>MAXEX (September 2026)</th></tr></thead>
+<tbody>
+<tr><td>Alaska, New Mexico</td><td>No penalty allowed</td><td>No penalty allowed</td></tr>
+<tr><td>Illinois</td><td>Only if an LLC holds title</td><td>No penalty allowed</td></tr>
+<tr><td>Michigan</td><td>No penalty allowed</td><td>Up to 1%, three years at most</td></tr>
+<tr><td>New Jersey</td><td>No penalty allowed</td><td>Only LLCs and corporations</td></tr>
+<tr><td>Ohio</td><td>No penalty allowed</td><td>Up to 1% of the original loan, five years at most</td></tr>
+</tbody>
+</table>
+
+<p>Ohio's limit comes from Revised Code 1343.011, which covers property with one or two units. A 1 percent cap on this loan is $3,000, against $11,753 under the step-down in month 24. In a capped state, a long penalty may be the cheap choice even for a short hold, if the lender still gives you the discount. Check what your lender applies in your state before you compare anything else.</p>
+
+<h2>What to do before you lock the rate</h2>
+
+<ol>
+<li>Ask for three quotes on the same day: a 5-year step-down, a 3-year step-down and a 1-year penalty. Get the rate, the points and the lender credit for each.</li>
+<li>Get the penalty wording from the note. Confirm that it applies to a sale as well as a refinance, whether 20 percent is exempt, and whether each year runs from the note date.</li>
+<li>Enter the quotes in rows 3 to 10 and run months 18, 36, 37, 48, 60 and 61.</li>
+<li>Write down your annual chance of leaving. Above roughly 18 percent on these prices, pay for the 1-year loan. Below it, take the 5-year step-down.</li>
+<li>If you hold a loan with a penalty now, use the <a href="/blog/rate-and-term-refinance-closing-cost-recoup-calculator-excel">refinance cost recoup calculator</a> to price the payoff. If the seller has a low-rate loan you could take over, compare it in the <a href="/blog/assumable-loan-rental-property-deal-calculator-excel">assumable loan calculator</a> first.</li>
+</ol>
+
+<p>All of these figures are before tax. Federal regulations generally treat the amount you pay above the balance to retire a debt as deductible interest (26 CFR 1.163-7(c)), which softens the penalty. Ask your preparer, especially if the same lender refinances you.</p>
+
+<p>For a rental you plan to keep past year five, I would take the 5-year step-down and collect the lower payment. If a sale or refinance in years two or three is a real possibility, I would pay the extra $51 a month and treat it as the price of being free to leave.</p>
+
+<p>The <a href="/products/rental-property-analyzer">SheetCraft Rental Property Analyzer</a> covers the rest of the deal. Enter the three offers in its mortgage comparison to see the payment, cash flow and cash-on-cash return of each one, then use the 10-year projection to decide how long the property is worth holding. It does not price a prepayment penalty, so build the sheet above beside it and bring the hold period back as your exit month.</p>`,
+  },
+  {
     slug: 'house-flip-electrical-panel-upgrade-cost-calculator-excel',
     title: 'House Flip Electrical Panel Upgrade Cost Calculator in Excel: The Panel Is Full at 67 Amps',
     metaTitle: 'House Flip Electrical Panel Upgrade Cost | SheetCraft',
