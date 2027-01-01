@@ -16,6 +16,170 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'construction-early-payment-discount-calculator-excel',
+    title: 'Construction Early Payment Discount Calculator in Excel: Take the 2% Before the Owner Pays',
+    metaTitle: 'Construction Early Payment Discount Calculator | SheetCraft',
+    metaDescription: 'Construction early payment discount calculator for Excel: a $480 supplier discount costs $123 to take, even when the owner pays you on day 45 or day 90.',
+    targetKeyword: 'construction early payment discount calculator Excel',
+    secondaryKeywords: ['2/10 net 30 construction', '2% 10th prox net 25th', 'supplier cash discount contractor', 'AIA A102 cash discounts', 'subcontractor early pay program fee'],
+    excerpt: 'A 2 percent supplier discount on a $24,000 order is worth $480 and costs about $123 of extra interest. The day the owner pays barely changes that. This Excel sheet prices each invoice, ranks them when the line is short, and shows who keeps the discount on a cost-plus job.',
+    publishedAt: '2027-01-01',
+    readTime: 9,
+    relatedProduct: 'construction-budget-tracker',
+    image: '/images/blog/construction-early-payment-discount-calculator-excel.png',
+    imageAlt: 'Bundle of framing lumber tied with twine beside a stack of copper coins on a workbench',
+    content: `<p>Your lumber supplier offers 2 percent off a $24,000 material order if you pay by day 10. The owner will not pay you until day 45, so the invoice goes in the net 30 pile and the $480 is gone. Borrowing the money for those extra days would have cost about $123. A <strong>construction early payment discount calculator in Excel</strong> puts those two numbers side by side for every invoice, and it shows something easy to get wrong: the owner's payment date has almost no effect on the answer.</p>
+
+<p>The invoice is an example: $26,400 in total, of which $2,400 is sales tax and freight that earn no discount. The line of credit costs 8.75 percent, which is the 7.25 percent prime rate in the Federal Reserve's December 31, 2026 release plus an assumed 1.5 points. Replace both with your own.</p>
+
+<h2>Build the construction early payment discount calculator</h2>
+
+<p>Count every day from the invoice date. Put one invoice in column B, then copy the column across for the next one.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Input</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Invoice total</td><td>$26,400</td></tr>
+<tr><td>B4</td><td>Tax, freight and other charges with no discount</td><td>$2,400</td></tr>
+<tr><td>B5</td><td>Discount</td><td>2%</td></tr>
+<tr><td>B6</td><td>Last day to take it</td><td>10</td></tr>
+<tr><td>B7</td><td>Due date</td><td>30</td></tr>
+<tr><td>B8</td><td>Day you would pay without the discount</td><td>30</td></tr>
+<tr><td>B9</td><td>Day the owner's money arrives</td><td>45</td></tr>
+<tr><td>B10</td><td>Line of credit rate</td><td>8.75%</td></tr>
+<tr><td>B11</td><td>Supplier late charge per month</td><td>1.5%</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th>What it tells you</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>B13: discount you can take</td><td><code>=(B3-B4)&#42;B5</code></td><td>$480.00</td></tr>
+<tr><td>B14: interest if you pay early</td><td><code>=(B3-B13)&#42;B10/365&#42;MAX(0,B9-B6)</code></td><td>$217.48</td></tr>
+<tr><td>B15: interest if you wait</td><td><code>=B3&#42;B10/365&#42;MAX(0,B9-B8)</code></td><td>$94.93</td></tr>
+<tr><td>B16: late charge if you wait</td><td><code>=B3&#42;B11&#42;12/365&#42;MAX(0,B8-B7)</code></td><td>$0.00</td></tr>
+<tr><td>B17: gain from paying early</td><td><code>=B13+B15+B16-B14</code></td><td>$357.45</td></tr>
+<tr><td>B18: decision</td><td><code>=IF(B17&gt;0,"TAKE","SKIP")</code></td><td>TAKE</td></tr>
+</tbody>
+</table>
+
+<p>B15 is the line people leave out. If the owner pays on day 45 and the supplier is due on day 30, you borrow for 15 days even when you skip the discount. Paying early costs you the difference between B14 and B15, which is $122.55.</p>
+
+<h2>The owner's payment date barely matters</h2>
+
+<p>Keep the same invoice, still paid on day 30 if you skip the discount, and change only B9.</p>
+
+<table>
+<thead><tr><th>Owner pays on day</th><th>Interest if you pay early</th><th>Interest if you wait</th><th>Gain</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>$0.00</td><td>$0.00</td><td>$480.00</td></tr>
+<tr><td>20</td><td>$62.14</td><td>$0.00</td><td>$417.86</td></tr>
+<tr><td>30</td><td>$124.27</td><td>$0.00</td><td>$355.73</td></tr>
+<tr><td>45</td><td>$217.48</td><td>$94.93</td><td>$357.45</td></tr>
+<tr><td>60</td><td>$310.68</td><td>$189.86</td><td>$359.18</td></tr>
+<tr><td>90</td><td>$497.10</td><td>$379.73</td><td>$362.63</td></tr>
+</tbody>
+</table>
+
+<p>An owner who pays on day 90 instead of day 30 changes the gain by less than $7. Past the due date you are borrowing either way, so the discount only ever costs 20 extra days of interest. At 8.75 percent, those 20 days cost about half of 1 percent of the invoice. Any discount above that, on 10-day and 30-day terms, pays for itself.</p>
+
+<p>If your line carries a balance all year, type 90 in B9 for every invoice. Cash from a fast owner would have paid down the line anyway, so the full 20 days always apply.</p>
+
+<p>Across a year the amounts are large enough to manage. A contractor who buys $720,000 of discountable material on these terms, with the owner at day 45, gains $11,069 after interest. The line needs about $39,000 more room on average, which is <code>=720000/365&#42;20</code>.</p>
+
+<h2>What does change the answer: the day you really pay</h2>
+
+<p>The textbook return on 2/10 net 30 is 37.2 percent a year: <code>=B5/(1-B5)&#42;365/(B8-B6)</code>. It assumes you pay on day 30. Many contractors pay when the draw lands and the supplier says nothing. Here is the same invoice with the owner's money on day 60.</p>
+
+<table>
+<thead><tr><th>You would otherwise pay on</th><th>Yearly return of the discount</th><th>Gain from paying early</th></tr></thead>
+<tbody>
+<tr><td>Day 30</td><td>37.2%</td><td>$359.18</td></tr>
+<tr><td>Day 45, no late charge</td><td>21.3%</td><td>$264.25</td></tr>
+<tr><td>Day 60, no late charge</td><td>14.9%</td><td>$169.32</td></tr>
+<tr><td>Day 60, 1.5% a month charged</td><td>Not comparable</td><td>$559.89</td></tr>
+</tbody>
+</table>
+
+<p>Free stretching cuts the value of the discount by more than half, and the discount still wins. With a late charge the gap is much wider, because you lose $480 and then pay $390.58 on top. Put your real payment habit in B8. Your accounts payable history knows it better than you do.</p>
+
+<h2>Read the terms: day 10 or the 10th of the month</h2>
+
+<p>"2/10" gives you ten days from the invoice. "2% 10th prox" gives you until the 10th of the following month, and the purchase date then decides how much free time you get. Three published examples show what to look for.</p>
+
+<ul>
+<li><strong>Truckee-Tahoe Lumber</strong> posts 2% 10th prox, net 30. You must pay <em>before</em> the 10th, by check or cash, and deduct the 2 percent yourself. Past-due balances cost 1.5 percent a month. Card payments after the 10th carry a 2 percent fee.</li>
+<li><strong>Hubbell's RACO and Bell brands</strong> listed 2% 10th prox, net 25th on their 2016 terms for distributors. An invoice dated January 25 must be paid by February 10 to earn the discount. One dated January 26 has until March 10. One day on the invoice is worth 27 days of credit.</li>
+<li><strong>Prysmian</strong>, the cable manufacturer, allows an early payment discount only if your whole account is current. It excludes freight, containers and taxes.</li>
+</ul>
+
+<p>The last two are manufacturer terms, and your supply house writes its own. Ask whether it has a monthly cutoff. If it follows the Hubbell pattern, this formula returns the last day to pay, with the invoice date in A5:</p>
+
+<p><code>=EOMONTH(A5,IF(DAY(A5)&gt;25,1,0))+10</code></p>
+
+<p>Without a cutoff, use <code>=EOMONTH(A5,0)+10</code>, and subtract a day if the terms say "before the 10th." Then B6 is that date minus the invoice date.</p>
+
+<p>Sales tax on the discount depends on the state. In Connecticut, a $1,000 sale at 2/10 net 30 is taxed on $980 if you pay on time (Policy Statement 96(2)). Check your own state's rule before you deduct tax from a payment.</p>
+
+<h2>When the line is short, stop ranking by yearly return</h2>
+
+<p>Say a draw lands on day 18, the line has $50,000 of room until then, and four invoices reach day 10 in the same week. To keep it simple, none carries tax or freight.</p>
+
+<table>
+<thead><tr><th>Invoice and terms</th><th>Cash needed</th><th>Yearly return</th><th>Gain after 8 days of interest</th></tr></thead>
+<tbody>
+<tr><td>Lumber $22,000, 2/10 net 30</td><td>$21,560</td><td>37.2%</td><td>$398.65</td></tr>
+<tr><td>Drywall $28,000, 1/10 net 20</td><td>$27,720</td><td>36.9%</td><td>$226.84</td></tr>
+<tr><td>Electrical $26,000, 2/10 net 45</td><td>$25,480</td><td>21.3%</td><td>$471.13</td></tr>
+<tr><td>Concrete $19,000, 0.5/10 net 30</td><td>$18,905</td><td>9.2%</td><td>$58.74</td></tr>
+</tbody>
+</table>
+
+<p>Ranked by yearly return, you pay lumber and drywall and gain $625. Lumber and electrical also fit in the $50,000 and gain $870. The yearly return goes wrong here because every invoice ties up the line for the same eight days. When room is the limit, rank by gain per dollar of cash: <code>=B17/(B3-B13)</code>.</p>
+
+<p>Payroll comes first. Leave it out of the room you type in, and take the room from your <a href="/blog/contractor-line-of-credit-borrowing-base-tracker-excel">borrowing base tracker</a>, since the credit limit on the term sheet can overstate what the bank will lend that week.</p>
+
+<h2>On a cost-plus job, the draw date decides who keeps the discount</h2>
+
+<p>On a lump-sum contract the discount is yours. On a cost-plus job, read the contract first. Two common AIA forms, A102 and A103 (2017), settle it in section 9.1 by the order of events.</p>
+
+<table>
+<thead><tr><th>What happens first</th><th>Who gets the $480</th></tr></thead>
+<tbody>
+<tr><td>You bill the discounted amount, the owner pays you, then you pay the supplier</td><td>Owner</td></tr>
+<tr><td>The owner has deposited funds with you to make the payments</td><td>Owner</td></tr>
+<tr><td>Any other case, such as paying on day 10 from your own line</td><td>Contractor</td></tr>
+</tbody>
+</table>
+
+<p>Section 8.1 of the same forms excludes interest on your capital from the reimbursable cost. You carry the $217.48, so keeping the discount is a fair exchange. Trade discounts and rebates are different: those go to the owner. Owners can edit this clause, so agree in writing on how you will show early payment discounts before the first pay application.</p>
+
+<h2>When the general contractor offers you the same deal</h2>
+
+<p>If you are a subcontractor, you may be on the other side. Billd, which finances subcontractors, says many early pay programs run by general contractors take a fixed fee, typically 2 percent. Suppose yours offers to pay a $60,000 draw on day 10 instead of day 45.</p>
+
+<ul>
+<li>Accept, and you give up $1,200.</li>
+<li>Decline, borrow the same $58,800 for 35 days, and you pay $493.36.</li>
+</ul>
+
+<p>Declining saves $706.64. The fee breaks even only when it brings the money forward by 85 days: <code>=B5/(1-B5)&#42;365/B10</code>. Accept sooner than that only if your line is full and the cash prevents something worse, such as a missed payroll. If the GC's own payment is the problem, a <a href="/blog/construction-pay-when-paid-cash-flow-tracker-excel">pay-when-paid tracker</a> shows which invoices are stuck behind the owner.</p>
+
+<h2>Set this up before the next invoice arrives</h2>
+
+<ol>
+<li>List your ten largest suppliers with their discount, last day, due date and late charge. Call the ones whose invoices show no discount and ask for one.</li>
+<li>Log each invoice the day it arrives, with the invoice date in A, the supplier in B, the discount in F, the date paid in G and the last day to pay in H.</li>
+<li>Get the field approval within two days. An invoice that waits a week for a signature has used most of its discount period.</li>
+<li>Clear returns first. An open credit memo can hold up the payment, so match it in your <a href="/blog/construction-material-restocking-fee-return-tracker-excel">return and restocking fee tracker</a> as soon as the truck leaves.</li>
+<li>Once a month, total what you missed: <code>=SUMPRODUCT((G2:G200&gt;H2:H200)&#42;F2:F200)</code>. It adds the discount on every invoice you paid after its last day.</li>
+</ol>
+
+<p>My recommendation: take every discount of 1 percent or more on 10-day and 30-day terms, from the line if you have to, and skip the ones your sheet marks SKIP. Paying early does lengthen your <a href="/blog/contractor-cash-conversion-cycle-calculator-excel">cash conversion cycle</a>, and here that is a trade worth making. If the line is too tight to do it, that shortage costs the contractor in this example $11,069 a year. Work out your own figure and bring it to the bank.</p>
+
+<p>The <a href="/products/construction-budget-tracker">SheetCraft Construction Budget Tracker</a> already logs every supplier and subcontractor invoice by vendor, status and date, so you can see what is due this week. It does not calculate early payment discounts. Add the last day to pay and the discount beside each invoice, run the sheet above on the large ones, and pay those first.</p>`,
+  },
+  {
     slug: 'dscr-loan-prepayment-penalty-calculator-excel',
     title: 'DSCR Loan Prepayment Penalty Calculator in Excel: Your Exit Month Picks the Loan',
     metaTitle: 'DSCR Loan Prepayment Penalty Calculator | SheetCraft',
