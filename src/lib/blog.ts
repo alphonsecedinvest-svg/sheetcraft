@@ -16,6 +16,148 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'house-flip-whole-house-repipe-cost-calculator-excel',
+    title: 'House Flip Whole House Repipe Cost Calculator in Excel: $9,840 Now or $14,840 Later',
+    metaTitle: 'Whole House Repipe Cost Calculator Excel | SheetCraft',
+    metaDescription: 'House flip whole house repipe cost calculator in Excel: price the walls, set the odds of a buyer request, and see when leaving the old pipe costs less.',
+    targetKeyword: 'house flip whole house repipe cost calculator Excel',
+    secondaryKeywords: ['cost to repipe a house before drywall', 'galvanized pipe replacement on a flip', 'partial repipe vs full repipe', 'polybutylene pipe insurance', 'repipe inspection sequence'],
+    excerpt: 'On this example flip a full repipe costs $9,840 before drywall and $14,840 after the finishes are in. Leaving working pipe alone still costs less unless a buyer request is likely. An Excel sheet prices the repair wall by wall and shows the probability where each choice wins.',
+    publishedAt: '2027-01-02',
+    readTime: 9,
+    relatedProduct: 'flip-brrrr-calculator',
+    image: '/images/blog/house-flip-whole-house-repipe-cost-calculator-excel.png',
+    imageAlt: 'Open stud wall in an older house under renovation with new red and blue PEX water lines, an old rusted galvanized pipe and a wrench on the subfloor, and drywall sheets waiting nearby',
+    content: `<p>The plumber walks your 1958 flip, sees galvanized pipe at the water heater and quotes $7,500 to repipe the house. Your drywall crew is booked for next week. A <strong>house flip whole house repipe cost calculator in Excel</strong> has to answer two questions before then: what the job costs while the kitchen is still open, and whether this house needs it at all. On the example below, the full repipe costs $9,840 before drywall and $14,840 after the finishes are in. Leaving working pipe alone still costs less, unless the chance that your buyer demands a repipe is above roughly 70 percent.</p>
+
+<p>The house is my example: 1,500 square feet, two baths, a gutted kitchen and hall bath, and a second bath whose tile you are keeping. The plumbing prices come from published guides. The wall repair amounts, bonding, holding cost and day counts are my assumptions, so replace them with your bids.</p>
+
+<h2>Find out what the $7,500 covers</h2>
+
+<p>Published averages will not settle this for you. Angi's guide, updated October 30, 2026, puts the national average at $7,500 and most jobs between $1,500 and $15,000. HomeAdvisor, which belongs to the same company, says homeowners spend around $1,246 to repipe an entire house. Further down the same page, a table prices a 1,500 square foot house at $6,750.</p>
+
+<p>The wall repair is just as unclear. Angi lists repairing drywall among the tasks inside its average labor figure of about $5,250. A Benjamin Franklin Plumbing office in League City, Texas tells customers that in many cases the plumber does not repair the holes and you will need another contractor. Both call the job a repipe. If you assume the wrong one, you pay for the patching twice or leave it out of the budget.</p>
+
+<p>Ask for five answers in writing: which fixtures are included, whether the patches are included, whether texture and paint are included, who pulls the permit, and who handles electrical bonding. Also confirm that the quote covers supply lines only. Drains are a separate job with a separate test, covered in the <a href="/blog/house-flip-sewer-scope-repair-contingency-calculator-excel">sewer scope contingency calculator</a>.</p>
+
+<h2>Price the repair wall by wall</h2>
+
+<p>Your rehab scope has already paid to open some of these walls. List every wall or ceiling that hides a supply line, mark whether the scope opens it, and give it two repair prices: one before paint and tile, one after. On the Walls sheet, the wall goes in column A, open or not in column B, and the two prices in columns C and D, rows 4 to 11.</p>
+
+<table>
+<thead><tr><th>Wall or ceiling</th><th>Already open?</th><th>Repair before finishes</th><th>Repair after finishes</th></tr></thead>
+<tbody>
+<tr><td>Kitchen sink wall</td><td>Yes</td><td>$400</td><td>$900</td></tr>
+<tr><td>Hall bath, tub wall</td><td>Yes</td><td>$700</td><td>$1,800</td></tr>
+<tr><td>Hall bath, vanity and toilet wall</td><td>Yes</td><td>$250</td><td>$450</td></tr>
+<tr><td>Second bath, shower valve, from the closet side</td><td>No</td><td>$250</td><td>$450</td></tr>
+<tr><td>Second bath, vanity and toilet wall</td><td>No</td><td>$250</td><td>$450</td></tr>
+<tr><td>Laundry wall</td><td>No</td><td>$200</td><td>$350</td></tr>
+<tr><td>Hall ceiling, main lines</td><td>No</td><td>$500</td><td>$900</td></tr>
+<tr><td>Water heater closet</td><td>No</td><td>$150</td><td>$200</td></tr>
+</tbody>
+</table>
+
+<p>Column E counts only what the repipe adds to your budget: <code>=IF(B4="Yes",0,C4)</code>. The total in E12, <code>=SUM(E4:E11)</code>, is $1,350. The total after finishes in D12, <code>=SUM(D4:D11)</code>, is $5,500, because the plumber now cuts into new tile, a backsplash and painted ceilings. D13 isolates the walls your scope never opened, <code>=SUMIFS(D4:D11,B4:B11,"No")</code>, and returns $2,350.</p>
+
+<p>The shower valve line shows where you can save. If a closet backs onto the wet wall, the plumber can work from the closet and your tile stays whole. Ask about that at the walkthrough.</p>
+
+<p>Thumbtack's 2026 drywall guide gives averages of $444 for one room and $1,039 for an entire house, so $1,350 for five locations is a reasonable placeholder. Any price that involves matching tile needs its own bid.</p>
+
+<h2>Compare four ways to handle the pipe</h2>
+
+<p>The partial option replaces only what serves the two open rooms. I priced it from the midpoints of Angi's fixture ranges: $575 for a sink, $600 for a dishwasher, $1,100 for a shower or tub. Angi lists no toilet, so I used the sink price. The open rooms come to $3,425. The other five connections (sink, toilet, shower, washer and water heater) come to $4,425. Together that is $7,850, close to the $7,500 average for a whole house.</p>
+
+<table>
+<thead><tr><th>Cell</th><th>Item</th><th>Input or formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>B3</td><td>Full repipe bid, no wall repair</td><td>Input</td><td>$7,500</td></tr>
+<tr><td>B4</td><td>Bid for the open rooms only</td><td>Input</td><td>$3,425</td></tr>
+<tr><td>B5</td><td>Bid for the remaining fixtures</td><td>Input</td><td>$4,425</td></tr>
+<tr><td>B6</td><td>Permit</td><td>Input</td><td>$300</td></tr>
+<tr><td>B7</td><td>Electrical bonding and grounding</td><td>Input</td><td>$350</td></tr>
+<tr><td>B8</td><td>Holding cost per day</td><td>Input</td><td>$85</td></tr>
+<tr><td>B9</td><td>Days added, full repipe before drywall</td><td>Input</td><td>4</td></tr>
+<tr><td>B10</td><td>Days added, open rooms only</td><td>Input</td><td>2</td></tr>
+<tr><td>B11</td><td>Days added, full repipe after finishes</td><td>Input</td><td>14</td></tr>
+<tr><td>B12</td><td>Full repipe before drywall</td><td><code>=B3+B6+B7+Walls!E12+B9&#42;B8</code></td><td>$9,840</td></tr>
+<tr><td>B13</td><td>Open rooms only</td><td><code>=B4+B6+B7+B10&#42;B8</code></td><td>$4,245</td></tr>
+<tr><td>B14</td><td>Full repipe after finishes</td><td><code>=B3+B6+B7+Walls!D12+B11&#42;B8</code></td><td>$14,840</td></tr>
+<tr><td>B15</td><td>Buyer's request if you did nothing</td><td><code>=B3+B6+B7+Walls!D12</code></td><td>$13,650</td></tr>
+<tr><td>B16</td><td>Buyer's request after a partial repipe</td><td><code>=B5+B6+B7+Walls!D13</code></td><td>$7,425</td></tr>
+</tbody>
+</table>
+
+<p>Waiting until the finishes are in adds exactly $5,000: $4,150 in wall repair and $850 in holding cost. I kept the plumber's price the same on both dates; working around finished rooms could raise it.</p>
+
+<h2>The buyer's request decides, so give it a probability</h2>
+
+<p>That $5,000 is the usual argument for repiping while the walls are open. It assumes you will have to repipe eventually, and on a flip you may not. You own the house for a few months. What you are buying for $9,840 is protection against a $13,650 request, so put a probability in B17 and compare. These formulas assume a full repipe ends the subject and that you pay any request in full.</p>
+
+<table>
+<thead><tr><th>Chance of a request</th><th>Do nothing</th><th>Open rooms only</th><th>Full repipe now</th></tr></thead>
+<tbody>
+<tr><td>30%</td><td>$4,095</td><td>$6,473</td><td>$9,840</td></tr>
+<tr><td>50%</td><td>$6,825</td><td>$7,958</td><td>$9,840</td></tr>
+<tr><td>70%</td><td>$9,555</td><td>$9,443</td><td>$9,840</td></tr>
+<tr><td>80%</td><td>$10,920</td><td>$10,185</td><td>$9,840</td></tr>
+<tr><td>95%</td><td>$12,968</td><td>$11,299</td><td>$9,840</td></tr>
+</tbody>
+</table>
+
+<p>"Do nothing" is <code>=B17&#42;B15</code> and "open rooms only" is <code>=B13+B17&#42;B16</code>. Two more cells give you the limits. <code>=B13/(B15-B16)</code> returns 68.2 percent, the point where the partial job starts to beat doing nothing. <code>=(B12-B13)/B16</code> returns 75.4 percent, the point where the full repipe takes over.</p>
+
+<p>The partial repipe is the cheapest choice only in the narrow band between those two figures. It feels like the sensible compromise, but the inspector will still find old pipe at the water heater, and the buyer will still ask for the rest.</p>
+
+<p>A buyer can also walk away. If you expect to lose 30 days finding another one, add $2,550 to B15 and the full repipe beats doing nothing from 60.7 percent instead of 72.1. In the other direction, a buyer who settles for half the request makes doing nothing cheaper still. The <a href="/blog/house-flip-buyer-inspection-repair-credit-calculator-excel">inspection repair credit calculator</a> works out that counteroffer.</p>
+
+<h2>The pipe material sets the probability</h2>
+
+<table>
+<thead><tr><th>What you find</th><th>Why it matters</th><th>What I would enter in B17</th></tr></thead>
+<tbody>
+<tr><td>Polybutylene, a flexible plastic pipe, usually gray</td><td>Some insurers refuse the house</td><td>95%</td></tr>
+<tr><td>Galvanized steel with weak flow, rusty water or leaks</td><td>The buyer's inspector will see it at the first faucet</td><td>80% to 95%</td></tr>
+<tr><td>Galvanized steel with good flow and no leaks</td><td>It goes in the report as an aging material</td><td>30% to 50%</td></tr>
+<tr><td>Copper with one leak</td><td>Depends on the type of corrosion</td><td>Ask the plumber first</td></tr>
+</tbody>
+</table>
+
+<p>The percentages are my judgment, since I found no published survey of how often buyers ask for a repipe. Ask your agent how the last few sales with the same pipe went.</p>
+
+<p>The insurance problem is documented. Under rule 206.B, in a 2022 bulletin, Citizens, Florida's state-backed insurer, will not write a new homeowners policy on a house over 20 years old with polybutylene piping. Check the current rule with an agent in your market, because a buyer who needs a mortgage needs a policy.</p>
+
+<p>For steel, East Bay Municipal Utility District in California suggests a magnet. It sticks to iron pipe and does not stick to copper, plastic or lead. The utility also explains the weak flow: once the zinc coating is gone, rust builds up in mounds inside the pipe and blocks the water.</p>
+
+<p>For copper, ask the plumber to cut out the failed section and look inside. A southern California repipe contractor wrote in the Journal of Light Construction in 1999 that pitting affects the entire system, so all of it has to go. The other corrosion he described, thermal-galvanic, usually attacks the hot side first and may need new pipe only there.</p>
+
+<h2>Put the inspection between the plumber and the drywall crew</h2>
+
+<p>Milpitas, California publishes a clear version of the sequence in its January 2026 handout. Expect two inspections. The rough inspection happens after the pipe is in and before any wall or ceiling goes back. The pressure test, at least 15 minutes without a leak, is usually done on that visit. The final comes when all the work is complete. Three local rules can add cost or days:</p>
+
+<ul>
+<li><strong>Structural and fire-rated walls.</strong> San Jose requires a building permit, with plans, if the repipe affects a shear wall, a firewall or any structural member. That repair must be inspected before you cover it.</li>
+<li><strong>Grounding.</strong> Older houses may use the metal water pipe as an electrical ground. Pinellas County, Florida asks for a licensed electrician's letter when plastic pipe replaces or interrupts it. Sunnyvale, California requires bonding on every repipe. If you are also touching the service, price both together with the <a href="/blog/house-flip-electrical-panel-upgrade-cost-calculator-excel">electrical panel upgrade calculator</a>.</li>
+<li><strong>Lead paint.</strong> In a house built before 1978, paid work that disturbs more than 6 square feet of painted surface in a room falls under the federal lead renovation rule, unless testing shows no lead paint. The <a href="/blog/house-flip-lead-paint-rrp-cost-calculator-excel">lead paint cost calculator</a> prices it.</li>
+</ul>
+
+<p>To book the drywall crew, put the plumber's start date in B20, the plumbing days in B21 and the inspection wait in B22. <code>=WORKDAY(B20,B21+B22)</code> gives the first day they can hang board. With a start on Monday, March 1, 2027, three days of plumbing and one day for the inspector, that is Friday, March 5. A failed inspection moves the date, and Angi puts the return visit at $25 to $150.</p>
+
+<h2>What I would do on this house</h2>
+
+<ol>
+<li>Before you close, test the pipe with a magnet, run two faucets at once and look at the flow.</li>
+<li>If the pipe is polybutylene, leaking or choked with rust, take the full $9,840 off your offer, then repipe everything before drywall.</li>
+<li>If it is sound galvanized steel with good flow, leave it, disclose it, and keep the request in your contingency. At a 40 percent chance, that is $5,460.</li>
+<li>Get the partial price only if your own percentage falls between the two limits.</li>
+<li>Never let the drywall crew start before the rough inspection is signed.</li>
+</ol>
+
+<p>So I would not sign the $7,500 quote this week on the strength of the word "galvanized." I would spend an hour on the flow test and the wall list, then sign only if the house belongs in the first two rows of the material table.</p>
+
+<p>Whichever line you choose has to fit with the rest of the rehab and the sale price. The <a href="/products/flip-brrrr-calculator">SheetCraft Flip and BRRRR Calculator</a> keeps rehab, holding costs and resale in one workbook, so you can enter $9,840 as a rehab cost or $5,460 as contingency and see your profit under each before the drywall goes up.</p>`,
+  },
+  {
     slug: 'construction-early-payment-discount-calculator-excel',
     title: 'Construction Early Payment Discount Calculator in Excel: Take the 2% Before the Owner Pays',
     metaTitle: 'Construction Early Payment Discount Calculator | SheetCraft',
